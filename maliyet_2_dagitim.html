@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Giderlerin 2. Dağıtımı — Örnek Uygulamalar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #F4F6F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --border-color: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --ink-table-head: #334155;
+
+    --accent: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+
+    --ok-bg: #DCFCE7;
+    --ok-border: #15803D;
+    --ok-text: #15803D;
+
+    --err-bg: #FEE2E2;
+    --err-border: #B91C1C;
+    --err-text: #B91C1C;
+
+    --warn-bg: #FEF3C7;
+    --warn-border: #D97706;
+    --warn-text: #B45309;
+
+    --hl-yellow: #FEF08A;
+    --hl-pink: #FBCFE8;
+    --hl-green: #BBF7D0;
+
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    --shadow-bar: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --radius-card: 10px;
+    --radius-btn: 7px;
+    --root-size: 15px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: var(--root-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 48px 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num,
+  .ans-input,
+  table.acc-table td.num-cell,
+  .score-pill,
+  .dev-badge {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== STICKY TOP BAR ===== */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-bar);
+  }
+
+  .top-bar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2px 4px;
+  }
+
+  .t-btn {
+    appearance: none;
+    background: var(--bg-surface);
+    color: var(--ink-table-head);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-btn);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .t-btn:hover {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .t-btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    padding: 4px 8px;
+  }
+
+  .t-btn.ghost:hover {
+    background: #E2E8F0;
+  }
+
+  .t-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  .t-btn.primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .t-btn.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .swatch:hover { transform: scale(1.12); }
+
+  .swatch.active {
+    border-color: var(--ink-primary);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--accent);
+    transform: scale(1.08);
+  }
+
+  .score-pill {
+    display: none;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--ink-primary);
+  }
+
+  .score-pill.show { display: inline-flex; }
+  .score-pill.perfect {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  /* ===== SECTOR APP SWITCHER BAR ===== */
+  .app-switcher-bar {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .app-switcher-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app-tabs {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .app-tab {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .app-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .app-tab.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  /* Student Info Strip */
+  .student-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .student-input {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+    background: var(--bg-surface);
+    outline: none;
+    width: 150px;
+  }
+
+  .student-input.small { width: 105px; }
+
+  .student-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+  }
+
+  /* ===== STICKY COLLAPSIBLE 2-TAB REFERENCE DRAWER ===== */
+  .drawer-sticky {
+    position: sticky;
+    top: 90px;
+    z-index: 80;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .drawer-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .drawer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+
+  .drawer-card.collapsed .drawer-bar {
+    border-bottom: none;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+
+  .drawer-tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: #E2E8F0;
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-surface);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+
+  .drawer-body {
+    padding: 10px 12px 12px 12px;
+  }
+
+  .drawer-card.collapsed .drawer-body {
+    display: none;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .rule-note {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rule-note strong { color: var(--ink-primary); }
+
+  .pedagogy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid #FDE68A;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  /* ===== MAIN CONTAINER & WORKSHEET CARDS ===== */
+  .main-wrap {
+    max-width: 1080px;
+    margin: 18px auto 0 auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 18px 20px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .q-heading {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .q-desc {
+    margin: 3px 0 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .quiet-btn {
+    appearance: none;
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-btn);
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .quiet-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .quiet-btn.shown {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  /* ===== FORMULA BAR ===== */
+  .formula-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .formula-bar strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .formula-bar .ans-input {
+    width: 100px;
+    text-align: center;
+  }
+
+  /* ===== TABLES ===== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+
+  table.acc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--bg-surface);
+  }
+
+  table.acc-table th,
+  table.acc-table td {
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 7px 10px;
+    text-align: right;
+    vertical-align: middle;
+    transition: background-color 0.15s ease;
+  }
+
+  table.acc-table th:last-child,
+  table.acc-table td:last-child {
+    border-right: none;
+  }
+
+  table.acc-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.acc-table th {
+    background: var(--bg-subtle);
+    color: var(--ink-table-head);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  table.acc-table th.left,
+  table.acc-table td.left {
+    text-align: left;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  table.acc-table td.center {
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  table.acc-table tr.total-row td {
+    background: var(--bg-subtle);
+    font-weight: 700;
+    border-top: 1.5px solid var(--border-strong);
+  }
+
+  table.acc-table tr.subtotal-row td {
+    background: #FAFCFF;
+    font-weight: 600;
+  }
+
+  .spotlight-cell {
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+
+  table.dist2-table {
+    min-width: 860px;
+  }
+
+  table.dist2-table th.sticky-col,
+  table.dist2-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 195px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  table.dist2-table th.sticky-col {
+    background: var(--bg-subtle);
+    z-index: 5;
+  }
+
+  table.dist2-table tr.subtotal-row td.sticky-col {
+    background: #FAFCFF;
+  }
+
+  table.dist2-table tr.total-row td.sticky-col {
+    background: var(--bg-subtle);
+    font-weight: 700;
+  }
+
+  /* ===== INPUTS & INLINE CALC ICONS ===== */
+  .cell-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .ans-input {
+    width: 100%;
+    min-width: 72px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ans-input::placeholder {
+    color: #CBD5E1;
+    font-weight: 400;
+  }
+
+  .ans-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  .ans-input.is-correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .ans-input.is-wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+
+  .op-btn {
+    flex-shrink: 0;
+    appearance: none;
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    height: 28px;
+    min-width: 26px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .op-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  .op-btn:active { transform: scale(0.94); }
+
+  body.hide-calc .op-btn { display: none; }
+
+  /* ===== LIVE DEVIATION / BALANCE STRIP ===== */
+  .balance-strip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .balance-title {
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-right: 4px;
+  }
+
+  .dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-muted);
+  }
+
+  .dev-badge.ok {
+    background: var(--ok-bg);
+    border-color: #86EFAC;
+    color: var(--ok-text);
+  }
+
+  .dev-badge.warn {
+    background: var(--warn-bg);
+    border-color: #FCD34D;
+    color: var(--warn-text);
+  }
+
+  .dev-badge.err {
+    background: var(--err-bg);
+    border-color: #FCA5A5;
+    color: var(--err-text);
+  }
+
+  /* ===== HIGHLIGHTER MODE ===== */
+  body.hl-mode table.acc-table th,
+  body.hl-mode table.acc-table td {
+    cursor: crosshair;
+  }
+
+  body.hl-mode .ans-input,
+  body.hl-mode .op-btn {
+    pointer-events: none;
+  }
+
+  .hl-yellow { background-color: var(--hl-yellow) !important; }
+  .hl-pink   { background-color: var(--hl-pink) !important; }
+  .hl-green  { background-color: var(--hl-green) !important; }
+
+  /* ===== REPORT MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: var(--bg-surface);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 14px 18px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .modal-foot {
+    padding: 12px 18px;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .report-header {
+    border-bottom: 2px solid var(--ink-primary);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .report-meta {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .report-meta strong { color: var(--ink-primary); }
+
+  .report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: var(--bg-subtle);
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-lbl {
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .status-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .status-tag.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .status-tag.err { background: var(--err-bg); color: var(--err-text); }
+  .status-tag.empty { background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border-color); }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 400;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mobile-scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 768px) {
+    .top-bar-inner, .app-switcher-inner { padding: 8px 12px; }
+    .drawer-sticky { padding: 0 10px; top: 0; position: static; margin-top: 8px; }
+    .main-wrap { padding: 0 10px; }
+    .card { padding: 14px 12px; }
+    .mobile-scroll-hint { display: block; }
+    .ans-input { font-size: 16px; }
+    .formula-bar .ans-input { width: 88px; }
+  }
+
+  /* ===== CLEAN A4 PRINT / PDF EXPORT ===== */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .top-bar,
+    .drawer-sticky,
+    .main-wrap,
+    .toast,
+    .modal-head,
+    .modal-foot {
+      display: none !important;
+    }
+    .modal-backdrop {
+      position: static !important;
+      display: block !important;
+      background: none !important;
+      padding: 0 !important;
+    }
+    .modal-box {
+      box-shadow: none !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    .modal-body {
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    table.acc-table {
+      font-size: 11px !important;
+    }
+    table.acc-table th,
+    table.acc-table td {
+      padding: 5px 7px !important;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 14mm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- STICKY TOP BAR -->
+<header class="top-bar" id="topBar">
+  <div class="top-bar-inner">
+    <div class="brand-wrap">
+      <span class="brand-title">Giderlerin 2. Dağıtımı — Örnek Uygulamalar</span>
+      <span class="brand-sub">Basit Dağıtım Yöntemi · İnteraktif Çalışma Kağıdı</span>
+    </div>
+
+    <div class="toolbar">
+      <!-- Highlighter Tool -->
+      <div class="tool-group" aria-label="Hücre işaretleme aracı">
+        <button type="button" id="btnHlToggle" class="t-btn ghost">İşaretle</button>
+        <button type="button" class="swatch active" data-hl="hl-yellow" style="background:#FEF08A;" title="Sarı"></button>
+        <button type="button" class="swatch" data-hl="hl-pink" style="background:#FBCFE8;" title="Pembe"></button>
+        <button type="button" class="swatch" data-hl="hl-green" style="background:#BBF7D0;" title="Yeşil"></button>
+        <button type="button" id="btnHlClear" class="t-btn ghost" title="Tüm işaretleri temizle">✕</button>
+      </div>
+
+      <!-- Inline Calc Toggle -->
+      <button type="button" id="btnCalcToggle" class="t-btn active" title="Satır-içi hesaplama butonlarını göster/gizle">÷ × +</button>
+
+      <!-- Font Zoom -->
+      <div class="tool-group">
+        <button type="button" id="btnFontDec" class="t-btn ghost" title="Yazıyı küçült">A-</button>
+        <button type="button" id="btnFontInc" class="t-btn ghost" title="Yazıyı büyüt">A+</button>
+      </div>
+
+      <!-- Score Pill & Actions -->
+      <span id="scorePill" class="score-pill"></span>
+      <button type="button" id="btnCheckAll" class="t-btn primary">Kontrol Et</button>
+      <button type="button" id="btnReport" class="t-btn">PDF Rapor</button>
+      <button type="button" id="btnResetAll" class="t-btn">Sıfırla</button>
+    </div>
+  </div>
+
+  <!-- SECTOR APPLICATION SWITCHER & STUDENT INFO -->
+  <div class="app-switcher-bar">
+    <div class="app-switcher-inner">
+      <div class="app-tabs" role="tablist">
+        <button type="button" class="app-tab active" id="appTab1" onclick="switchApp('tekstil')">1. Marmara Tekstil (Temel)</button>
+        <button type="button" class="app-tab" id="appTab2" onclick="switchApp('gida')">2. Ege Gıda (YGY Anahtarlı)</button>
+      </div>
+      <div class="student-strip">
+        <input type="text" id="studentName" class="student-input" placeholder="Adı Soyadı (Rapor için)">
+        <input type="text" id="studentClass" class="student-input small" placeholder="Sınıf / No">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY COLLAPSIBLE 2-TAB REFERENCE DATA DRAWER -->
+<div class="drawer-sticky" id="drawerSticky">
+  <div class="drawer-card" id="drawerCard">
+    <div class="drawer-bar">
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" id="tabBtn1" class="tab-btn active" role="tab" onclick="switchTab(1)">1. Verilenler (1. Dağıtım ve Ölçüler)</button>
+        <button type="button" id="tabBtn2" class="tab-btn" role="tab" onclick="switchTab(2)">2. Tablo Verileri (Önceki Çözümlerim)</button>
+      </div>
+      <button type="button" id="btnDrawerToggle" class="t-btn">Verileri Gizle</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: VERİLENLER -->
+      <div id="tabPane1" class="tab-pane active">
+        <div class="table-wrap">
+          <table class="acc-table" id="refTable"></table>
+        </div>
+        <div class="rule-note" id="ruleNote"></div>
+      </div>
+
+      <!-- TAB 2: LIVE-SYNCED SUMMARY -->
+      <div id="tabPane2" class="tab-pane">
+        <div class="table-wrap">
+          <table class="acc-table" id="liveSummaryTable"></table>
+        </div>
+        <div class="rule-note">
+          <span>1. Adım ve 2. Adım'da hesapladığınız paylar bu özet tabloda anlık olarak güncellenir.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN WORKSHEET -->
+<main class="main-wrap" id="worksheetMain"></main>
+
+<!-- STUDENT SOLUTION REPORT MODAL (PRINT / PDF) -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="reportModalTitle">Öğrenci Çözüm Raporu</h3>
+      <button type="button" class="t-btn" onclick="closeReport()">Kapat ✕</button>
+    </div>
+    <div class="modal-body" id="reportContent"></div>
+    <div class="modal-foot">
+      <button type="button" class="t-btn" onclick="closeReport()">Kapat</button>
+      <button type="button" class="t-btn primary" onclick="window.print()">Yazdır / PDF Olarak Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ===== TWO SECTOR APPLICATIONS CONFIGURATION ===== */
+  const APPS = {
+    tekstil: {
+      id: 'tekstil',
+      name: 'Marmara Tekstil İşletmesi',
+      sector: 'Tekstil Sektörü — Temel Uygulama',
+      hasYgyKeys: false,
+      eugy: [
+        { code: '10.01', name: 'Kesim', d1: 60000, k1: 50, k2: 20 },
+        { code: '10.02', name: 'Dikim', d1: 50000, k1: 30, k2: 20 },
+        { code: '10.03', name: 'Ütü-Paket', d1: 40000, k1: 20, k2: 10 }
+      ],
+      ygy: [
+        { code: '20.01', name: 'Bakım-Onarım', d1: 30000, k1: null, k2: null, keyLabel: 'Makine Saati', keyUnit: 'Saat', rateUnit: 'TL / Saat' },
+        { code: '20.02', name: 'Yemekhane', d1: 20000, k1: null, k2: null, keyLabel: 'Personel Sayısı', keyUnit: 'Kişi', rateUnit: 'TL / Kişi' }
+      ],
+      refTotals: { d1: 200000, k1: 100, k2: 50 },
+      step1: { num: 30000, den: 100, rate: 300, pays: [15000, 9000, 6000] },
+      step2: { num: 20000, den: 50, rate: 400, pays: [8000, 8000, 4000] },
+      ruleText: 'Bakım-Onarım → <em>Makine Saati</em>, Yemekhane → <em>Personel Sayısı</em> ölçüsüne göre dağıtılır.'
+    },
+    gida: {
+      id: 'gida',
+      name: 'Ege Gıda Üretim İşletmesi',
+      sector: 'Gıda Sektörü — İleri Uygulama (YGY Anahtarlı)',
+      hasYgyKeys: true,
+      eugy: [
+        { code: '10.01', name: 'Hamur Hazırlama', d1: 90000, k1: 3000, k2: 15 },
+        { code: '10.02', name: 'Pişirme', d1: 110000, k1: 5000, k2: 25 },
+        { code: '10.03', name: 'Paketleme', d1: 70000, k1: 2000, k2: 20 }
+      ],
+      ygy: [
+        { code: '20.01', name: 'Enerji Santrali', d1: 50000, k1: 1000, k2: 8, keyLabel: 'Elektrik Tüketimi', keyUnit: 'kWh', rateUnit: 'TL / kWh' },
+        { code: '20.02', name: 'Yemekhane', d1: 36000, k1: 1000, k2: 12, keyLabel: 'Personel Sayısı', keyUnit: 'Kişi', rateUnit: 'TL / Kişi' }
+      ],
+      refTotals: { d1: 356000, k1: 12000, k2: 80 },
+      step1: { num: 50000, den: 10000, rate: 5, pays: [15000, 25000, 10000] },
+      step2: { num: 36000, den: 60, rate: 600, pays: [9000, 15000, 12000] },
+      ruleText: 'Enerji Santrali → <em>Elektrik Tüketimi (kWh)</em>, Yemekhane → <em>Personel Sayısı (Kişi)</em> ölçüsüne göre dağıtılır.'
+    }
+  };
+
+  /* Independent state per application */
+  const appState = {
+    tekstil: { values: {}, shown: { s1: false, s2: false, s3: false } },
+    gida:    { values: {}, shown: { s1: false, s2: false, s3: false } }
+  };
+
+  let currentAppId = 'tekstil';
+
+  /* ===== TOAST ===== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+
+  /* ===== NUMBER PARSING & FORMATTING ===== */
+  function parseAcc(raw) {
+    if (raw === null || raw === undefined) return { type: 'empty', val: null };
+    const t = String(raw).trim();
+    if (t === '') return { type: 'empty', val: null };
+    if (t === '-' || t === '—') return { type: 'dash', val: null };
+
+    let isNeg = false;
+    let s = t;
+    if (s.startsWith('(') && s.endsWith(')')) {
+      isNeg = true;
+      s = s.slice(1, -1).trim();
+    } else if (s.startsWith('-') || s.startsWith('−')) {
+      isNeg = true;
+      s = s.slice(1).trim();
+    }
+
+    s = s.replace(/\s+/g, '').replace(/\./g, '').replace(',', '.');
+    const num = Number(s);
+    if (isNaN(num)) return { type: 'invalid', val: null };
+    return { type: 'number', val: isNeg ? -Math.abs(num) : num };
+  }
+
+  function formatAcc(num) {
+    if (num === null || num === undefined || isNaN(num)) return '';
+    if (Object.is(num, -0) || Math.abs(num) < 1e-9) return '0';
+    const isNeg = num < 0;
+    const formatted = Math.abs(num).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+    return isNeg ? `-${formatted}` : formatted;
+  }
+
+  /* ===== SAVE / RESTORE STATE ===== */
+  function saveCurrentInputs() {
+    const store = appState[currentAppId].values;
+    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+      store[inp.id] = inp.value;
+    });
+  }
+
+  function restoreCurrentInputs() {
+    const store = appState[currentAppId].values;
+    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+      if (store[inp.id] !== undefined) {
+        inp.value = store[inp.id];
+      }
+    });
+  }
+
+  /* ===== RENDER APPLICATION ===== */
+  function renderApp() {
+    const app = APPS[currentAppId];
+    const [e0, e1, e2] = app.eugy;
+    const [y0, y1] = app.ygy;
+
+    /* 1) Render Reference Table (Tab 1) */
+    document.getElementById('refTable').innerHTML = `
+      <thead>
+        <tr>
+          <th class="left">Gider yerleri</th>
+          <th>1. dağıtım toplamı (TL)</th>
+          <th data-col="k1">${y0.keyLabel} (${y0.keyUnit})</th>
+          <th data-col="k2">${y1.keyLabel} (${y1.keyUnit})</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${app.eugy.map(e => `
+          <tr>
+            <td class="left">${e.code} ${e.name} (EÜGY)</td>
+            <td class="num-cell">${formatAcc(e.d1)}</td>
+            <td class="num-cell" data-col="k1">${formatAcc(e.k1)}</td>
+            <td class="num-cell" data-col="k2">${formatAcc(e.k2)}</td>
+          </tr>
+        `).join('')}
+        <tr>
+          <td class="left">${y0.code} ${y0.name} (YGY)</td>
+          <td class="num-cell" id="refY0">${formatAcc(y0.d1)}</td>
+          <td class="${y0.k1 === null ? 'center' : 'num-cell'}">${y0.k1 === null ? '—' : formatAcc(y0.k1)}</td>
+          <td class="${y0.k2 === null ? 'center' : 'num-cell'}">${y0.k2 === null ? '—' : formatAcc(y0.k2)}</td>
+        </tr>
+        <tr>
+          <td class="left">${y1.code} ${y1.name} (YGY)</td>
+          <td class="num-cell" id="refY1">${formatAcc(y1.d1)}</td>
+          <td class="${y1.k1 === null ? 'center' : 'num-cell'}">${y1.k1 === null ? '—' : formatAcc(y1.k1)}</td>
+          <td class="${y1.k2 === null ? 'center' : 'num-cell'}">${y1.k2 === null ? '—' : formatAcc(y1.k2)}</td>
+        </tr>
+        <tr class="total-row">
+          <td class="left">Toplam</td>
+          <td class="num-cell">${formatAcc(app.refTotals.d1)}</td>
+          <td class="num-cell" data-col="k1_tot">${formatAcc(app.refTotals.k1)}</td>
+          <td class="num-cell" data-col="k2_tot">${formatAcc(app.refTotals.k2)}</td>
+        </tr>
+      </tbody>
+    `;
+
+    document.getElementById('ruleNote').innerHTML = `
+      <strong>Dağıtım Kuralı:</strong> <span>${app.ruleText}</span>
+      ${app.hasYgyKeys ? `<span class="pedagogy-badge">Dikkat: Basit Dağıtım Yönteminde yardımcı gider yerlerinin kendi arasındaki hizmetleri dikkate alınmaz; yalnızca EÜGY ölçüleri kullanılır.</span>` : ''}
+    `;
+
+    /* 2) Render Live Summary Table (Tab 2) */
+    document.getElementById('liveSummaryTable').innerHTML = `
+      <thead>
+        <tr>
+          <th class="left">Gider / Dağıtım satırı</th>
+          <th>Toplam (TL)</th>
+          <th>${e0.code} ${e0.name}</th>
+          <th>${e1.code} ${e1.name}</th>
+          <th>${e2.code} ${e2.name}</th>
+          <th>${y0.code} ${y0.name}</th>
+          <th>${y1.code} ${y1.name}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">1. Dağıtım Toplamı</td>
+          <td class="num-cell">${formatAcc(app.refTotals.d1)}</td>
+          <td class="num-cell">${formatAcc(e0.d1)}</td>
+          <td class="num-cell">${formatAcc(e1.d1)}</td>
+          <td class="num-cell">${formatAcc(e2.d1)}</td>
+          <td class="num-cell">${formatAcc(y0.d1)}</td>
+          <td class="num-cell">${formatAcc(y1.d1)}</td>
+        </tr>
+        <tr>
+          <td class="left">1. Adım — ${y0.name} Payları</td>
+          <td class="center">—</td>
+          <td class="num-cell" id="sync_s1_0" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="num-cell" id="sync_s1_1" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="num-cell" id="sync_s1_2" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="num-cell" style="color:var(--err-text); font-weight:600;">${formatAcc(-y0.d1)}</td>
+          <td class="center">—</td>
+        </tr>
+        <tr>
+          <td class="left">2. Adım — ${y1.name} Payları</td>
+          <td class="center">—</td>
+          <td class="num-cell" id="sync_s2_0" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="num-cell" id="sync_s2_1" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="num-cell" id="sync_s2_2" style="color:var(--accent); font-weight:600;">—</td>
+          <td class="center">—</td>
+          <td class="num-cell" style="color:var(--err-text); font-weight:600;">${formatAcc(-y1.d1)}</td>
+        </tr>
+      </tbody>
+    `;
+
+    /* 3) Render Worksheet Cards */
+    const s1 = app.step1;
+    const s2 = app.step2;
+    const d2Tot = [s1.pays[0] + s2.pays[0], s1.pays[1] + s2.pays[1], s1.pays[2] + s2.pays[2]];
+    const gTot  = [e0.d1 + d2Tot[0], e1.d1 + d2Tot[1], e2.d1 + d2Tot[2]];
+
+    document.getElementById('worksheetMain').innerHTML = `
+      <!-- 1. ADIM -->
+      <section class="card" data-sec="s1">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">1. Adım: ${y0.name} Gider Yerinin Dağıtılması</h2>
+            <p class="q-desc">${app.name} · Ölçü: ${y0.keyLabel} (${y0.keyUnit}). Önce dağıtım oranını, ardından esas üretim gider yerlerine düşen payları hesaplayınız.</p>
+          </div>
+          <button type="button" class="quiet-btn" id="btnSolve_s1" onclick="toggleSolution('s1')">Çözümü Göster</button>
+        </div>
+
+        <div class="formula-bar">
+          <strong>Dağıtım Oranı =</strong>
+          <input type="text" inputmode="text" class="ans-input" id="s1_num" data-expected="${s1.num}" data-label="1. Adım Dağıtılacak Gider" placeholder="Gider">
+          <span>÷</span>
+          <input type="text" inputmode="text" class="ans-input" id="s1_den" data-expected="${s1.den}" data-label="1. Adım EÜGY Ölçü Toplamı" placeholder="EÜGY Ölçü">
+          <button type="button" class="op-btn" onclick="doDivide('s1_num','s1_den','s1_rate')" title="Böl ve hesapla">= ÷</button>
+          <input type="text" inputmode="text" class="ans-input" id="s1_rate" data-expected="${s1.rate}" data-label="1. Adım Dağıtım Oranı" placeholder="Oran">
+          <span>${y0.rateUnit}</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="acc-table">
+            <thead>
+              <tr>
+                <th class="left">Esas üretim gider yerleri</th>
+                <th>Dağıtım anahtarı (${y0.keyUnit})</th>
+                <th>Dağıtım oranı</th>
+                <th>Düşen ${y0.name} payı (TL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${app.eugy.map((e, i) => `
+                <tr>
+                  <td class="left">${e.code} ${e.name} (EÜGY)</td>
+                  <td><input type="text" inputmode="text" class="ans-input" id="s1_k_${i}" data-expected="${e.k1}" data-label="1. Adım ${e.name} Anahtarı"></td>
+                  <td><input type="text" inputmode="text" class="ans-input" id="s1_r_${i}" data-expected="${s1.rate}" data-label="1. Adım ${e.name} Oranı"></td>
+                  <td>
+                    <div class="cell-box">
+                      <button type="button" class="op-btn" onclick="doMultiply('s1_k_${i}','s1_r_${i}','s1_p_${i}')" title="Anahtar × Oran">×</button>
+                      <input type="text" inputmode="text" class="ans-input sync-s1" id="s1_p_${i}" data-expected="${s1.pays[i]}" data-label="1. Adım ${e.name} Payı">
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td class="left">Toplam</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['s1_k_0','s1_k_1','s1_k_2'],'s1_tot_k')" title="Anahtarları topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="s1_tot_k" data-expected="${s1.den}" data-label="1. Adım Anahtar Toplamı">
+                  </div>
+                </td>
+                <td class="center">—</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['s1_p_0','s1_p_1','s1_p_2'],'s1_tot_p')" title="Payları topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="s1_tot_p" data-expected="${s1.num}" data-label="1. Adım Pay Toplamı">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. ADIM -->
+      <section class="card" data-sec="s2">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">2. Adım: ${y1.name} Gider Yerinin Dağıtılması</h2>
+            <p class="q-desc">${app.name} · Ölçü: ${y1.keyLabel} (${y1.keyUnit}). Dağıtım oranını ve esas üretim gider yerlerine düşen payları hesaplayınız.</p>
+          </div>
+          <button type="button" class="quiet-btn" id="btnSolve_s2" onclick="toggleSolution('s2')">Çözümü Göster</button>
+        </div>
+
+        <div class="formula-bar">
+          <strong>Dağıtım Oranı =</strong>
+          <input type="text" inputmode="text" class="ans-input" id="s2_num" data-expected="${s2.num}" data-label="2. Adım Dağıtılacak Gider" placeholder="Gider">
+          <span>÷</span>
+          <input type="text" inputmode="text" class="ans-input" id="s2_den" data-expected="${s2.den}" data-label="2. Adım EÜGY Ölçü Toplamı" placeholder="EÜGY Ölçü">
+          <button type="button" class="op-btn" onclick="doDivide('s2_num','s2_den','s2_rate')" title="Böl ve hesapla">= ÷</button>
+          <input type="text" inputmode="text" class="ans-input" id="s2_rate" data-expected="${s2.rate}" data-label="2. Adım Dağıtım Oranı" placeholder="Oran">
+          <span>${y1.rateUnit}</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="acc-table">
+            <thead>
+              <tr>
+                <th class="left">Esas üretim gider yerleri</th>
+                <th>Dağıtım anahtarı (${y1.keyUnit})</th>
+                <th>Dağıtım oranı</th>
+                <th>Düşen ${y1.name} payı (TL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${app.eugy.map((e, i) => `
+                <tr>
+                  <td class="left">${e.code} ${e.name} (EÜGY)</td>
+                  <td><input type="text" inputmode="text" class="ans-input" id="s2_k_${i}" data-expected="${e.k2}" data-label="2. Adım ${e.name} Anahtarı"></td>
+                  <td><input type="text" inputmode="text" class="ans-input" id="s2_r_${i}" data-expected="${s2.rate}" data-label="2. Adım ${e.name} Oranı"></td>
+                  <td>
+                    <div class="cell-box">
+                      <button type="button" class="op-btn" onclick="doMultiply('s2_k_${i}','s2_r_${i}','s2_p_${i}')" title="Anahtar × Oran">×</button>
+                      <input type="text" inputmode="text" class="ans-input sync-s2" id="s2_p_${i}" data-expected="${s2.pays[i]}" data-label="2. Adım ${e.name} Payı">
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td class="left">Toplam</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['s2_k_0','s2_k_1','s2_k_2'],'s2_tot_k')" title="Anahtarları topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="s2_tot_k" data-expected="${s2.den}" data-label="2. Adım Anahtar Toplamı">
+                  </div>
+                </td>
+                <td class="center">—</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['s2_p_0','s2_p_1','s2_p_2'],'s2_tot_p')" title="Payları topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="s2_tot_p" data-expected="${s2.num}" data-label="2. Adım Pay Toplamı">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. ADIM: 2. DAĞITIM TABLOSU -->
+      <section class="card" data-sec="s3">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">3. Adım: 2. Dağıtım Tablosunun Düzenlenmesi</h2>
+            <p class="q-desc">Dağıtılan yardımcı gider yerlerini negatif (<strong>-${formatAcc(y0.d1)}</strong> gibi) giriniz. Doğru çözüldüğünde 2. Dağıtım Toplamı ve YGY Genel Toplamları <strong>0</strong> olmalıdır.</p>
+          </div>
+          <button type="button" class="quiet-btn" id="btnSolve_s3" onclick="toggleSolution('s3')">Çözümü Göster</button>
+        </div>
+
+        <div class="mobile-scroll-hint">↔ Tabloyu yatay kaydırabilirsiniz. Satır adları solda sabit kalır.</div>
+
+        <div class="table-wrap">
+          <table class="acc-table dist2-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">Gider / Dağıtım satırı</th>
+                <th>Toplam (TL)</th>
+                <th>${e0.code} ${e0.name}</th>
+                <th>${e1.code} ${e1.name}</th>
+                <th>${e2.code} ${e2.name}</th>
+                <th>${y0.code} ${y0.name}</th>
+                <th>${y1.code} ${y1.name}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row 1: 1. Dağıtım Toplamı -->
+              <tr>
+                <td class="sticky-col">1. Dağıtım Toplamı</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_0','d_r1_1','d_r1_2','d_r1_y0','d_r1_y1'],'d_r1_tot')" title="Satırı topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r1_tot" data-expected="${app.refTotals.d1}" data-label="Tablo 1. Dağıtım Genel Toplam">
+                  </div>
+                </td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r1_0" data-expected="${e0.d1}" data-label="Tablo 1. Dağıtım ${e0.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r1_1" data-expected="${e1.d1}" data-label="Tablo 1. Dağıtım ${e1.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r1_2" data-expected="${e2.d1}" data-label="Tablo 1. Dağıtım ${e2.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input bal-watch" id="d_r1_y0" data-expected="${y0.d1}" data-label="Tablo 1. Dağıtım ${y0.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input bal-watch" id="d_r1_y1" data-expected="${y1.d1}" data-label="Tablo 1. Dağıtım ${y1.name}"></td>
+              </tr>
+
+              <!-- Row 2: 2. Dağıtım - YGY 1 -->
+              <tr>
+                <td class="sticky-col">2. Dağıtım – ${y0.name}</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r2_0','d_r2_1','d_r2_2','d_r2_y0'],'d_r2_tot')" title="Satırı topla (0 olmalı)">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r2_tot" data-expected="0" data-label="Tablo ${y0.name} Satır Toplamı" placeholder="0">
+                  </div>
+                </td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r2_0" data-expected="${s1.pays[0]}" data-label="Tablo ${y0.name} → ${e0.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r2_1" data-expected="${s1.pays[1]}" data-label="Tablo ${y0.name} → ${e1.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r2_2" data-expected="${s1.pays[2]}" data-label="Tablo ${y0.name} → ${e2.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input bal-watch" id="d_r2_y0" data-expected="${-y0.d1}" data-label="Tablo ${y0.name} Çıkış (-)" placeholder="-${formatAcc(y0.d1)}"></td>
+                <td class="center">—</td>
+              </tr>
+
+              <!-- Row 3: 2. Dağıtım - YGY 2 -->
+              <tr>
+                <td class="sticky-col">2. Dağıtım – ${y1.name}</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r3_0','d_r3_1','d_r3_2','d_r3_y1'],'d_r3_tot')" title="Satırı topla (0 olmalı)">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r3_tot" data-expected="0" data-label="Tablo ${y1.name} Satır Toplamı" placeholder="0">
+                  </div>
+                </td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r3_0" data-expected="${s2.pays[0]}" data-label="Tablo ${y1.name} → ${e0.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r3_1" data-expected="${s2.pays[1]}" data-label="Tablo ${y1.name} → ${e1.name}"></td>
+                <td><input type="text" inputmode="text" class="ans-input" id="d_r3_2" data-expected="${s2.pays[2]}" data-label="Tablo ${y1.name} → ${e2.name}"></td>
+                <td class="center">—</td>
+                <td><input type="text" inputmode="text" class="ans-input bal-watch" id="d_r3_y1" data-expected="${-y1.d1}" data-label="Tablo ${y1.name} Çıkış (-)" placeholder="-${formatAcc(y1.d1)}"></td>
+              </tr>
+
+              <!-- Row 4: 2. Dağıtım Toplamı -->
+              <tr class="subtotal-row">
+                <td class="sticky-col">2. Dağıtım Toplamı</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r4_0','d_r4_1','d_r4_2','d_r4_y0','d_r4_y1'],'d_r4_tot')" title="Satırı topla (0 olmalı)">+</button>
+                    <input type="text" inputmode="text" class="ans-input bal-watch" id="d_r4_tot" data-expected="0" data-label="Tablo 2. Dağıtım Genel Toplam" placeholder="0">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r2_0','d_r3_0'],'d_r4_0')" title="2. dağıtım sütununu topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r4_0" data-expected="${d2Tot[0]}" data-label="Tablo 2. Dağıtım Toplamı ${e0.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r2_1','d_r3_1'],'d_r4_1')" title="2. dağıtım sütununu topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r4_1" data-expected="${d2Tot[1]}" data-label="Tablo 2. Dağıtım Toplamı ${e1.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r2_2','d_r3_2'],'d_r4_2')" title="2. dağıtım sütununu topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r4_2" data-expected="${d2Tot[2]}" data-label="Tablo 2. Dağıtım Toplamı ${e2.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r2_y0'],'d_r4_y0')" title="2. dağıtım sütununu topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input bal-watch" id="d_r4_y0" data-expected="${-y0.d1}" data-label="Tablo 2. Dağıtım Toplamı ${y0.name}" placeholder="-${formatAcc(y0.d1)}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r3_y1'],'d_r4_y1')" title="2. dağıtım sütununu topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input bal-watch" id="d_r4_y1" data-expected="${-y1.d1}" data-label="Tablo 2. Dağıtım Toplamı ${y1.name}" placeholder="-${formatAcc(y1.d1)}">
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5: GENEL TOPLAM -->
+              <tr class="total-row">
+                <td class="sticky-col">1. ve 2. Dağıtım Genel Toplamı</td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r5_0','d_r5_1','d_r5_2','d_r5_y0','d_r5_y1'],'d_r5_tot')" title="Genel toplam satırını topla">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r5_tot" data-expected="${app.refTotals.d1}" data-label="Genel Toplam">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_0','d_r4_0'],'d_r5_0')" title="1. Dağıtım + 2. Dağıtım">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r5_0" data-expected="${gTot[0]}" data-label="Genel Toplam ${e0.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_1','d_r4_1'],'d_r5_1')" title="1. Dağıtım + 2. Dağıtım">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r5_1" data-expected="${gTot[1]}" data-label="Genel Toplam ${e1.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_2','d_r4_2'],'d_r5_2')" title="1. Dağıtım + 2. Dağıtım">+</button>
+                    <input type="text" inputmode="text" class="ans-input" id="d_r5_2" data-expected="${gTot[2]}" data-label="Genel Toplam ${e2.name}">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_y0','d_r4_y0'],'d_r5_y0')" title="1. Dağıtım + 2. Dağıtım (0 olmalı)">+</button>
+                    <input type="text" inputmode="text" class="ans-input bal-watch" id="d_r5_y0" data-expected="0" data-label="Genel Toplam ${y0.name} (0 olmalı)" placeholder="0">
+                  </div>
+                </td>
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" onclick="doSum(['d_r1_y1','d_r4_y1'],'d_r5_y1')" title="1. Dağıtım + 2. Dağıtım (0 olmalı)">+</button>
+                    <input type="text" inputmode="text" class="ans-input bal-watch" id="d_r5_y1" data-expected="0" data-label="Genel Toplam ${y1.name} (0 olmalı)" placeholder="0">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- LIVE DEVIATION / BALANCE INDICATOR -->
+        <div class="balance-strip" id="balanceStrip">
+          <span class="balance-title">Denge / Sapma Kontrolü:</span>
+          <span class="dev-badge" id="dev_d2">2. Dağıtım Toplamı: —</span>
+          <span class="dev-badge" id="dev_y0">${y0.name} Genel Toplam: —</span>
+          <span class="dev-badge" id="dev_y1">${y1.name} Genel Toplam: —</span>
+        </div>
+      </section>
+    `;
+
+    restoreCurrentInputs();
+    bindInputEvents();
+    syncSolutionButtons();
+    syncLiveSummary();
+    updateBalanceStrip();
+    document.getElementById('scorePill').classList.remove('show', 'perfect');
+  }
+
+  /* ===== BIND INPUT EVENTS ===== */
+  function bindInputEvents() {
+    const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+    inputs.forEach((inp, idx) => {
+      inp.addEventListener('focus', () => {
+        inp.classList.remove('is-correct', 'is-wrong');
+        const p = parseAcc(inp.value);
+        if (p.type === 'number') inp.value = String(p.val);
+
+        const secEl = inp.closest('[data-sec]');
+        if (secEl) {
+          const sec = secEl.dataset.sec;
+          if (sec === 's3') {
+            switchTab(2);
+            updateSpotlight(null);
+          } else {
+            switchTab(1);
+            updateSpotlight(sec);
+          }
+        }
+      });
+
+      inp.addEventListener('input', () => {
+        if (inp.classList.contains('sync-s1') || inp.classList.contains('sync-s2')) {
+          syncLiveSummary();
+        }
+        if (inp.classList.contains('bal-watch')) {
+          updateBalanceStrip();
+        }
+      });
+
+      inp.addEventListener('blur', () => {
+        const p = parseAcc(inp.value);
+        if (p.type === 'number') {
+          inp.value = formatAcc(p.val);
+        }
+        if (inp.classList.contains('sync-s1') || inp.classList.contains('sync-s2')) {
+          syncLiveSummary();
+        }
+        if (inp.classList.contains('bal-watch')) {
+          updateBalanceStrip();
+        }
+      });
+
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const next = inputs[idx + 1];
+          if (next) next.focus();
+        }
+      });
+    });
+  }
+
+  /* ===== LIVE BALANCE / DEVIATION STRIP ===== */
+  function updateBalanceStrip() {
+    const app = APPS[currentAppId];
+    const [y0, y1] = app.ygy;
+
+    const checks = [
+      { id: 'd_r4_tot', badge: 'dev_d2', label: '2. Dağıtım Toplamı' },
+      { id: 'd_r5_y0',  badge: 'dev_y0', label: `${y0.name} Genel Toplam` },
+      { id: 'd_r5_y1',  badge: 'dev_y1', label: `${y1.name} Genel Toplam` }
+    ];
+
+    checks.forEach(c => {
+      const inp = document.getElementById(c.id);
+      const badge = document.getElementById(c.badge);
+      if (!inp || !badge) return;
+      const p = parseAcc(inp.value);
+      badge.classList.remove('ok', 'warn', 'err');
+
+      if (p.type !== 'number') {
+        badge.textContent = `${c.label}: Bekleniyor`;
+      } else if (Math.abs(p.val) < 1e-9) {
+        badge.textContent = `${c.label}: Dengeli (0 TL ✓)`;
+        badge.classList.add('ok');
+      } else {
+        const sign = p.val > 0 ? '+' : '';
+        badge.textContent = `${c.label}: Sapma ${sign}${formatAcc(p.val)} TL (0 olmalı)`;
+        badge.classList.add('warn');
+      }
+    });
+  }
+
+  /* ===== INLINE CALCULATORS (÷, ×, +) ===== */
+  window.doDivide = function(numId, denId, resId) {
+    const a = parseAcc(document.getElementById(numId).value);
+    const b = parseAcc(document.getElementById(denId).value);
+    if (a.type !== 'number' || b.type !== 'number') {
+      showToast('Önce bölünecek sayıları yazın.');
+      return;
+    }
+    if (b.val === 0) {
+      showToast('Sıfıra bölünemez.');
+      return;
+    }
+    const target = document.getElementById(resId);
+    target.value = formatAcc(Number((a.val / b.val).toFixed(2)));
+    target.classList.remove('is-correct', 'is-wrong');
+  };
+
+  window.doMultiply = function(aId, bId, resId) {
+    const a = parseAcc(document.getElementById(aId).value);
+    const b = parseAcc(document.getElementById(bId).value);
+    if (a.type !== 'number' || b.type !== 'number') {
+      showToast('Önce dağıtım anahtarı ve oranı yazın.');
+      return;
+    }
+    const target = document.getElementById(resId);
+    target.value = formatAcc(Number((a.val * b.val).toFixed(2)));
+    target.classList.remove('is-correct', 'is-wrong');
+    syncLiveSummary();
+  };
+
+  window.doSum = function(ids, resId) {
+    let sum = 0;
+    let hasNum = false;
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const p = parseAcc(el.value);
+      if (p.type === 'number') {
+        sum += p.val;
+        hasNum = true;
+      }
+    }
+    if (!hasNum) {
+      showToast('Önce toplanacak hücrelere sayı yazın.');
+      return;
+    }
+    const target = document.getElementById(resId);
+    target.value = formatAcc(Number(sum.toFixed(2)));
+    target.classList.remove('is-correct', 'is-wrong');
+    syncLiveSummary();
+    updateBalanceStrip();
+  };
+
+  /* ===== APP SWITCHER ===== */
+  window.switchApp = function(appId) {
+    if (appId === currentAppId) return;
+    saveCurrentInputs();
+    currentAppId = appId;
+    document.getElementById('appTab1').classList.toggle('active', appId === 'tekstil');
+    document.getElementById('appTab2').classList.toggle('active', appId === 'gida');
+    switchTab(1);
+    renderApp();
+    showToast(`${APPS[appId].name} yüklendi.`);
+  };
+
+  /* ===== STICKY DRAWER & SMART SPOTLIGHT ===== */
+  const drawerCard = document.getElementById('drawerCard');
+  const btnDrawerToggle = document.getElementById('btnDrawerToggle');
+
+  btnDrawerToggle.addEventListener('click', () => {
+    const collapsed = drawerCard.classList.toggle('collapsed');
+    btnDrawerToggle.textContent = collapsed ? 'Verileri Göster' : 'Verileri Gizle';
+  });
+
+  window.switchTab = function(no) {
+    document.getElementById('tabBtn1').classList.toggle('active', no === 1);
+    document.getElementById('tabBtn2').classList.toggle('active', no === 2);
+    document.getElementById('tabPane1').classList.toggle('active', no === 1);
+    document.getElementById('tabPane2').classList.toggle('active', no === 2);
+  };
+
+  function updateSpotlight(sec) {
+    document.querySelectorAll('#refTable .spotlight-cell').forEach(el => el.classList.remove('spotlight-cell'));
+    if (sec === 's1') {
+      const y0 = document.getElementById('refY0');
+      if (y0) y0.classList.add('spotlight-cell');
+      document.querySelectorAll('#refTable [data-col="k1"]').forEach(el => el.classList.add('spotlight-cell'));
+    } else if (sec === 's2') {
+      const y1 = document.getElementById('refY1');
+      if (y1) y1.classList.add('spotlight-cell');
+      document.querySelectorAll('#refTable [data-col="k2"]').forEach(el => el.classList.add('spotlight-cell'));
+    }
+  }
+
+  function syncLiveSummary() {
+    for (let i = 0; i < 3; i++) {
+      const s1Inp = document.getElementById(`s1_p_${i}`);
+      const s2Inp = document.getElementById(`s2_p_${i}`);
+      const dst1 = document.getElementById(`sync_s1_${i}`);
+      const dst2 = document.getElementById(`sync_s2_${i}`);
+      if (s1Inp && dst1) {
+        const p1 = parseAcc(s1Inp.value);
+        dst1.textContent = p1.type === 'number' ? formatAcc(p1.val) : '—';
+      }
+      if (s2Inp && dst2) {
+        const p2 = parseAcc(s2Inp.value);
+        dst2.textContent = p2.type === 'number' ? formatAcc(p2.val) : '—';
+      }
+    }
+  }
+
+  /* ===== PER-STEP SOLUTION TOGGLE ===== */
+  function syncSolutionButtons() {
+    const shown = appState[currentAppId].shown;
+    ['s1', 's2', 's3'].forEach(k => {
+      const btn = document.getElementById('btnSolve_' + k);
+      if (!btn) return;
+      btn.textContent = shown[k] ? 'Çözümü Gizle' : 'Çözümü Göster';
+      btn.classList.toggle('shown', shown[k]);
+    });
+  }
+
+  window.toggleSolution = function(secKey) {
+    const shown = appState[currentAppId].shown;
+    shown[secKey] = !shown[secKey];
+    const secEl = document.querySelector(`[data-sec="${secKey}"]`);
+    const inputs = secEl.querySelectorAll('.ans-input');
+
+    inputs.forEach(inp => {
+      inp.value = shown[secKey] ? formatAcc(Number(inp.dataset.expected)) : '';
+      inp.classList.remove('is-correct', 'is-wrong');
+    });
+
+    if (secKey === 's3' && shown[secKey]) switchTab(2);
+    syncSolutionButtons();
+    syncLiveSummary();
+    updateBalanceStrip();
+  };
+
+  /* ===== VALIDATE ALL (STRICT NEGATIVE CHECK) ===== */
+  function evaluateAll() {
+    const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+    let correct = 0, wrong = 0, empty = 0;
+    const rows = [];
+
+    inputs.forEach(inp => {
+      const expected = Number(inp.dataset.expected);
+      const p = parseAcc(inp.value);
+      let status = 'empty';
+
+      if (p.type === 'empty') {
+        empty++;
+        status = 'empty';
+        inp.classList.remove('is-correct');
+        inp.classList.add('is-wrong');
+      } else if (p.type === 'number' && Math.abs(p.val - expected) < 0.01) {
+        correct++;
+        status = 'ok';
+        inp.classList.remove('is-wrong');
+        inp.classList.add('is-correct');
+      } else {
+        wrong++;
+        status = 'err';
+        inp.classList.remove('is-correct');
+        inp.classList.add('is-wrong');
+      }
+
+      rows.push({
+        label: inp.dataset.label || inp.id,
+        userText: p.type === 'number' ? formatAcc(p.val) : (inp.value.trim() || '—'),
+        expectedText: formatAcc(expected),
+        status
+      });
+    });
+
+    const total = inputs.length;
+    const scorePill = document.getElementById('scorePill');
+    scorePill.textContent = `${correct} / ${total} doğru`;
+    scorePill.classList.add('show');
+    scorePill.classList.toggle('perfect', correct === total);
+    updateBalanceStrip();
+
+    return { correct, wrong, empty, total, rows };
+  }
+
+  document.getElementById('btnCheckAll').addEventListener('click', () => {
+    evaluateAll();
+  });
+
+  /* ===== RESET CURRENT APP ===== */
+  document.getElementById('btnResetAll').addEventListener('click', () => {
+    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('is-correct', 'is-wrong');
+    });
+    appState[currentAppId] = { values: {}, shown: { s1: false, s2: false, s3: false } };
+    syncSolutionButtons();
+    syncLiveSummary();
+    updateBalanceStrip();
+    updateSpotlight(null);
+    document.getElementById('scorePill').classList.remove('show', 'perfect');
+    showToast('Uygulama sıfırlandı.');
+  });
+
+  /* ===== STUDENT SOLUTION REPORT & PDF EXPORT ===== */
+  document.getElementById('btnReport').addEventListener('click', () => {
+    const res = evaluateAll();
+    const app = APPS[currentAppId];
+    const [y0, y1] = app.ygy;
+    const sName = document.getElementById('studentName').value.trim() || 'Belirtilmedi';
+    const sClass = document.getElementById('studentClass').value.trim() || 'Belirtilmedi';
+    const pct = Math.round((res.correct / res.total) * 100);
+    const nowStr = new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+
+    const devY0 = parseAcc(document.getElementById('d_r5_y0').value);
+    const devY1 = parseAcc(document.getElementById('d_r5_y1').value);
+    const isBalanced = (devY0.type === 'number' && Math.abs(devY0.val) < 1e-9) &&
+                       (devY1.type === 'number' && Math.abs(devY1.val) < 1e-9);
+
+    document.getElementById('reportContent').innerHTML = `
+      <div class="report-header">
+        <div>
+          <div style="font-size:1.05rem; font-weight:700; color:var(--ink-primary);">Giderlerin 2. Dağıtımı — Öğrenci Çözüm Raporu</div>
+          <div style="font-size:0.84rem; color:var(--ink-secondary);">${app.name} (${app.sector})</div>
+        </div>
+        <div class="report-meta" style="text-align:right;">
+          <div><strong>Adı Soyadı:</strong> ${sName}</div>
+          <div><strong>Sınıf / No:</strong> ${sClass} · <strong>Tarih:</strong> ${nowStr}</div>
+        </div>
+      </div>
+
+      <div class="report-stats">
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--ok-text);">${res.correct}</div>
+          <div class="stat-lbl">Doğru</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--err-text);">${res.wrong}</div>
+          <div class="stat-lbl">Yanlış</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--ink-muted);">${res.empty}</div>
+          <div class="stat-lbl">Boş</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="color:var(--accent);">%${pct}</div>
+          <div class="stat-lbl">Başarı Oranı</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" style="font-size:0.9rem; color:${isBalanced ? 'var(--ok-text)' : 'var(--warn-text)'};">
+            ${isBalanced ? 'Dengeli (0 TL ✓)' : 'Sapma Var'}
+          </div>
+          <div class="stat-lbl">YGY Kapanış Durumu</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="acc-table">
+          <thead>
+            <tr>
+              <th class="left">İşlem / Tablo Alanı</th>
+              <th>Öğrenci Cevabı</th>
+              <th>Doğru Cevap</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${res.rows.map(r => `
+              <tr>
+                <td class="left">${r.label}</td>
+                <td class="num-cell">${r.userText}</td>
+                <td class="num-cell">${r.expectedText}</td>
+                <td class="center">
+                  ${r.status === 'ok'
+                    ? '<span class="status-tag ok">✓ Doğru</span>'
+                    : r.status === 'err'
+                      ? '<span class="status-tag err">✗ Yanlış</span>'
+                      : '<span class="status-tag empty">○ Boş</span>'}
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('reportModal').classList.add('open');
+  });
+
+  window.closeReport = function() {
+    document.getElementById('reportModal').classList.remove('open');
+  };
+
+  document.getElementById('reportModal').addEventListener('click', (e) => {
+    if (e.target.id === 'reportModal') closeReport();
+  });
+
+  /* ===== HIGHLIGHTER TOOL ===== */
+  let hlActive = false;
+  let activeHl = 'hl-yellow';
+  const btnHlToggle = document.getElementById('btnHlToggle');
+
+  btnHlToggle.addEventListener('click', () => {
+    hlActive = !hlActive;
+    document.body.classList.toggle('hl-mode', hlActive);
+    btnHlToggle.classList.toggle('active', hlActive);
+  });
+
+  document.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      activeHl = sw.dataset.hl;
+      if (!hlActive) {
+        hlActive = true;
+        document.body.classList.add('hl-mode');
+        btnHlToggle.classList.add('active');
+      }
+    });
+  });
+
+  document.getElementById('btnHlClear').addEventListener('click', () => {
+    document.querySelectorAll('.hl-yellow, .hl-pink, .hl-green').forEach(el => {
+      el.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!hlActive) return;
+    const cell = e.target.closest('table.acc-table th, table.acc-table td');
+    if (!cell) return;
+    e.preventDefault();
+    const same = cell.classList.contains(activeHl);
+    cell.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+    if (!same) cell.classList.add(activeHl);
+  });
+
+  /* ===== INLINE CALC TOGGLE & FONT ZOOM ===== */
+  const btnCalcToggle = document.getElementById('btnCalcToggle');
+  btnCalcToggle.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('hide-calc');
+    btnCalcToggle.classList.toggle('active', !hidden);
+  });
+
+  let rootSize = 15;
+  document.getElementById('btnFontInc').addEventListener('click', () => {
+    if (rootSize < 20) {
+      rootSize += 1;
+      document.documentElement.style.setProperty('--root-size', rootSize + 'px');
+    }
+  });
+  document.getElementById('btnFontDec').addEventListener('click', () => {
+    if (rootSize > 13) {
+      rootSize -= 1;
+      document.documentElement.style.setProperty('--root-size', rootSize + 'px');
+    }
+  });
+
+  /* ===== INIT ===== */
+  renderApp();
+})();
+</script>
+</body>
+</html>
