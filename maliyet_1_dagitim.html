@@ -1,0 +1,3851 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Giderlerin 1. Dağıtımı — Örnek Uygulama Seti</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23FFFFFF'%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg-page: #F4F6F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --border-color: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --ink-table-head: #334155;
+
+    --accent: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+
+    --ok-bg: #DCFCE7;
+    --ok-border: #15803D;
+    --ok-text: #15803D;
+
+    --err-bg: #FEE2E2;
+    --err-border: #B91C1C;
+    --err-text: #B91C1C;
+
+    --warn-bg: #FEF3C7;
+    --warn-border: #D97706;
+    --warn-text: #B45309;
+
+    --hl-yellow: #FEF08A;
+    --hl-pink: #FBCFE8;
+    --hl-green: #BBF7D0;
+
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+    --shadow-bar: 0 1px 3px rgba(15, 23, 42, 0.06);
+    --radius-card: 10px;
+    --radius-btn: 7px;
+    --root-size: 15px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    font-size: var(--root-size);
+    scroll-behavior: smooth;
+    /* Odaklanan / kaydırılan hücre yapışkan üst bar ve veri çekmecesinin altında kalmasın */
+    scroll-padding-top: calc(var(--topbar-h, 0px) + var(--drawer-h, 0px) + 14px);
+    scroll-padding-bottom: calc(var(--sheet-h, 0px) + 14px);
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 48px 0;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .num,
+  .ans-input,
+  table.acc-table td.num-cell,
+  .score-pill,
+  .dev-badge {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== STICKY TOP BAR ===== */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-bar);
+  }
+
+  .top-bar-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .brand-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .brand-sub {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tool-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2px 4px;
+  }
+
+  .t-btn {
+    appearance: none;
+    background: var(--bg-surface);
+    color: var(--ink-table-head);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-btn);
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .t-btn:hover {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .t-btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    padding: 4px 8px;
+  }
+
+  .t-btn.ghost:hover {
+    background: #E2E8F0;
+  }
+
+  .t-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  .t-btn.primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  .t-btn.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .swatch:hover { transform: scale(1.12); }
+
+  .swatch.active {
+    border-color: var(--ink-primary);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--accent);
+    transform: scale(1.08);
+  }
+
+  .score-pill {
+    display: none;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--ink-primary);
+  }
+
+  .score-pill.show { display: inline-flex; }
+  .score-pill.perfect {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  /* ===== SECTOR APP SWITCHER BAR ===== */
+  .app-switcher-bar {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .app-switcher-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .app-tabs {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .app-tab {
+    appearance: none;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .app-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .app-tab.active {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  /* Student Info Strip */
+  .student-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .student-input {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+    background: var(--bg-surface);
+    outline: none;
+    width: 150px;
+  }
+
+  .student-input.small { width: 105px; }
+
+  .student-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+  }
+
+  /* ===== STICKY COLLAPSIBLE 2-TAB REFERENCE DRAWER ===== */
+  .drawer-sticky {
+    position: sticky;
+    top: var(--topbar-h, 90px);
+    z-index: 80;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .drawer-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  }
+
+  .drawer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+
+  .drawer-card.collapsed .drawer-bar {
+    border-bottom: none;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+  }
+
+  .drawer-tabs {
+    display: inline-flex;
+    gap: 4px;
+    background: #E2E8F0;
+    padding: 3px;
+    border-radius: 8px;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--bg-surface);
+    color: var(--accent);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+
+  .drawer-body {
+    padding: 10px 12px 12px 12px;
+    max-height: 34vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawer-card.collapsed .drawer-body {
+    display: none;
+  }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .rule-note {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rule-note strong { color: var(--ink-primary); }
+
+  .pedagogy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid #FDE68A;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  /* ===== MAIN CONTAINER & WORKSHEET CARDS ===== */
+  .main-wrap {
+    max-width: 1080px;
+    margin: 18px auto 0 auto;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 18px 20px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .q-heading {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .q-desc {
+    margin: 3px 0 0 0;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+  }
+
+  .quiet-btn {
+    appearance: none;
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-btn);
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .quiet-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .quiet-btn.shown {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  /* ===== FORMULA BAR ===== */
+  .formula-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .formula-bar strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .formula-bar .ans-input {
+    width: 100px;
+    text-align: center;
+  }
+
+  /* ===== TABLES ===== */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+
+  table.acc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    background: var(--bg-surface);
+  }
+
+  table.acc-table th,
+  table.acc-table td {
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 7px 10px;
+    text-align: right;
+    vertical-align: middle;
+    transition: background-color 0.15s ease;
+  }
+
+  table.acc-table th:last-child,
+  table.acc-table td:last-child {
+    border-right: none;
+  }
+
+  table.acc-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  table.acc-table th {
+    background: var(--bg-subtle);
+    color: var(--ink-table-head);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  table.acc-table th.left,
+  table.acc-table td.left {
+    text-align: left;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  table.acc-table td.center {
+    text-align: center;
+    color: var(--ink-muted);
+  }
+
+  table.acc-table tr.total-row td {
+    background: var(--bg-subtle);
+    font-weight: 700;
+    border-top: 1.5px solid var(--border-strong);
+  }
+
+  table.acc-table tr.subtotal-row td {
+    background: #FAFCFF;
+    font-weight: 600;
+  }
+
+  .spotlight-cell {
+    background-color: var(--accent-soft) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+  }
+
+  table.dist2-table {
+    min-width: 860px;
+  }
+
+  table.dist2-table th.sticky-col,
+  table.dist2-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 195px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  table.dist2-table th.sticky-col {
+    background: var(--bg-subtle);
+    z-index: 5;
+  }
+
+  table.dist2-table tr.subtotal-row td.sticky-col {
+    background: #FAFCFF;
+  }
+
+  table.dist2-table tr.total-row td.sticky-col {
+    background: var(--bg-subtle);
+    font-weight: 700;
+  }
+
+  /* ===== INPUTS & INLINE CALC ICONS ===== */
+  .cell-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .ans-input {
+    width: 100%;
+    min-width: 72px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--accent);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ans-input::placeholder {
+    color: #CBD5E1;
+    font-weight: 400;
+  }
+
+  .ans-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+
+  .ans-input.is-correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .ans-input.is-wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+
+  .op-btn {
+    flex-shrink: 0;
+    appearance: none;
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    height: 28px;
+    min-width: 26px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .op-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+
+  .op-btn:active { transform: scale(0.94); }
+
+  body.hide-calc .op-btn { display: none; }
+
+  /* ===== LIVE DEVIATION / BALANCE STRIP ===== */
+  .balance-strip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .balance-title {
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-right: 4px;
+  }
+
+  .dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-muted);
+  }
+
+  .dev-badge.ok {
+    background: var(--ok-bg);
+    border-color: #86EFAC;
+    color: var(--ok-text);
+  }
+
+  .dev-badge.warn {
+    background: var(--warn-bg);
+    border-color: #FCD34D;
+    color: var(--warn-text);
+  }
+
+  .dev-badge.err {
+    background: var(--err-bg);
+    border-color: #FCA5A5;
+    color: var(--err-text);
+  }
+
+  /* ===== HIGHLIGHTER MODE ===== */
+  body.hl-mode table.acc-table th,
+  body.hl-mode table.acc-table td {
+    cursor: crosshair;
+  }
+
+  body.hl-mode .ans-input,
+  body.hl-mode .op-btn {
+    pointer-events: none;
+  }
+
+  .hl-yellow { background-color: var(--hl-yellow) !important; }
+  .hl-pink   { background-color: var(--hl-pink) !important; }
+  .hl-green  { background-color: var(--hl-green) !important; }
+
+  /* ===== REPORT MODAL ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    background: var(--bg-surface);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    overflow: hidden;
+  }
+
+  .modal-head {
+    padding: 14px 18px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .modal-body {
+    padding: 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .modal-foot {
+    padding: 12px 18px;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .report-header {
+    border-bottom: 2px solid var(--ink-primary);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .report-meta {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .report-meta strong { color: var(--ink-primary); }
+
+  .report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .stat-box {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: var(--bg-subtle);
+    text-align: center;
+  }
+
+  .stat-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-lbl {
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .status-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .status-tag.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .status-tag.err { background: var(--err-bg); color: var(--err-text); }
+  .status-tag.empty { background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border-color); }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 400;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .mobile-scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 768px) {
+    /* Mobilde üst bar yapışkan değil: ekranın ~%30'unu kaplamasın */
+    .top-bar { position: static; }
+    .top-bar-inner, .app-switcher-inner { padding: 8px 12px; }
+    .brand-sub { display: none; }
+    /* Veri çekmecesi mobilde alttan açılan sayfa (bottom sheet) */
+    .drawer-sticky {
+      position: fixed;
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0;
+      max-width: none;
+      z-index: 150;
+    }
+    .drawer-card {
+      border-top: 1px solid var(--border-strong);
+      border-radius: 14px 14px 0 0;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .drawer-card.collapsed .drawer-bar { border-radius: 14px 14px 0 0; }
+    .drawer-body { max-height: 46vh; }
+    body { padding-bottom: calc(var(--sheet-h, 56px) + 24px); }
+    .main-wrap { padding: 0 10px; }
+    .card { padding: 14px 12px; }
+    .mobile-scroll-hint { display: block; }
+    .ans-input { font-size: 16px; }
+    .formula-bar .ans-input { width: 88px; }
+    .toast { bottom: calc(var(--sheet-h, 56px) + 14px); }
+  }
+
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  /* ===================================================================
+     EK BİLEŞENLER (v2): durum renkleri, ipucu, teşhis, rapor anlık görünümü
+     =================================================================== */
+
+  /* Doğru / yanlış yalnızca renkle değil ikonla da gösterilir */
+  .ans-input.is-correct,
+  .ans-input.is-wrong,
+  .ans-input.is-revealed {
+    background-repeat: no-repeat;
+    background-position: 6px center;
+    background-size: 12px 12px;
+    padding-left: 22px;
+  }
+  .ans-input.is-correct {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%2315803D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .ans-input.is-wrong {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23B91C1C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  /* Boş alan: yanlıştan farklı, kesik sarı çerçeve */
+  .ans-input.is-empty {
+    background: #FFFBEB;
+    border: 1.5px dashed #F59E0B;
+  }
+  /* Çözümü / ipucu ile açılan hücre */
+  .ans-input.is-revealed {
+    background-color: #F5F3FF;
+    border: 1.5px dashed #8B5CF6;
+    color: #6D28D9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2.6' fill='%236D28D9'/%3E%3Cpath d='M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5z' fill='none' stroke='%236D28D9' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+
+  /* Negatif beklenen (dağıtılan / çıkan) hücreler */
+  .ans-input.neg-cell {
+    border-left: 3px solid #FCA5A5;
+  }
+  .ans-input.neg-cell::placeholder { color: #F1A7A7; }
+
+  .sign-btn {
+    flex-shrink: 0;
+    appearance: none;
+    background: #FFF1F2;
+    color: var(--err-text);
+    border: 1px solid #FECDD3;
+    border-radius: 6px;
+    height: 28px;
+    min-width: 26px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sign-btn:hover { background: #FFE4E6; }
+  body.hl-mode .sign-btn { pointer-events: none; }
+
+  /* Kart üstündeki aksiyonlar ve ilerleme rozeti */
+  .card { scroll-margin-top: calc(var(--topbar-h, 0px) + var(--drawer-h, 0px) + 14px); }
+  .card-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .progress-badge {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-badge.show { display: inline-flex; }
+  .progress-badge.perfect { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok-text); }
+  .progress-badge.partial { background: var(--warn-bg); border-color: #FCD34D; color: var(--warn-text); }
+
+  .hint-btn.lvl-1, .hint-btn.lvl-2, .hint-btn.lvl-3 {
+    background: #FEF9C3;
+    border-color: #FDE047;
+    color: #854D0E;
+  }
+
+  .hint-box {
+    margin: -2px 0 12px 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #FEFCE8;
+    border: 1px solid #FDE68A;
+    font-size: 0.83rem;
+    color: #713F12;
+    line-height: 1.55;
+  }
+  .hint-box p { margin: 0; }
+  .hint-box p + p { margin-top: 5px; }
+  .hint-box .hint-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-right: 6px;
+    color: #A16207;
+  }
+
+  .diag-box {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    font-size: 0.82rem;
+    color: #7C2D12;
+  }
+  .diag-box strong { color: #9A3412; }
+  .diag-box ul { margin: 4px 0 0 0; padding-left: 18px; }
+  .diag-box li + li { margin-top: 3px; }
+  .diag-box .diag-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: #9A3412;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Soru rozeti ve rastgele soru düğmeleri */
+  .question-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--ink-secondary);
+  }
+  .q-badge.random { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+
+  /* Drawer içi dar ekran ipucu */
+  .drawer-card.collapsed .drawer-tabs { opacity: 0.85; }
+
+  /* Rapor: anlık çalışma kâğıdı görünümü */
+  .report-section-title {
+    margin: 18px 0 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .report-help {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    margin: 0 0 12px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+  }
+  .report-help.warn { background: #F5F3FF; border-color: #DDD6FE; color: #5B21B6; }
+  .snapshot .card {
+    box-shadow: none;
+    padding: 10px 0 4px 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0;
+  }
+  .snapshot .q-desc { display: none; }
+  .snapshot .q-heading { font-size: 0.88rem; }
+  .snapshot .card-head { margin-bottom: 6px; }
+  .snapshot table.acc-table { font-size: 0.78rem; }
+  .snapshot table.acc-table th,
+  .snapshot table.acc-table td { padding: 4px 6px; }
+  .snapshot .dist2-table, .snapshot .wide-table { min-width: 0 !important; }
+  .snapshot .sticky-col { position: static !important; min-width: 0 !important; }
+  .snapshot .formula-bar { padding: 6px 8px; margin-bottom: 8px; font-size: 0.8rem; }
+  .snapshot .balance-strip { margin-top: 8px; padding: 6px 8px; }
+  .snap-val {
+    display: inline-block;
+    min-width: 54px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .snap-val.ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok-text); }
+  .snap-val.err { background: var(--err-bg); border-color: #FCA5A5; color: var(--err-text); }
+  .snap-val.empty { background: #FFFBEB; border: 1px dashed #F59E0B; color: #B45309; }
+  .snap-val.revealed { background: #F5F3FF; border: 1px dashed #8B5CF6; color: #6D28D9; }
+  .diag-note { display: block; font-size: 0.72rem; font-weight: 500; color: #9A3412; margin-top: 2px; }
+  .status-tag.revealed { background: #F5F3FF; color: #6D28D9; }
+
+  /* Çok geniş tablolar (gider yeri bazlı paylar) için sabit ilk sütun */
+  table.wide-table { min-width: 920px; }
+  table.wide-table th.sticky-col,
+  table.wide-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 120px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table.wide-table th.sticky-col { background: var(--bg-subtle); z-index: 5; }
+  table.wide-table tr.total-row td.sticky-col { background: var(--bg-subtle); }
+
+
+  /* ===== EK V2 STİLLERİ: Süreklilik, EÜGY alt başlık, Sınav modu, Rapor ===== */
+  .continuity-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+  .continuity-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .continuity-bar a:hover { background: var(--accent-hover); }
+
+  .dept-subhead {
+    margin: 14px 0 8px 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-table-head);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dept-subhead:first-of-type { margin-top: 2px; }
+
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--err-bg);
+    color: var(--err-text);
+    border: 1px solid #FCA5A5;
+  }
+  body.exam-mode .btn-solve,
+  body.exam-mode .hint-btn,
+  body.exam-mode .hint-box { display: none !important; }
+
+  .modal-foot { flex-wrap: wrap; }
+  .cell-hint-label {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+
+  /* ===== 1. DAĞITIM EK STİLLERİ: select, ref-stack, rate-list, dist1-table, analiz ===== */
+  .ans-select {
+    text-align: left;
+    text-align-last: left;
+    cursor: pointer;
+    padding-right: 26px;
+  }
+  .ans-select.is-correct,
+  .ans-select.is-wrong,
+  .ans-select.is-revealed {
+    padding-left: 24px;
+  }
+
+  .ref-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ref-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-table-head);
+    margin: 0 0 4px 0;
+  }
+  .ref-subhead span:last-child {
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rate-row-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    padding-bottom: 5px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .rate-row-head .key-chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .rate-row-calc {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .key-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+
+  table.dist1-table {
+    min-width: 1280px;
+  }
+  table.dist1-table .ans-input {
+    min-width: 118px;
+  }
+  table.dist1-table th.sticky-col,
+  table.dist1-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 185px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+  table.dist1-table th.sticky-col {
+    background: var(--bg-subtle);
+    z-index: 5;
+  }
+  table.dist1-table tr.subtotal-row td.sticky-col {
+    background: #FAFCFF;
+  }
+  table.dist1-table tr.total-row td.sticky-col {
+    background: var(--bg-subtle);
+    font-weight: 700;
+  }
+  table.dist1-table tr.section-divider-row td {
+    background: #E2E8F0;
+    color: var(--ink-table-head);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-align: left;
+    padding: 5px 10px;
+  }
+  table.dist1-table tr.direct-row td {
+    background: #FAFCFF;
+    color: var(--ink-secondary);
+  }
+  table.dist1-table tr.direct-row td.sticky-col {
+    background: #FAFCFF;
+    font-weight: 500;
+  }
+  .cell-meta {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+    text-align: right;
+  }
+  .snapshot .dist1-table { min-width: 0 !important; }
+  .snapshot .cell-meta { display: none; }
+
+  .q-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .q-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-item-text {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+  .q-item .ans-input {
+    background-color: var(--bg-surface);
+  }
+  .q-item .ans-input.is-correct { background-color: var(--ok-bg); }
+  .q-item .ans-input.is-wrong { background-color: var(--err-bg); }
+  .q-item .ans-input.is-empty { background-color: #FFFBEB; }
+  .q-item .ans-input.is-revealed { background-color: #F5F3FF; }
+
+  /* ===== YAZDIRMA ===== */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .toast,
+    .drawer-sticky,
+    .op-btn,
+    .sign-btn,
+    .card-actions,
+    .hint-box,
+    .diag-box,
+    .mobile-scroll-hint,
+    .toolbar,
+    .question-strip,
+    .app-tabs { display: none !important; }
+
+    /* Rapor kapalıyken: çalışma kâğıdının kendisi basılır */
+    body:not(.report-open) .modal-backdrop { display: none !important; }
+    body:not(.report-open) .top-bar { position: static !important; box-shadow: none !important; border: none !important; }
+    body:not(.report-open) .app-switcher-bar { background: none !important; border: none !important; }
+    body:not(.report-open) .main-wrap { max-width: none !important; margin: 8px 0 0 0 !important; padding: 0 !important; }
+    body:not(.report-open) .card { box-shadow: none !important; break-inside: avoid; }
+    body:not(.report-open) .table-wrap { overflow: visible !important; }
+    body:not(.report-open) .dist1-table,
+    body:not(.report-open) .dist2-table,
+    body:not(.report-open) .wide-table { min-width: 0 !important; }
+    body:not(.report-open) .sticky-col { position: static !important; }
+
+    /* Rapor açıkken: yalnızca rapor basılır */
+    body.report-open .top-bar,
+    body.report-open .main-wrap,
+    body.report-open .modal-head,
+    body.report-open .modal-foot { display: none !important; }
+    body.report-open .modal-backdrop {
+      position: static !important;
+      display: block !important;
+      background: none !important;
+      padding: 0 !important;
+      backdrop-filter: none !important;
+    }
+    body.report-open .modal-box {
+      box-shadow: none !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      border-radius: 0 !important;
+      overflow: visible !important;
+    }
+    body.report-open .modal-body {
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    .snapshot .card { break-inside: avoid; }
+    .table-wrap { overflow: visible !important; }
+    table.acc-table { font-size: 11px !important; }
+    table.acc-table th,
+    table.acc-table td { padding: 4px 6px !important; }
+    tr { break-inside: avoid; }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- STICKY TOP BAR -->
+<header class="top-bar" id="topBar">
+  <div class="top-bar-inner">
+    <div class="brand-wrap">
+      <span class="brand-title">Giderlerin 1. Dağıtımı — Örnek Uygulama Seti</span>
+      <span class="brand-sub">Kolay, Orta, Zor · Ortak & Doğrudan Giderlerin Dağıtımı · İnteraktif Çalışma Kâğıdı</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-group" aria-label="Hücre işaretleme aracı">
+        <button type="button" id="btnHlToggle" class="t-btn ghost" data-action="hl-toggle">İşaretle</button>
+        <button type="button" class="swatch active" data-action="hl-color" data-hl="hl-yellow" style="background:#FEF08A;" title="Sarı" aria-label="Sarı işaretleme"></button>
+        <button type="button" class="swatch" data-action="hl-color" data-hl="hl-pink" style="background:#FBCFE8;" title="Pembe" aria-label="Pembe işaretleme"></button>
+        <button type="button" class="swatch" data-action="hl-color" data-hl="hl-green" style="background:#BBF7D0;" title="Yeşil" aria-label="Yeşil işaretleme"></button>
+        <button type="button" id="btnHlClear" class="t-btn ghost" data-action="hl-clear" title="Tüm işaretleri temizle" aria-label="Tüm işaretleri temizle">✕</button>
+      </div>
+
+      <button type="button" id="btnCalcToggle" class="t-btn active" data-action="calc-toggle" title="Satır-içi hesaplama butonlarını göster/gizle">÷ × +</button>
+
+      <div class="tool-group">
+        <button type="button" id="btnFontDec" class="t-btn ghost" data-action="font-dec" title="Yazıyı küçült" aria-label="Yazıyı küçült">A-</button>
+        <button type="button" id="btnFontInc" class="t-btn ghost" data-action="font-inc" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
+      </div>
+
+      <span id="scorePill" class="score-pill" aria-live="polite"></span>
+      <button type="button" id="btnCheckAll" class="t-btn primary" data-action="check-all">Kontrol Et</button>
+      <button type="button" id="btnReport" class="t-btn" data-action="open-report">PDF Rapor</button>
+      <button type="button" id="btnResetAll" class="t-btn" data-action="reset-all">Sıfırla</button>
+    </div>
+  </div>
+
+  <!-- UYGULAMA SEÇİCİ, RASTGELE SORU & ÖĞRENCİ BİLGİSİ -->
+  <div class="app-switcher-bar">
+    <div class="app-switcher-inner">
+      <div class="app-tabs" role="tablist" aria-label="Örnek uygulamalar">
+        <button type="button" class="app-tab active" id="appTab1" role="tab" aria-selected="true" data-action="switch-app" data-app="kolay">1. Marmara Tekstil (Kolay)</button>
+        <button type="button" class="app-tab" id="appTab2" role="tab" aria-selected="false" data-action="switch-app" data-app="orta">2. Metal İşleme (Orta)</button>
+        <button type="button" class="app-tab" id="appTab3" role="tab" aria-selected="false" data-action="switch-app" data-app="zor">3. Yıldız Tekstil (Zor)</button>
+      </div>
+      <div class="question-strip">
+        <span id="questionBadge" class="q-badge">Varsayılan Soru</span>
+        <button type="button" id="btnNewQuestion" class="t-btn" data-action="new-question" title="Tam sayı sonuçlu yeni rastgele soru üret">Yeni Soru</button>
+        <button type="button" id="btnRestorePreset" class="t-btn ghost" data-action="restore-preset" style="display:none;">Varsayılan</button>
+      </div>
+      <div class="student-strip">
+        <input type="text" id="studentName" class="student-input" placeholder="Adı Soyadı (Rapor için)" aria-label="Öğrenci adı soyadı">
+        <input type="text" id="studentClass" class="student-input small" placeholder="Sınıf / No" aria-label="Sınıf veya numara">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- YAPIŞKAN 2 SEKMELİ VERİ ÇEKMECESİ -->
+<div class="drawer-sticky" id="drawerSticky">
+  <div class="drawer-card" id="drawerCard">
+    <div class="drawer-bar">
+      <div class="drawer-tabs" role="tablist" aria-label="Referans veri sekmeleri">
+        <button type="button" id="tabBtn1" class="tab-btn active" role="tab" aria-selected="true" data-action="switch-tab" data-tab="1">1. Verilenler (Giderler ve Ölçüler)</button>
+        <button type="button" id="tabBtn2" class="tab-btn" role="tab" aria-selected="false" data-action="switch-tab" data-tab="2">2. Tablo Verileri (Canlı Özet)</button>
+      </div>
+      <button type="button" id="btnDrawerToggle" class="t-btn" data-action="drawer-toggle" aria-expanded="true">Verileri Gizle</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="tabPane1" class="tab-pane active">
+        <div id="refContainer"></div>
+        <div class="rule-note" id="ruleNote"></div>
+      </div>
+
+      <div id="tabPane2" class="tab-pane">
+        <div class="table-wrap">
+          <table class="acc-table" id="liveSummaryTable"></table>
+        </div>
+        <div class="rule-note">
+          <span>1. Adım dağıtım oranları ve 2. Adım gider yeri toplamları yazdıkça bu özette anlık olarak güncellenir.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANA ÇALIŞMA KÂĞIDI -->
+<main class="main-wrap" id="worksheetMain"></main>
+
+<!-- ÖĞRENCİ ÇÖZÜM RAPORU MODAL -->
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="reportModalTitle">Öğrenci Çözüm Raporu</h3>
+      <button type="button" class="t-btn" data-action="close-report">Kapat ✕</button>
+    </div>
+    <div class="modal-body" id="reportContent"></div>
+    <div class="modal-foot">
+      <button type="button" class="t-btn" data-action="close-report">Kapat</button>
+      <button type="button" class="t-btn" data-action="print-landscape">Yazdır / PDF (Yatay A4)</button>
+      <button type="button" class="t-btn primary" data-action="print-portrait">Yazdır / PDF (Dikey A4)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   MaliyetCore — 2. ve 3. Dağıtım Simülatörleri için Ortak Çekirdek (v2)
+   ============================================================================ */
+(function(global) {
+  'use strict';
+
+  /* ===== GÜVENLİK: HTML KAÇIŞ ===== */
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  /* ===== AKILLI TR / EN SAYI AYRIŞTIRMA & BİÇİMLEME ===== */
+  function parseAcc(raw) {
+    if (raw === null || raw === undefined) return { type: 'empty', val: null };
+    let s = String(raw).trim();
+    if (s === '') return { type: 'empty', val: null };
+    if (s === '-' || s === '—' || s === '−') return { type: 'dash', val: null };
+
+    // % ve boşlukları temizle
+    s = s.replace(/%/g, '').replace(/\s+/g, '');
+
+    let isNeg = false;
+    if (s.startsWith('(') && s.endsWith(')')) {
+      isNeg = true;
+      s = s.slice(1, -1);
+    } else if (s.startsWith('-') || s.startsWith('−')) {
+      isNeg = true;
+      s = s.slice(1);
+    }
+
+    if (s === '') return { type: 'dash', val: null };
+
+    const hasComma = s.includes(',');
+    const hasDot = s.includes('.');
+
+    if (hasComma && hasDot) {
+      // Son görünen ayırıcı ondalık ayırıcıdır (TR: 15.000,50 | EN: 1,200.50)
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
+    } else if (hasComma) {
+      // Yalnız virgül: TR ondalık (0,8 | 272,73 | 100,000)
+      const commaParts = s.split(',');
+      if (commaParts.length > 2) return { type: 'invalid', val: null };
+      s = s.replace(',', '.');
+    } else if (hasDot) {
+      // Yalnız nokta: ondalık mı binlik mi ayır
+      const parts = s.split('.');
+      if (parts.length === 2 && (parts[0] === '0' || parts[1].length !== 3)) {
+        // Ondalık nokta: 0.80, 2.5, 272.73
+      } else {
+        // Binlik ayırıcı: 15.000, 1.200.000
+        s = s.replace(/\./g, '');
+      }
+    }
+
+    const num = Number(s);
+    if (!Number.isFinite(num)) return { type: 'invalid', val: null };
+    const result = isNeg ? -Math.abs(num) : num;
+    return { type: 'number', val: Object.is(result, -0) ? 0 : result };
+  }
+
+  function formatAcc(num, opts) {
+    if (num === null || num === undefined || !Number.isFinite(num)) return '';
+    if (Object.is(num, -0) || Math.abs(num) < 1e-9) {
+      return (opts && opts.isPct) ? '%0' : '0';
+    }
+    const isRate = opts === true || Boolean(opts && opts.isRate);
+    const isPct = Boolean(opts && opts.isPct);
+    const isNeg = num < 0;
+
+    let fmtOpts;
+    if (isRate) {
+      const needsMin = !Number.isInteger(Number(num.toFixed(4))) || Math.abs(num) < 10;
+      fmtOpts = needsMin
+        ? { minimumFractionDigits: 2, maximumFractionDigits: 4 }
+        : { maximumFractionDigits: 4 };
+    } else {
+      fmtOpts = { maximumFractionDigits: 2 };
+    }
+
+    const formatted = Math.abs(num).toLocaleString('tr-TR', fmtOpts);
+    const signed = isNeg ? '-' + formatted : formatted;
+    return isPct ? '%' + signed : signed;
+  }
+
+  function formatInputValue(inp, num) {
+    return formatAcc(num, {
+      isRate: inp.dataset.rate === '1',
+      isPct: inp.dataset.percent === '1'
+    });
+  }
+
+  function getTolerance(inp) {
+    if (inp.dataset.rate === '1') return 0.001;
+    if (inp.dataset.percent === '1') return 0.05;
+    return 0.01;
+  }
+
+  function isValueCorrect(val, expected, inp) {
+    return Math.abs(val - expected) <= getTolerance(inp);
+  }
+
+  function isSelectInput(inp) {
+    return Boolean(inp && (inp.tagName === 'SELECT' || inp.dataset.type === 'select'));
+  }
+
+  function getSelectLabel(inp, value) {
+    if (!inp) return value || '—';
+    const v = String(value === null || value === undefined ? '' : value);
+    if (v === '') return '—';
+    const opt = Array.from(inp.options || []).find(o => o.value === v);
+    return opt ? opt.textContent : v;
+  }
+
+  function createEmptyAppState() {
+    return {
+      values: {},
+      backup: {},
+      shown: {},
+      revealedSections: {},
+      revealedCells: {},
+      hintLevels: {},
+      hintCount: 0,
+      customRaw: null,
+      questionNo: 1
+    };
+  }
+
+  function cloneData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  /* ===== ORTAK MOTOR ===== */
+  function createEngine(config) {
+    const STORAGE_KEY = config.storageKey;
+    const params = new URLSearchParams(global.location.search);
+    const isExamMode = params.get('sinav') === '1';
+
+    const appIds = Object.keys(config.presets);
+    let currentAppId = config.defaultAppId || appIds[0];
+
+    // URL hash üzerinden uygulama seçimi (#tekstil, #gida, #mobilya, #konfeksiyon)
+    const hashId = (global.location.hash || '').replace(/^#/, '').trim();
+    if (hashId && config.presets[hashId]) {
+      currentAppId = hashId;
+    }
+
+    const store = {
+      apps: {},
+      studentName: '',
+      studentClass: '',
+      currentAppId
+    };
+
+    function ensureAppState(appId) {
+      if (!store.apps[appId]) store.apps[appId] = createEmptyAppState();
+      const s = store.apps[appId];
+      if (!s.values || typeof s.values !== 'object') s.values = {};
+      if (!s.backup || typeof s.backup !== 'object') s.backup = {};
+      if (!s.shown || typeof s.shown !== 'object') s.shown = {};
+      if (!s.revealedSections || typeof s.revealedSections !== 'object') s.revealedSections = {};
+      if (!s.revealedCells || typeof s.revealedCells !== 'object') s.revealedCells = {};
+      if (!s.hintLevels || typeof s.hintLevels !== 'object') s.hintLevels = {};
+      if (typeof s.hintCount !== 'number') s.hintCount = 0;
+      if (typeof s.questionNo !== 'number') s.questionNo = 1;
+      return s;
+    }
+
+    appIds.forEach(ensureAppState);
+
+    function loadStorage() {
+      try {
+        const raw = global.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.apps && typeof parsed.apps === 'object') {
+            appIds.forEach(id => {
+              if (parsed.apps[id]) {
+                store.apps[id] = Object.assign(createEmptyAppState(), parsed.apps[id]);
+                ensureAppState(id);
+              }
+            });
+          }
+          if (typeof parsed.studentName === 'string') store.studentName = parsed.studentName;
+          if (typeof parsed.studentClass === 'string') store.studentClass = parsed.studentClass;
+          if (!hashId && parsed.currentAppId && config.presets[parsed.currentAppId]) {
+            currentAppId = parsed.currentAppId;
+          }
+        }
+      } catch (e) {
+        /* localStorage kullanılamıyor */
+      }
+    }
+
+    function saveStorage() {
+      try {
+        store.currentAppId = currentAppId;
+        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        /* localStorage kullanılamıyor */
+      }
+    }
+
+    function getActiveState() {
+      return ensureAppState(currentAppId);
+    }
+
+    function getActiveApp() {
+      const s = getActiveState();
+      const raw = s.customRaw ? s.customRaw : config.presets[currentAppId];
+      return config.compute(raw);
+    }
+
+    /* ===== TOAST ===== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ===== LAYOUT / DİNAMİK YAPIŞKAN ÖLÇÜMÜ (H7) ===== */
+    let drawerPinned = false;
+    let drawerAutoCollapsed = false;
+    let lastAutoToggleAt = 0;
+    let isProgrammaticFocus = false;
+
+    function measureLayout() {
+      const root = document.documentElement;
+      const topBar = document.getElementById('topBar');
+      const drawerCard = document.getElementById('drawerCard');
+      const isMobile = global.innerWidth <= 768;
+
+      if (topBar) {
+        const h = Math.ceil(topBar.getBoundingClientRect().height);
+        root.style.setProperty('--topbar-h', (isMobile ? 0 : h) + 'px');
+      }
+      if (drawerCard) {
+        const dh = Math.ceil(drawerCard.getBoundingClientRect().height);
+        if (isMobile) {
+          root.style.setProperty('--sheet-h', dh + 'px');
+          root.style.setProperty('--drawer-h', '0px');
+        } else {
+          root.style.setProperty('--drawer-h', dh + 'px');
+          root.style.setProperty('--sheet-h', '0px');
+        }
+      }
+    }
+
+    function setDrawerCollapsed(collapsed, opts) {
+      const drawerCard = document.getElementById('drawerCard');
+      const btn = document.getElementById('btnDrawerToggle');
+      if (!drawerCard || !btn) return;
+      drawerCard.classList.toggle('collapsed', collapsed);
+      btn.textContent = collapsed ? 'Verileri Göster' : 'Verileri Gizle';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (opts && opts.manual) {
+        drawerPinned = !collapsed;
+        drawerAutoCollapsed = false;
+      }
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function initLayoutObservers() {
+      const topBar = document.getElementById('topBar');
+      const drawerCard = document.getElementById('drawerCard');
+      let wasMobile = global.innerWidth <= 768;
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => measureLayout());
+        if (topBar) ro.observe(topBar);
+        if (drawerCard) ro.observe(drawerCard);
+      }
+      global.addEventListener('resize', () => {
+        const nowMobile = global.innerWidth <= 768;
+        if (!wasMobile && nowMobile) {
+          setDrawerCollapsed(true);
+        }
+        wasMobile = nowMobile;
+        measureLayout();
+      });
+      global.addEventListener('scroll', () => {
+        if (global.innerWidth <= 768) return;
+        const card = document.getElementById('drawerCard');
+        if (!card) return;
+        const now = Date.now();
+        if (now - lastAutoToggleAt < 400) return;
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - global.innerHeight);
+        if (global.scrollY > 280 && maxScroll > 420) {
+          if (!card.classList.contains('collapsed') && !drawerPinned) {
+            lastAutoToggleAt = now;
+            setDrawerCollapsed(true);
+            drawerAutoCollapsed = true;
+          }
+        } else if (global.scrollY <= 10 && drawerAutoCollapsed) {
+          lastAutoToggleAt = now;
+          setDrawerCollapsed(false);
+          drawerAutoCollapsed = false;
+        }
+      }, { passive: true });
+
+      // Mobilde ilk açılışta alt çekmece kapalı başlasın
+      if (global.innerWidth <= 768) {
+        setDrawerCollapsed(true);
+      }
+      measureLayout();
+    }
+
+    /* ===== SEKMELER & VERİ ÇEKMECESİ ===== */
+    function switchTab(no) {
+      const b1 = document.getElementById('tabBtn1');
+      const b2 = document.getElementById('tabBtn2');
+      const p1 = document.getElementById('tabPane1');
+      const p2 = document.getElementById('tabPane2');
+      if (!b1 || !b2 || !p1 || !p2) return;
+      b1.classList.toggle('active', no === 1);
+      b2.classList.toggle('active', no === 2);
+      b1.setAttribute('aria-selected', no === 1 ? 'true' : 'false');
+      b2.setAttribute('aria-selected', no === 2 ? 'true' : 'false');
+      p1.classList.toggle('active', no === 1);
+      p2.classList.toggle('active', no === 2);
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function updateAppTabsUI() {
+      document.querySelectorAll('.app-tab').forEach(btn => {
+        const isActive = btn.dataset.app === currentAppId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      const s = getActiveState();
+      const qBadge = document.getElementById('questionBadge');
+      const btnRestore = document.getElementById('btnRestorePreset');
+      if (qBadge) {
+        if (s.customRaw) {
+          qBadge.textContent = `Rastgele Soru #${s.questionNo}`;
+          qBadge.classList.add('random');
+        } else {
+          qBadge.textContent = 'Varsayılan Soru';
+          qBadge.classList.remove('random');
+        }
+      }
+      if (btnRestore) {
+        btnRestore.style.display = s.customRaw ? 'inline-flex' : 'none';
+      }
+    }
+
+    /* ===== DEĞER KAYDET / YÜKLE ===== */
+    function saveCurrentInputs() {
+      const s = getActiveState();
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        s.values[inp.id] = inp.value;
+      });
+      saveStorage();
+    }
+
+    function restoreCurrentInputs() {
+      const s = getActiveState();
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        if (s.values[inp.id] !== undefined) {
+          inp.value = s.values[inp.id];
+        }
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        if (s.shown[sec] || s.revealedCells[inp.id]) {
+          inp.classList.add('is-revealed');
+        }
+      });
+    }
+
+    /* ===== ERİŞİLEBİLİRLİK (H9) ===== */
+    function enhanceAccessibility() {
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        if (!inp.getAttribute('aria-label') && inp.dataset.label) {
+          inp.setAttribute('aria-label', inp.dataset.label);
+        }
+        if (!isSelectInput(inp)) {
+          inp.setAttribute('inputmode', 'decimal');
+        }
+      });
+    }
+
+    /* ===== İPUCU & ÇÖZÜM BUTONLARINI SENKRONLA ===== */
+    function renderHintBox(sec) {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const level = s.hintLevels[sec] || 0;
+      const box = document.getElementById('hintBox_' + sec);
+      if (!box) return;
+      if (isExamMode || level <= 0) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      const hints = config.getHints(app, sec) || {};
+      const lines = [];
+      if (level >= 1 && hints.l1) {
+        lines.push(`<p><span class="hint-tag">İpucu 1 (Formül):</span>${hints.l1}</p>`);
+      }
+      if (level >= 2 && hints.l2) {
+        lines.push(`<p><span class="hint-tag">İpucu 2 (Veri):</span>${hints.l2}</p>`);
+      }
+      if (level >= 3) {
+        lines.push(`<p><span class="hint-tag">İpucu 3 (Adım):</span>Sıradaki boş veya yanlış hücre mor kesik çerçeveyle dolduruldu. Tekrar tıklayarak bir hücre daha açabilirsiniz.</p>`);
+      }
+      box.innerHTML = lines.join('');
+      box.hidden = lines.length === 0;
+    }
+
+    function syncSectionButtons() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      config.getSectionOrder(app).forEach(sec => {
+        const btnSolve = document.getElementById('btnSolve_' + sec);
+        if (btnSolve) {
+          const isShown = Boolean(s.shown[sec]);
+          btnSolve.textContent = isShown ? 'Çözümü Gizle' : 'Çözümü Göster';
+          btnSolve.classList.toggle('shown', isShown);
+        }
+        const btnHint = document.getElementById('btnHint_' + sec);
+        if (btnHint) {
+          const lvl = s.hintLevels[sec] || 0;
+          btnHint.classList.remove('lvl-1', 'lvl-2', 'lvl-3');
+          if (lvl > 0) btnHint.classList.add('lvl-' + Math.min(lvl, 3));
+          btnHint.textContent = lvl === 0 ? 'İpucu' : (lvl >= 3 ? 'İpucu (3/3) +' : `İpucu (${lvl}/3)`);
+        }
+        renderHintBox(sec);
+      });
+    }
+
+    /* ===== ÇÖZÜMÜ GÖSTER / GİZLE (H2, H3, H5) ===== */
+    function toggleSolution(sec) {
+      if (isExamMode) {
+        showToast('Sınav modunda çözüm gösterilemez.');
+        return;
+      }
+      const s = getActiveState();
+      const secEl = document.querySelector(`[data-sec="${sec}"]`);
+      if (!secEl) return;
+      const inputs = Array.from(secEl.querySelectorAll('.ans-input'));
+
+      if (!s.shown[sec]) {
+        // Önce mevcut öğrenci cevaplarını yedekle
+        const snap = {};
+        inputs.forEach(inp => { snap[inp.id] = inp.value; });
+        s.backup[sec] = snap;
+        s.shown[sec] = true;
+        s.revealedSections[sec] = true;
+
+        inputs.forEach(inp => {
+          if (isSelectInput(inp)) {
+            inp.value = inp.dataset.expected || '';
+          } else {
+            inp.value = formatInputValue(inp, Number(inp.dataset.expected));
+          }
+          inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          inp.classList.add('is-revealed');
+        });
+        showToast('Çözüm gösterildi. Bu adım raporda "Çözüm görüntülendi" olarak işaretlenir.');
+      } else {
+        // Öğrencinin önceki cevaplarını geri yükle
+        s.shown[sec] = false;
+        const snap = s.backup[sec] || {};
+        inputs.forEach(inp => {
+          inp.value = snap[inp.id] !== undefined ? snap[inp.id] : '';
+          inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          inp.classList.toggle('is-revealed', Boolean(s.revealedCells[inp.id]));
+        });
+        delete s.backup[sec];
+        showToast('Çözüm gizlendi; önceki cevaplarınız geri yüklendi.');
+      }
+
+      saveCurrentInputs();
+      syncSectionButtons();
+      const app = getActiveApp();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+      updateScorePillFromState();
+    }
+
+    /* ===== 3 KADEMELİ İPUCU (A4) ===== */
+    function triggerHint(sec) {
+      if (isExamMode) {
+        showToast('Sınav modunda ipucu kullanılamaz.');
+        return;
+      }
+      const app = getActiveApp();
+      const s = getActiveState();
+      const prev = s.hintLevels[sec] || 0;
+      const next = Math.min(prev + 1, 3);
+      s.hintLevels[sec] = next;
+      s.hintCount = (s.hintCount || 0) + 1;
+
+      if (next === 2) {
+        const hints = config.getHints(app, sec) || {};
+        if (hints.tab) switchTab(hints.tab);
+        const drawerCard = document.getElementById('drawerCard');
+        if (drawerCard && drawerCard.classList.contains('collapsed')) {
+          setDrawerCollapsed(false);
+        }
+        if (config.updateSpotlight) config.updateSpotlight(app, sec);
+        showToast('İlgili veriler üst panelde vurgulandı.');
+      } else if (next === 3) {
+        const secEl = document.querySelector(`[data-sec="${sec}"]`);
+        if (secEl) {
+          const inputs = Array.from(secEl.querySelectorAll('.ans-input'));
+          const target = inputs.find(inp => {
+            if (isSelectInput(inp)) return inp.value !== (inp.dataset.expected || '');
+            const p = parseAcc(inp.value);
+            if (p.type !== 'number') return true;
+            return !isValueCorrect(p.val, Number(inp.dataset.expected), inp);
+          });
+          if (target) {
+            if (isSelectInput(target)) {
+              target.value = target.dataset.expected || '';
+            } else {
+              target.value = formatInputValue(target, Number(target.dataset.expected));
+            }
+            s.revealedCells[target.id] = true;
+            target.classList.remove('is-correct', 'is-wrong', 'is-empty');
+            target.classList.add('is-revealed');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.focus({ preventScroll: true });
+            showToast(`"${target.dataset.label || target.id}" hücresi dolduruldu (yardımlı).`);
+          } else {
+            showToast('Bu adımdaki tüm hücreler zaten doğru.');
+          }
+        }
+      } else {
+        showToast('Formül ipucu açıldı.');
+      }
+
+      saveCurrentInputs();
+      syncSectionButtons();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+    }
+
+    /* ===== DEĞERLENDİRME & HATA TEŞHİSİ (H3, H4, H9, A5, C2) ===== */
+    function updateScorePillFromState() {
+      const pill = document.getElementById('scorePill');
+      if (!pill || !pill.classList.contains('show')) return;
+      // Mevcut sonuçları yenile
+      evaluateAll(false);
+    }
+
+    function evaluateAll(scrollToFirst) {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+
+      let correct = 0;
+      let wrong = 0;
+      let empty = 0;
+      let revealed = 0;
+      const rows = [];
+      const evalMap = {};
+      const secStats = {};
+
+      config.getSectionOrder(app).forEach(sec => {
+        secStats[sec] = { total: 0, ok: 0, err: 0, empty: 0, revealed: 0 };
+      });
+
+      inputs.forEach(inp => {
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        const isSel = isSelectInput(inp);
+        const expectedRaw = inp.dataset.expected;
+        const expected = isSel ? expectedRaw : Number(expectedRaw);
+        const p = isSel ? { type: inp.value ? 'select' : 'empty', val: inp.value } : parseAcc(inp.value);
+        const isRev = Boolean(s.revealedSections[sec] || s.revealedCells[inp.id]);
+
+        inp.classList.remove('is-correct', 'is-wrong', 'is-empty', 'is-revealed');
+
+        let status;
+        if (isRev) {
+          status = 'revealed';
+          revealed++;
+          inp.classList.add('is-revealed');
+        } else if (isSel) {
+          if (!inp.value) {
+            status = 'empty';
+            empty++;
+            inp.classList.add('is-empty');
+          } else if (inp.value === expectedRaw) {
+            status = 'ok';
+            correct++;
+            inp.classList.add('is-correct');
+          } else {
+            status = 'err';
+            wrong++;
+            inp.classList.add('is-wrong');
+          }
+        } else if (p.type === 'empty') {
+          status = 'empty';
+          empty++;
+          inp.classList.add('is-empty');
+        } else if (p.type === 'number' && isValueCorrect(p.val, expected, inp)) {
+          status = 'ok';
+          correct++;
+          inp.classList.add('is-correct');
+        } else {
+          status = 'err';
+          wrong++;
+          inp.classList.add('is-wrong');
+        }
+
+        if (secStats[sec]) {
+          secStats[sec].total++;
+          secStats[sec][status]++;
+        }
+
+        evalMap[inp.id] = { id: inp.id, sec, status, parsed: p, expected, raw: inp.value, inp, isSelect: isSel };
+
+        const expText = isSel ? getSelectLabel(inp, expectedRaw) : formatInputValue(inp, expected);
+        const userText = isSel
+          ? getSelectLabel(inp, inp.value)
+          : (p.type === 'number' ? formatInputValue(inp, p.val) : (inp.value.trim() || '—'));
+
+        rows.push({
+          id: inp.id,
+          sec,
+          label: inp.dataset.label || inp.id,
+          userText,
+          expectedText: expText,
+          status,
+          diagNote: ''
+        });
+      });
+
+      // Bölüm ilerleme rozetleri (C2)
+      Object.keys(secStats).forEach(sec => {
+        const st = secStats[sec];
+        const badge = document.getElementById('prog_' + sec);
+        if (!badge) return;
+        badge.classList.add('show');
+        badge.classList.remove('perfect', 'partial');
+        if (st.ok === st.total && st.total > 0) {
+          badge.textContent = `${st.ok}/${st.total} doğru ✓`;
+          badge.classList.add('perfect');
+        } else if (st.revealed > 0 && st.ok + st.revealed === st.total) {
+          badge.textContent = `${st.ok}/${st.total} bağımsız · ${st.revealed} yardımlı`;
+          badge.classList.add('partial');
+        } else {
+          badge.textContent = `${st.ok}/${st.total} doğru`;
+          if (st.ok > 0) badge.classList.add('partial');
+        }
+      });
+
+      // Hata teşhisleri (A5)
+      const diags = config.diagnose ? (config.diagnose(app, s, evalMap) || []) : [];
+      const diagBySec = {};
+      const diagById = {};
+      diags.forEach(d => {
+        if (!diagBySec[d.sec]) diagBySec[d.sec] = [];
+        diagBySec[d.sec].push(d);
+        if (d.targetId) diagById[d.targetId] = d.plain || d.msg;
+      });
+
+      rows.forEach(r => {
+        if (diagById[r.id]) r.diagNote = diagById[r.id];
+      });
+
+      config.getSectionOrder(app).forEach(sec => {
+        const box = document.getElementById('diagBox_' + sec);
+        if (!box) return;
+        const list = diagBySec[sec] || [];
+        if (list.length === 0) {
+          box.hidden = true;
+          box.innerHTML = '';
+        } else {
+          box.hidden = false;
+          box.innerHTML = `<strong>Hata Teşhisi:</strong><ul>${list.map(d => {
+            const link = d.targetId
+              ? ` <button type="button" class="diag-link" data-action="focus-cell" data-target="${escapeHtml(d.targetId)}">Hücreye git →</button>`
+              : '';
+            return `<li>${escapeHtml(d.msg)}${link}</li>`;
+          }).join('')}</ul>`;
+        }
+      });
+
+      // Üst puan rozeti
+      const total = inputs.length;
+      const pill = document.getElementById('scorePill');
+      if (pill) {
+        pill.classList.add('show');
+        pill.classList.toggle('perfect', correct === total && total > 0);
+        pill.textContent = revealed > 0
+          ? `${correct}/${total} Doğru · ${revealed} Yardımlı`
+          : `${correct}/${total} Doğru`;
+      }
+
+      config.updateBalanceStrip(app);
+
+      // İlk yanlış veya boş hücreye kaydır (C2) — renk/durum sınıfını silmeden odakla
+      if (scrollToFirst) {
+        const firstWrong = document.querySelector('#worksheetMain .ans-input.is-wrong');
+        const firstEmpty = document.querySelector('#worksheetMain .ans-input.is-empty');
+        const focusEl = firstWrong || firstEmpty;
+        if (focusEl) {
+          focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          isProgrammaticFocus = true;
+          focusEl.focus({ preventScroll: true });
+          isProgrammaticFocus = false;
+        } else if (correct === total && revealed === 0) {
+          showToast('Tebrikler! Tüm alanlar doğru.');
+        }
+      }
+
+      return { correct, wrong, empty, revealed, total, rows, diags, secStats };
+    }
+
+    /* ===== RAPOR MODAL & YAZDIRMA (H3, H8, H9, C4) ===== */
+    let lastFocusedBeforeModal = null;
+
+    function buildSnapshotHtml(evalMap) {
+      const main = document.getElementById('worksheetMain');
+      if (!main) return '';
+      const clone = main.cloneNode(true);
+
+      // Gereksiz etkileşim öğelerini temizle
+      clone.querySelectorAll('.op-btn, .sign-btn, .card-actions, .hint-box, .diag-box, .mobile-scroll-hint, .continuity-bar').forEach(el => el.remove());
+
+      // Input ve select öğelerini statik span'a çevir
+      clone.querySelectorAll('.ans-input').forEach(inp => {
+        const ev = evalMap[inp.id];
+        const span = document.createElement('span');
+        span.className = 'snap-val';
+        if (ev) {
+          span.classList.add(ev.status);
+          if (ev.isSelect) {
+            span.textContent = getSelectLabel(inp, ev.raw);
+          } else {
+            span.textContent = ev.parsed.type === 'number'
+              ? formatInputValue(inp, ev.parsed.val)
+              : (ev.raw.trim() || '—');
+          }
+        } else {
+          span.textContent = isSelectInput(inp) ? getSelectLabel(inp, inp.value) : (inp.value || '—');
+        }
+        inp.replaceWith(span);
+      });
+
+      return `<div class="snapshot">${clone.innerHTML}</div>`;
+    }
+
+    function openReport() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const res = evaluateAll(false);
+      const evalMap = {};
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        const isSel = isSelectInput(inp);
+        const isRev = Boolean(s.revealedSections[sec] || s.revealedCells[inp.id]);
+        if (isSel) {
+          const status = isRev ? 'revealed' : (!inp.value ? 'empty' : (inp.value === (inp.dataset.expected || '') ? 'ok' : 'err'));
+          evalMap[inp.id] = { status, parsed: { type: inp.value ? 'select' : 'empty', val: inp.value }, raw: inp.value, isSelect: true };
+        } else {
+          const expected = Number(inp.dataset.expected);
+          const p = parseAcc(inp.value);
+          const status = isRev ? 'revealed' : (p.type === 'empty' ? 'empty' : (p.type === 'number' && isValueCorrect(p.val, expected, inp) ? 'ok' : 'err'));
+          evalMap[inp.id] = { status, parsed: p, raw: inp.value, isSelect: false };
+        }
+      });
+
+      const sNameRaw = (document.getElementById('studentName')?.value || '').trim();
+      const sClassRaw = (document.getElementById('studentClass')?.value || '').trim();
+      const sName = escapeHtml(sNameRaw || 'Belirtilmedi');
+      const sClass = escapeHtml(sClassRaw || 'Belirtilmedi');
+      const pct = res.total > 0 ? Math.round((res.correct / res.total) * 100) : 0;
+      const nowStr = new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+
+      const revealedSecs = config.getSectionOrder(app).filter(sec => s.revealedSections[sec]);
+      const revCellCount = Object.keys(s.revealedCells).filter(k => s.revealedCells[k]).length;
+      const hasAid = revealedSecs.length > 0 || revCellCount > 0 || s.hintCount > 0;
+
+      const aidNotes = [];
+      if (revealedSecs.length > 0) {
+        const names = revealedSecs.map(sec => config.getSectionTitle ? config.getSectionTitle(app, sec) : sec).join(', ');
+        aidNotes.push(`Çözüm görüntülendi (${escapeHtml(names)}) — bu alanlar bağımsız başarı puanına dahil edilmedi.`);
+      }
+      if (revCellCount > 0) {
+        aidNotes.push(`İpucu ile açılan hücre: ${revCellCount}.`);
+      }
+      if (s.hintCount > 0) {
+        aidNotes.push(`Kullanılan ipucu: ${s.hintCount}.`);
+      }
+
+      const balExtra = config.getReportBalanceBadge ? config.getReportBalanceBadge(app) : '';
+      const qText = s.customRaw ? `Rastgele Soru #${s.questionNo}` : 'Varsayılan Soru';
+
+      const reportEl = document.getElementById('reportContent');
+      reportEl.innerHTML = `
+        <div class="report-header">
+          <div>
+            <div style="font-size:1.05rem; font-weight:700; color:var(--ink-primary);">${escapeHtml(config.reportTitle)}</div>
+            <div style="font-size:0.84rem; color:var(--ink-secondary);">${escapeHtml(app.name)} (${escapeHtml(app.sector)}) · ${escapeHtml(qText)}${isExamMode ? ' · Sınav Modu' : ''}</div>
+          </div>
+          <div class="report-meta" style="text-align:right;">
+            <div><strong>Adı Soyadı:</strong> ${sName}</div>
+            <div><strong>Sınıf / No:</strong> ${sClass} · <strong>Tarih:</strong> ${escapeHtml(nowStr)}</div>
+          </div>
+        </div>
+
+        <div class="report-stats">
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--ok-text);">${res.correct}</div>
+            <div class="stat-lbl">Bağımsız Doğru</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--err-text);">${res.wrong}</div>
+            <div class="stat-lbl">Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--ink-muted);">${res.empty}</div>
+            <div class="stat-lbl">Boş</div>
+          </div>
+          ${res.revealed > 0 ? `
+          <div class="stat-box">
+            <div class="stat-val" style="color:#6D28D9;">${res.revealed}</div>
+            <div class="stat-lbl">Yardımlı / Çözüm</div>
+          </div>` : ''}
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--accent);">%${pct}</div>
+            <div class="stat-lbl">Bağımsız Başarı</div>
+          </div>
+          ${balExtra}
+        </div>
+
+        ${hasAid ? `<div class="report-help warn"><strong>Yardım / Çözüm Kaydı:</strong> ${aidNotes.join(' ')}</div>` : ''}
+
+        <h4 class="report-section-title">Çalışma Kâğıdı ve Tablolar</h4>
+        ${buildSnapshotHtml(evalMap)}
+
+        <h4 class="report-section-title">Alan Bazlı Değerlendirme Dökümü</h4>
+        <div class="table-wrap">
+          <table class="acc-table">
+            <thead>
+              <tr>
+                <th class="left">İşlem / Tablo Alanı</th>
+                <th>Öğrenci Cevabı</th>
+                <th>Doğru Cevap</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${res.rows.map(r => `
+                <tr>
+                  <td class="left">${escapeHtml(r.label)}${r.diagNote ? `<span class="diag-note">${escapeHtml(r.diagNote)}</span>` : ''}</td>
+                  <td class="num-cell">${escapeHtml(r.userText)}</td>
+                  <td class="num-cell">${escapeHtml(r.expectedText)}</td>
+                  <td class="center">
+                    ${r.status === 'ok'
+                      ? '<span class="status-tag ok">✓ Doğru</span>'
+                      : r.status === 'revealed'
+                        ? '<span class="status-tag revealed">◉ Çözüm görüntülendi</span>'
+                        : r.status === 'err'
+                          ? '<span class="status-tag err">✗ Yanlış</span>'
+                          : '<span class="status-tag empty">○ Boş</span>'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      lastFocusedBeforeModal = document.activeElement;
+      document.body.classList.add('report-open');
+      const modal = document.getElementById('reportModal');
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('[data-action="close-report"]');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeReport() {
+      const modal = document.getElementById('reportModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      document.body.classList.remove('report-open');
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    function printReport(orientation) {
+      let styleEl = document.getElementById('printPageStyle');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'printPageStyle';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = orientation === 'landscape'
+        ? '@page { size: A4 landscape; margin: 10mm; }'
+        : '@page { size: A4 portrait; margin: 12mm; }';
+      global.print();
+    }
+
+    /* ===== SATIR-İÇİ HESAPLAMA ARAÇLARI ===== */
+    function setCalculatedValue(resId, value, isRate) {
+      const target = document.getElementById(resId);
+      if (!target) return;
+      const opts = { isRate: Boolean(isRate) || target.dataset.rate === '1', isPct: target.dataset.percent === '1' };
+      target.value = formatAcc(value, opts);
+      target.classList.remove('is-correct', 'is-wrong', 'is-empty');
+      saveCurrentInputs();
+      const app = getActiveApp();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+    }
+
+    function doDivide(aId, bId, resId, isRate) {
+      const a = parseAcc(document.getElementById(aId)?.value);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce bölünecek sayıları yazın.');
+        return;
+      }
+      if (b.val === 0) {
+        showToast('Sıfıra bölünemez.');
+        return;
+      }
+      setCalculatedValue(resId, Number((a.val / b.val).toFixed(4)), isRate);
+    }
+
+    function doMultiply(aId, bId, resId) {
+      const a = parseAcc(document.getElementById(aId)?.value);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce dağıtım anahtarı ve oranı yazın.');
+        return;
+      }
+      setCalculatedValue(resId, Number((a.val * b.val).toFixed(2)), false);
+    }
+
+    function doMulConst(constVal, bId, resId) {
+      const k = Number(constVal);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (!Number.isFinite(k)) return;
+      if (b.type !== 'number') {
+        showToast('Önce 1. Adımda ilgili dağıtım oranını hesaplayın.');
+        return;
+      }
+      setCalculatedValue(resId, Number((k * b.val).toFixed(2)), false);
+    }
+
+    function doSum(ids, resId, baseRaw) {
+      const baseNum = (baseRaw !== undefined && baseRaw !== '') ? Number(baseRaw) : 0;
+      const hasBase = Number.isFinite(baseNum) && baseNum !== 0;
+      let sum = hasBase ? baseNum : 0;
+      let hasNum = false;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const p = parseAcc(el.value);
+        if (p.type === 'number') {
+          sum += p.val;
+          hasNum = true;
+        }
+      }
+      if (!hasNum && !(ids.length === 0 && hasBase)) {
+        showToast('Önce toplanacak hücrelere sayı yazın.');
+        return;
+      }
+      setCalculatedValue(resId, Number(sum.toFixed(2)), false);
+    }
+
+    function doPercent(partId, totalId, resId) {
+      const a = parseAcc(document.getElementById(partId)?.value);
+      const b = parseAcc(document.getElementById(totalId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce pay ve toplam tutarı yazın.');
+        return;
+      }
+      if (b.val === 0) {
+        showToast('Toplam tutar sıfır olamaz.');
+        return;
+      }
+      const pct = Number(((a.val / b.val) * 100).toFixed(2));
+      setCalculatedValue(resId, pct, false);
+    }
+
+    function doNegate(targetId) {
+      const inp = document.getElementById(targetId);
+      if (!inp) return;
+      const p = parseAcc(inp.value);
+      if (p.type === 'number') {
+        inp.value = formatInputValue(inp, -p.val);
+        inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+        saveCurrentInputs();
+        const app = getActiveApp();
+        config.syncLiveSummary(app);
+        config.updateBalanceStrip(app);
+      } else if (inp.value.trim() === '-') {
+        inp.value = '';
+        inp.focus();
+      } else {
+        inp.value = '-';
+        inp.focus();
+      }
+    }
+
+    /* ===== UYGULAMA RENDER & DEĞİŞİM ===== */
+    function renderCurrentApp() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      config.renderRefTable(app);
+      config.renderLiveSummary(app);
+      config.renderWorksheet(app, s, { isExamMode, escapeHtml, formatAcc });
+      restoreCurrentInputs();
+      enhanceAccessibility();
+      bindInputEvents();
+      syncSectionButtons();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+      updateAppTabsUI();
+      const pill = document.getElementById('scorePill');
+      if (pill) pill.classList.remove('show', 'perfect');
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function switchApp(appId) {
+      if (!config.presets[appId] || appId === currentAppId) return;
+      saveCurrentInputs();
+      currentAppId = appId;
+      saveStorage();
+      switchTab(1);
+      renderCurrentApp();
+      showToast(`${getActiveApp().name} yüklendi.`);
+    }
+
+    function resetCurrentApp(keepCustom) {
+      const s = getActiveState();
+      const prevCustom = keepCustom ? s.customRaw : null;
+      const prevNo = keepCustom ? s.questionNo : 1;
+      store.apps[currentAppId] = createEmptyAppState();
+      if (keepCustom && prevCustom) {
+        store.apps[currentAppId].customRaw = prevCustom;
+        store.apps[currentAppId].questionNo = prevNo;
+      }
+      saveStorage();
+      if (config.updateSpotlight) config.updateSpotlight(getActiveApp(), null);
+      renderCurrentApp();
+    }
+
+    function newRandomQuestion() {
+      if (!config.generateRandom) return;
+      const s = getActiveState();
+      const baseRaw = config.presets[currentAppId];
+      const nextNo = (s.customRaw ? s.questionNo : 1) + 1;
+      const raw = config.generateRandom(currentAppId, cloneData(baseRaw));
+      store.apps[currentAppId] = createEmptyAppState();
+      store.apps[currentAppId].customRaw = raw;
+      store.apps[currentAppId].questionNo = nextNo;
+      saveStorage();
+      switchTab(1);
+      renderCurrentApp();
+      showToast(`Yeni rastgele soru (#${nextNo}) oluşturuldu.`);
+    }
+
+    /* ===== GİRİŞ OLAYLARI ===== */
+    function bindInputEvents() {
+      const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+      inputs.forEach((inp, idx) => {
+        const isSel = isSelectInput(inp);
+
+        inp.addEventListener('focus', () => {
+          if (!isProgrammaticFocus) {
+            inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          }
+          if (!isSel) {
+            const p = parseAcc(inp.value);
+            if (p.type === 'number') {
+              // H1: Her zaman Türkçe virgüllü ondalık yaz
+              inp.value = String(p.val).replace('.', ',');
+            }
+          }
+          const secEl = inp.closest('[data-sec]');
+          if (secEl) {
+            const sec = secEl.dataset.sec;
+            const app = getActiveApp();
+            const hints = config.getHints ? (config.getHints(app, sec) || {}) : {};
+            if (hints.tab) switchTab(hints.tab);
+            if (config.updateSpotlight) config.updateSpotlight(app, sec);
+          }
+        });
+
+        if (isSel) {
+          inp.addEventListener('change', () => {
+            const s = getActiveState();
+            const secEl = inp.closest('[data-sec]');
+            const sec = secEl ? secEl.dataset.sec : '';
+            inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+            if (!s.shown[sec] && inp.classList.contains('is-revealed')) {
+              inp.classList.remove('is-revealed');
+            }
+            saveCurrentInputs();
+            const app = getActiveApp();
+            config.syncLiveSummary(app);
+            config.updateBalanceStrip(app);
+          });
+        } else {
+          inp.addEventListener('input', () => {
+            const s = getActiveState();
+            const secEl = inp.closest('[data-sec]');
+            const sec = secEl ? secEl.dataset.sec : '';
+            if (!s.shown[sec] && inp.classList.contains('is-revealed')) {
+              inp.classList.remove('is-revealed');
+            }
+            const app = getActiveApp();
+            if (inp.dataset.sync === '1' || inp.classList.contains('sync-watch')) {
+              config.syncLiveSummary(app);
+            }
+            if (inp.dataset.bal === '1' || inp.classList.contains('bal-watch')) {
+              config.updateBalanceStrip(app);
+            }
+          });
+
+          inp.addEventListener('blur', () => {
+            const p = parseAcc(inp.value);
+            if (p.type === 'number') {
+              inp.value = formatInputValue(inp, p.val);
+            }
+            saveCurrentInputs();
+            const app = getActiveApp();
+            config.syncLiveSummary(app);
+            config.updateBalanceStrip(app);
+          });
+        }
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !isSel) {
+            e.preventDefault();
+            const next = inputs[idx + 1];
+            if (next) next.focus();
+          }
+        });
+      });
+    }
+
+    /* ===== İŞARETLEME ARACI (HIGHLIGHTER) ===== */
+    let hlActive = false;
+    let activeHl = 'hl-yellow';
+
+    /* ===== TEK DELEGATED CLICK DİNLEYİCİSİ (B4) ===== */
+    document.addEventListener('click', (e) => {
+      // Modal arka plan tıklaması
+      if (e.target.id === 'reportModal') {
+        closeReport();
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const act = actionEl.dataset.action;
+        if (act === 'divide') {
+          doDivide(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res, actionEl.dataset.rate === '1');
+        } else if (act === 'multiply') {
+          doMultiply(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'mul-const') {
+          doMulConst(actionEl.dataset.const, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'sum') {
+          doSum((actionEl.dataset.ids || '').split(',').filter(Boolean), actionEl.dataset.res, actionEl.dataset.base);
+        } else if (act === 'percent') {
+          doPercent(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'negate') {
+          doNegate(actionEl.dataset.target);
+        } else if (act === 'toggle-solution') {
+          toggleSolution(actionEl.dataset.sec);
+        } else if (act === 'hint') {
+          triggerHint(actionEl.dataset.sec);
+        } else if (act === 'switch-app') {
+          switchApp(actionEl.dataset.app);
+        } else if (act === 'switch-tab') {
+          switchTab(Number(actionEl.dataset.tab));
+        } else if (act === 'new-question') {
+          newRandomQuestion();
+        } else if (act === 'restore-preset') {
+          resetCurrentApp(false);
+          showToast('Varsayılan soruya dönüldü.');
+        } else if (act === 'drawer-toggle') {
+          const card = document.getElementById('drawerCard');
+          if (card) setDrawerCollapsed(!card.classList.contains('collapsed'), { manual: true });
+        } else if (act === 'check-all') {
+          evaluateAll(true);
+        } else if (act === 'open-report') {
+          openReport();
+        } else if (act === 'close-report') {
+          closeReport();
+        } else if (act === 'print-portrait') {
+          printReport('portrait');
+        } else if (act === 'print-landscape') {
+          printReport('landscape');
+        } else if (act === 'reset-all') {
+          resetCurrentApp(true);
+          showToast('Uygulama sıfırlandı.');
+        } else if (act === 'focus-cell') {
+          const target = document.getElementById(actionEl.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.focus({ preventScroll: true });
+          }
+        } else if (act === 'hl-toggle') {
+          hlActive = !hlActive;
+          document.body.classList.toggle('hl-mode', hlActive);
+          actionEl.classList.toggle('active', hlActive);
+        } else if (act === 'hl-color') {
+          document.querySelectorAll('.swatch').forEach(sw => sw.classList.remove('active'));
+          actionEl.classList.add('active');
+          activeHl = actionEl.dataset.hl;
+          if (!hlActive) {
+            hlActive = true;
+            document.body.classList.add('hl-mode');
+            document.getElementById('btnHlToggle')?.classList.add('active');
+          }
+        } else if (act === 'hl-clear') {
+          document.querySelectorAll('.hl-yellow, .hl-pink, .hl-green').forEach(el => {
+            el.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+          });
+        } else if (act === 'calc-toggle') {
+          const hidden = document.body.classList.toggle('hide-calc');
+          actionEl.classList.toggle('active', !hidden);
+        } else if (act === 'font-inc' || act === 'font-dec') {
+          const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--root-size')) || 15;
+          const next = act === 'font-inc' ? Math.min(20, cur + 1) : Math.max(13, cur - 1);
+          document.documentElement.style.setProperty('--root-size', next + 'px');
+          global.requestAnimationFrame(measureLayout);
+        }
+        return;
+      }
+
+      // Hücre işaretleme (Highlighter)
+      if (!hlActive) return;
+      const cell = e.target.closest('table.acc-table th, table.acc-table td');
+      if (!cell) return;
+      e.preventDefault();
+      const same = cell.classList.contains(activeHl);
+      cell.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+      if (!same) cell.classList.add(activeHl);
+    });
+
+    /* ===== KLAVYE: ESC İLE MODAL KAPAT & TAB TUZAĞI (H9) ===== */
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('reportModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeReport();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    /* ===== BAŞLATMA ===== */
+    function init() {
+      loadStorage();
+
+      if (isExamMode) {
+        document.body.classList.add('exam-mode');
+        const strip = document.querySelector('.question-strip');
+        if (strip) {
+          const badge = document.createElement('span');
+          badge.className = 'exam-badge';
+          badge.textContent = 'Sınav Modu';
+          strip.prepend(badge);
+        }
+      }
+
+      const sNameInp = document.getElementById('studentName');
+      const sClassInp = document.getElementById('studentClass');
+      if (sNameInp) {
+        sNameInp.value = store.studentName;
+        sNameInp.addEventListener('input', () => {
+          store.studentName = sNameInp.value;
+          saveStorage();
+        });
+      }
+      if (sClassInp) {
+        sClassInp.value = store.studentClass;
+        sClassInp.addEventListener('input', () => {
+          store.studentClass = sClassInp.value;
+          saveStorage();
+        });
+      }
+
+      renderCurrentApp();
+      initLayoutObservers();
+
+      global.addEventListener('hashchange', () => {
+        const h = (global.location.hash || '').replace(/^#/, '').trim();
+        if (h && config.presets[h] && h !== currentAppId) {
+          switchApp(h);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    return {
+      getActiveApp,
+      switchApp,
+      switchTab,
+      evaluateAll,
+      openReport,
+      closeReport,
+      measureLayout
+    };
+  }
+
+  global.MaliyetCore = {
+    escapeHtml,
+    parseAcc,
+    formatAcc,
+    isValueCorrect,
+    createEngine
+  };
+})(window);
+
+</script>
+<script>
+/* ============================================================================
+   Giderlerin 1. Dağıtımı — Kolay / Orta / Zor Uygulama Modülü (v2)
+   ============================================================================ */
+(function(global) {
+  'use strict';
+
+  const { escapeHtml, formatAcc, parseAcc, createEngine } = global.MaliyetCore;
+
+  /* ===== VARSAYILAN HAM VERİLER (Cevap anahtarı buradan otomatik hesaplanır) ===== */
+  const PRESETS = {
+    kolay: {
+      id: 'kolay',
+      name: 'Marmara Tekstil İşletmesi',
+      sector: 'Kolay — Ortak Giderlerin Dağıtımı (2. Dağıtım Kaynağı)',
+      note: 'Her gider yerinin payı = İlgili Ölçü Değeri × Dağıtım Oranı. Bu işletmenin 1. dağıtım toplamları 2. Dağıtım uygulamasıyla birebir aynıdır.',
+      continuityTo: 'maliyet_2_dagitim.html#tekstil',
+      depts: [
+        { code: '10.01', name: 'Kesim', group: 'esas' },
+        { code: '10.02', name: 'Dikim', group: 'esas' },
+        { code: '10.03', name: 'Ütü-Paket', group: 'esas' },
+        { code: '20.01', name: 'Bakım-Onarım', group: 'yrd' },
+        { code: '20.02', name: 'Yemekhane', group: 'yrd' }
+      ],
+      keys: [
+        { id: 'm2', label: 'Alan (m²)', unit: 'm²', rateUnit: 'TL / m²', vals: [500, 300, 400, 300, 100] },
+        { id: 'kwh', label: 'Elektrik (kWh)', unit: 'kWh', rateUnit: 'TL / kWh', vals: [1500, 1500, 1000, 1000, 1000] },
+        { id: 'pers', label: 'Personel', unit: 'Kişi', rateUnit: 'TL / Kişi', vals: [20, 20, 10, 5, 5] }
+      ],
+      direct: [],
+      common: [
+        { id: 'kira', name: 'Kira Gideri', amount: 80000, keyId: 'm2' },
+        { id: 'elek', name: 'Elektrik Gideri', amount: 60000, keyId: 'kwh' },
+        { id: 'isci', name: 'Endirekt İşçilik', amount: 60000, keyId: 'pers' }
+      ],
+      questionSchema: [
+        { id: 'q1', type: 'num', metric: 'esasSum', text: '1. Esas Üretim Gider Yerleri (10.01 + 10.02 + 10.03) toplamı kaç TL\'dir?' },
+        { id: 'q2', type: 'num', metric: 'yrdSum', text: '2. Yardımcı Gider Yerleri (20.01 + 20.02) toplamı kaç TL\'dir?' },
+        { id: 'q3', type: 'select_max_dept', metric: 'maxDept', text: '3. En yüksek gider payını alan gider yeri hangisidir?' },
+        { id: 'q4', type: 'num', metric: 'prodSum', text: '4. Toplam Üretim Giderleri (10 + 20) kaç TL\'dir?' }
+      ]
+    },
+    orta: {
+      id: 'orta',
+      name: 'Metal İşleme Fabrikası',
+      sector: 'Orta — Doğrudan + Ortak & Dönem Giderleri',
+      note: 'Makine saati olmayan (—) 60 ve 70 nolu dönem gider yerlerine makine amortismanı payı yazılmaz.',
+      depts: [
+        { code: '10.00', name: 'Pres', group: 'esas' },
+        { code: '10.01', name: 'Boya', group: 'esas' },
+        { code: '10.02', name: 'Montaj', group: 'esas' },
+        { code: '30.00', name: 'Bakım-Onarım', group: 'yrd' },
+        { code: '60', name: 'Pazarlama', group: 'donem' },
+        { code: '70', name: 'Genel Yönetim', group: 'donem' }
+      ],
+      keys: [
+        { id: 'm2', label: 'Alan (m²)', unit: 'm²', rateUnit: 'TL / m²', vals: [400, 300, 500, 200, 300, 300] },
+        { id: 'mcs', label: 'Makine Saati', unit: 'Saat', rateUnit: 'TL / Saat', vals: [1500, 1000, 1200, 300, 0, 0] },
+        { id: 'pers', label: 'Personel', unit: 'Kişi', rateUnit: 'TL / Kişi', vals: [12, 8, 15, 5, 6, 4] }
+      ],
+      direct: [
+        { name: 'Direkt İlk Madde Malz. (DİMMG)', isDirectProd: true, vals: [120000, 80000, 50000, 0, 0, 0] },
+        { name: 'Direkt İşçilik Giderleri (DİG)', isDirectProd: true, vals: [60000, 40000, 50000, 0, 0, 0] },
+        { name: 'Endirekt Malzeme', isDirectProd: false, vals: [10000, 15000, 10000, 15000, 0, 0] }
+      ],
+      common: [
+        { id: 'kira', name: 'Bina Kirası ve Isıtma', amount: 80000, keyId: 'm2' },
+        { id: 'amo', name: 'Makine Amortismanı', amount: 100000, keyId: 'mcs' },
+        { id: 'yem', name: 'Yemek ve Servis', amount: 60000, keyId: 'pers' }
+      ],
+      questionSchema: [
+        { id: 'q1', type: 'num', metric: 'esasSum', text: '1. Esas Üretim Gider Yerleri (10.00–10.02) toplamı kaç TL\'dir?' },
+        { id: 'q2', type: 'num', metric: 'prodSum', text: '2. Toplam Üretim Maliyeti (10 + 30) kaç TL\'dir?' },
+        { id: 'q3', type: 'num', metric: 'donemSum', text: '3. Toplam Dönem Giderleri (60 + 70) kaç TL\'dir?' },
+        { id: 'q4', type: 'num', metric: 'directProdSum', text: '4. Üretime Doğrudan (Direkt) Yüklenenler (DİMMG + DİG) kaç TL\'dir?' },
+        { id: 'q5', type: 'num', metric: 'gugSum', text: '5. Genel Üretim Giderleri (GÜG = Üretim Maliyeti − Direkt) kaç TL\'dir?' }
+      ]
+    },
+    zor: {
+      id: 'zor',
+      name: 'Yıldız Tekstil Üretim İşletmesi',
+      sector: 'Zor — 8 Gider Yeri · Kapsamlı Monografi',
+      note: 'Dağıtım anahtarı değeri olmayan (—) 80 Finansman gider yerine ortak giderlerden pay verilmez; yalnızca doğrudan kredi faizi giderini taşır.',
+      depts: [
+        { code: '10.00', name: 'Kesim-Dikim', group: 'esas' },
+        { code: '10.01', name: 'Ütü', group: 'esas' },
+        { code: '20.00', name: 'İplik Atölyesi', group: 'yrd' },
+        { code: '30.00', name: 'Bakım Onarım', group: 'yrd' },
+        { code: '30.01', name: 'Yemekhane', group: 'yrd' },
+        { code: '60', name: 'Pazarlama', group: 'donem' },
+        { code: '70', name: 'Genel Yönetim', group: 'donem' },
+        { code: '80', name: 'Finansman', group: 'donem' }
+      ],
+      keys: [
+        { id: 'm2', label: 'Alan (m²)', unit: 'm²', rateUnit: 'TL / m²', vals: [300, 100, 150, 50, 100, 100, 200, 0] },
+        { id: 'pers', label: 'Personel', unit: 'Kişi', rateUnit: 'TL / Kişi', vals: [20, 8, 6, 2, 3, 5, 6, 0] },
+        { id: 'kwh', label: 'Elektrik (kWh)', unit: 'kWh', rateUnit: 'TL / kWh', vals: [3000, 3500, 1500, 300, 500, 400, 800, 0] }
+      ],
+      direct: [
+        { name: 'Direkt İlk Madde Malz. (DİMMG)', isDirectProd: true, vals: [900000, 100000, 0, 0, 0, 0, 0, 0] },
+        { name: 'Endirekt İlk Madde ve Malzeme', isDirectProd: false, vals: [40000, 25000, 35000, 20000, 0, 0, 0, 0] },
+        { name: 'Üretim Dışı Malzeme', isDirectProd: false, vals: [0, 0, 0, 0, 0, 30000, 0, 0] },
+        { name: 'Direkt İşçilik Giderleri (DİG)', isDirectProd: true, vals: [720000, 280000, 0, 0, 0, 0, 0, 0] },
+        { name: 'Endirekt İşçilik Giderleri', isDirectProd: false, vals: [180000, 70000, 240000, 90000, 120000, 0, 0, 0] },
+        { name: 'Üretim Dışı İşçilik Giderleri', isDirectProd: false, vals: [0, 0, 0, 0, 0, 220000, 80000, 0] },
+        { name: 'Memur Ücret ve Giderleri', isDirectProd: false, vals: [0, 0, 0, 0, 0, 0, 260000, 0] },
+        { name: 'Vergi, Resim ve Harçlar (MTV)', isDirectProd: false, vals: [0, 0, 0, 0, 0, 0, 25000, 0] },
+        { name: 'Amortisman ve Tükenme Payları', isDirectProd: false, vals: [60000, 40000, 30000, 10000, 15000, 45000, 50000, 0] },
+        { name: 'Finansman Gideri (Kredi Faizi)', isDirectProd: false, vals: [0, 0, 0, 0, 0, 0, 0, 50000] }
+      ],
+      common: [
+        { id: 'elek', name: 'Elektrik Gideri', amount: 60000, keyId: 'kwh' },
+        { id: 'tel', name: 'Telefon / Haberleşme', amount: 15000, keyId: 'pers' },
+        { id: 'gaz', name: 'Doğalgaz Gideri', amount: 40000, keyId: 'm2' },
+        { id: 'kira', name: 'Kira Gideri', amount: 150000, keyId: 'm2' }
+      ],
+      questionSchema: [
+        { id: 'q1', type: 'num', metric: 'prodSum', text: '1. Üretimin toplam maliyeti (10 + 20 + 30) kaç TL\'dir?' },
+        { id: 'q2', type: 'num', metric: 'directProdSum', text: '2. Üretime doğrudan (direkt) yüklenen giderler (DİMMG + DİG) kaç TL\'dir?' },
+        { id: 'q3', type: 'num', metric: 'gugSum', text: '3. Üretime dolaylı yüklenen giderler (GÜG) kaç TL\'dir?' },
+        { id: 'q4', type: 'num', metric: 'esasSum', text: '4. Esas Üretim Gider Yerleri (10.00 + 10.01) toplamı kaç TL\'dir?' },
+        { id: 'q5', type: 'num', metric: 'yrdSum', text: '5. Yardımcı Üretim ve Hizmet (20 + 30) toplamı kaç TL\'dir?' },
+        { id: 'q6', type: 'num', metric: 'dept:60', text: '6. Pazarlama Satış Dağıtım (60) gideri kaç TL\'dir?' },
+        { id: 'q7', type: 'num', metric: 'dept:70', text: '7. Genel Yönetim (70) gideri kaç TL\'dir?' },
+        { id: 'q8', type: 'num', metric: 'dept:80', text: '8. Finansman (80) gideri kaç TL\'dir?' }
+      ]
+    }
+  };
+
+  /* ===== HAM VERİDEN CEVAP ANAHTARI HESAPLAMA (B1) ===== */
+  function computeApp1(raw) {
+    const depts = raw.depts;
+    const n = depts.length;
+    const keyMap = {};
+    raw.keys.forEach(k => {
+      keyMap[k.id] = {
+        id: k.id,
+        label: k.label,
+        unit: k.unit,
+        rateUnit: k.rateUnit,
+        vals: k.vals.slice(),
+        total: k.vals.reduce((a, b) => a + b, 0)
+      };
+    });
+
+    const directPerDept = new Array(n).fill(0);
+    let directProdSum = 0;
+    const directRows = raw.direct.map(d => {
+      const rowSum = d.vals.reduce((a, b) => a + b, 0);
+      d.vals.forEach((v, i) => {
+        directPerDept[i] += v;
+      });
+      if (d.isDirectProd) directProdSum += rowSum;
+      return { name: d.name, isDirectProd: Boolean(d.isDirectProd), vals: d.vals.slice(), total: rowSum };
+    });
+    const directGrand = directPerDept.reduce((a, b) => a + b, 0);
+
+    const common = raw.common.map(c => {
+      const keyObj = keyMap[c.keyId];
+      const rate = c.amount / keyObj.total;
+      const shares = keyObj.vals.map(v => (c.amount * v) / keyObj.total);
+      const shareSum = shares.reduce((a, b) => a + b, 0);
+      console.assert(Math.abs(shareSum - c.amount) < 1e-6, `1. Dağıtım satır toplamı hatalı: ${c.name}`);
+      return {
+        id: c.id,
+        name: c.name,
+        amount: c.amount,
+        keyId: c.keyId,
+        keyObj,
+        rate,
+        shares
+      };
+    });
+    const commonGrand = common.reduce((a, c) => a + c.amount, 0);
+
+    const commonPerDept = new Array(n).fill(0);
+    common.forEach(c => c.shares.forEach((v, i) => { commonPerDept[i] += v; }));
+
+    const deptTotals = depts.map((_, i) => directPerDept[i] + commonPerDept[i]);
+    const grandTotal = directGrand + commonGrand;
+    const sumDeptTotals = deptTotals.reduce((a, b) => a + b, 0);
+    console.assert(Math.abs(sumDeptTotals - grandTotal) < 1e-6, `1. Dağıtım genel toplamı korunmadı: ${raw.id}`);
+
+    const esasSum = depts.reduce((a, d, i) => a + (d.group === 'esas' ? deptTotals[i] : 0), 0);
+    const yrdSum = depts.reduce((a, d, i) => a + (d.group === 'yrd' ? deptTotals[i] : 0), 0);
+    const prodSum = esasSum + yrdSum;
+    const donemSum = depts.reduce((a, d, i) => a + (d.group === 'donem' ? deptTotals[i] : 0), 0);
+    const gugSum = prodSum - directProdSum;
+
+    let maxIdx = 0;
+    deptTotals.forEach((v, i) => {
+      if (v > deptTotals[maxIdx]) maxIdx = i;
+    });
+
+    const metrics = {
+      esasSum,
+      yrdSum,
+      prodSum,
+      donemSum,
+      directProdSum,
+      gugSum,
+      grandTotal,
+      maxDept: depts[maxIdx].code
+    };
+    depts.forEach((d, i) => {
+      metrics['dept:' + d.code] = deptTotals[i];
+    });
+
+    const questions = raw.questionSchema.map(q => {
+      if (q.type === 'select_max_dept') {
+        return {
+          id: q.id,
+          type: 'select',
+          metric: q.metric,
+          text: q.text,
+          options: depts.map(d => [d.code, `${d.code} ${d.name}`]),
+          ans: metrics.maxDept
+        };
+      }
+      return {
+        id: q.id,
+        type: 'num',
+        metric: q.metric,
+        text: q.text,
+        ans: metrics[q.metric]
+      };
+    });
+
+    return {
+      id: raw.id,
+      name: raw.name,
+      sector: raw.sector,
+      note: raw.note || '',
+      continuityTo: raw.continuityTo || null,
+      depts,
+      keys: raw.keys,
+      keyMap,
+      directRows,
+      directPerDept,
+      directGrand,
+      directProdSum,
+      common,
+      commonPerDept,
+      commonGrand,
+      deptTotals,
+      grandTotal,
+      metrics,
+      questions
+    };
+  }
+
+  // Açılışta tüm preset'leri doğrula
+  Object.keys(PRESETS).forEach(k => computeApp1(PRESETS[k]));
+
+  /* ===== RASTGELE SORU ÜRETİCİ (A6 — Tam Sayı Oran & Benzersiz En Yüksek) ===== */
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function generateRandom1(baseId, baseRaw) {
+    baseRaw.continuityTo = null;
+
+    const ratePools = {
+      m2: [20, 30, 40, 50, 60, 80, 100, 120, 150],
+      kwh: [5, 6, 8, 10, 12, 15],
+      pers: [200, 300, 400, 500, 600, 800, 1000, 1200],
+      mcs: [15, 20, 25, 30, 35, 40]
+    };
+
+    const keyTotals = {};
+    baseRaw.keys.forEach(k => {
+      keyTotals[k.id] = k.vals.reduce((a, b) => a + b, 0);
+    });
+
+    // Kolay örnekte argmax benzersiz olsun diye gerekirse yeniden dene
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const candidate = JSON.parse(JSON.stringify(baseRaw));
+
+      // Doğrudan giderlerde sıfır maskesini koruyarak temiz 5.000 / 10.000 katları üret
+      candidate.direct.forEach(d => {
+        d.vals = d.vals.map(v => {
+          if (v === 0) return 0;
+          const mult = baseId === 'zor' ? (v >= 200000 ? 50000 : 10000) : 5000;
+          const factor = Math.max(1, Math.round(v / mult));
+          const spread = Math.max(1, Math.round(factor * 0.35));
+          const chosen = Math.max(1, factor + randInt(-spread, spread));
+          return chosen * mult;
+        });
+      });
+
+      // Ortak giderlerde anahtar toplamının tam sayı katı seç -> tüm paylar tam sayı!
+      candidate.common.forEach(c => {
+        const tot = keyTotals[c.keyId];
+        const pool = ratePools[c.keyId] || [10, 20, 30, 50];
+        const rate = pick(pool);
+        c.amount = tot * rate;
+      });
+
+      if (baseId !== 'kolay') return candidate;
+
+      const comp = computeApp1(candidate);
+      const maxVal = Math.max(...comp.deptTotals);
+      const ties = comp.deptTotals.filter(v => Math.abs(v - maxVal) < 1e-6).length;
+      if (ties === 1) return candidate;
+    }
+
+    // Yedek güvence: Kesim'e ekstra pay
+    baseRaw.common[0].amount = keyTotals[baseRaw.common[0].keyId] * 60;
+    return baseRaw;
+  }
+
+  /* ===== REFERANS TABLOSU (TAB 1 — 3 kompakt alt tablo) ===== */
+  function renderRefTable(app) {
+    const container = document.getElementById('refContainer');
+    if (!container) return;
+
+    let html = '<div class="ref-stack">';
+
+    if (app.directRows.length > 0) {
+      html += `
+        <div>
+          <div class="ref-subhead">
+            <span>A) Doğrudan Yüklenecek Giderler (TL)</span>
+            <span>Toplam: ${formatAcc(app.directGrand)} TL</span>
+          </div>
+          <div class="table-wrap">
+            <table class="acc-table">
+              <thead>
+                <tr>
+                  <th class="left">Gider Çeşidi</th>
+                  ${app.depts.map(d => `<th>${escapeHtml(d.code)}</th>`).join('')}
+                  <th>Toplam</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${app.directRows.map(d => `
+                  <tr>
+                    <td class="left">${escapeHtml(d.name)}</td>
+                    ${d.vals.map(v => `<td class="${v > 0 ? 'num-cell' : 'center'}">${v > 0 ? formatAcc(v) : '—'}</td>`).join('')}
+                    <td class="num-cell" style="font-weight:600;">${formatAcc(d.total)}</td>
+                  </tr>
+                `).join('')}
+                <tr class="total-row">
+                  <td class="left">Doğrudan Toplam</td>
+                  ${app.directPerDept.map(v => `<td class="${v > 0 ? 'num-cell' : 'center'}">${v > 0 ? formatAcc(v) : '—'}</td>`).join('')}
+                  <td class="num-cell">${formatAcc(app.directGrand)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    html += `
+      <div>
+        <div class="ref-subhead">
+          <span>${app.directRows.length > 0 ? 'B) ' : ''}Dağıtım Anahtarları</span>
+          <span>${app.depts.length} Gider Yeri</span>
+        </div>
+        <div class="table-wrap">
+          <table class="acc-table" id="refTable">
+            <thead>
+              <tr>
+                <th class="left">Gider Yerleri</th>
+                ${app.keys.map(k => `<th data-key-col="${escapeHtml(k.id)}">${escapeHtml(k.label)}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${app.depts.map((d, di) => `
+                <tr>
+                  <td class="left">${escapeHtml(d.code)} ${escapeHtml(d.name)}</td>
+                  ${app.keys.map(k => `<td class="${k.vals[di] > 0 ? 'num-cell' : 'center'}" data-key-col="${escapeHtml(k.id)}">${k.vals[di] > 0 ? formatAcc(k.vals[di]) : '—'}</td>`).join('')}
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td class="left">Toplam</td>
+                ${app.keys.map(k => `<td class="num-cell" data-key-col="${escapeHtml(k.id)}">${formatAcc(app.keyMap[k.id].total)}</td>`).join('')}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="ref-subhead">
+          <span>${app.directRows.length > 0 ? 'C) ' : ''}Dağıtılacak Ortak Giderler</span>
+          <span>Toplam: ${formatAcc(app.commonGrand)} TL</span>
+        </div>
+        <div class="table-wrap">
+          <table class="acc-table" id="refCommonTable">
+            <thead>
+              <tr>
+                <th class="left">Gider Çeşidi</th>
+                <th>Tutar (TL)</th>
+                <th class="left">Dağıtım Anahtarı</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${app.common.map(c => `
+                <tr data-common-row="${escapeHtml(c.id)}">
+                  <td class="left">${escapeHtml(c.name)}</td>
+                  <td class="num-cell" style="font-weight:600;">${formatAcc(c.amount)}</td>
+                  <td class="left">${escapeHtml(c.keyObj.label)}</td>
+                </tr>
+              `).join('')}
+              <tr class="total-row">
+                <td class="left">Toplam</td>
+                <td class="num-cell">${formatAcc(app.commonGrand)}</td>
+                <td class="center">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    html += '</div>';
+    container.innerHTML = html;
+
+    const ruleEl = document.getElementById('ruleNote');
+    if (ruleEl) {
+      ruleEl.innerHTML = `
+        <strong>Özet:</strong>
+        <span class="info-chip">${app.depts.length} Gider Yeri</span>
+        <span class="info-chip">Genel Toplam: ${formatAcc(app.grandTotal)} TL</span>
+        ${app.directRows.length > 0 ? `<span class="info-chip">Doğrudan: ${formatAcc(app.directGrand)} TL</span>` : ''}
+        <span class="info-chip">Ortak: ${formatAcc(app.commonGrand)} TL</span>
+        <span class="pedagogy-badge">${escapeHtml(app.note)}</span>
+      `;
+    }
+  }
+
+  /* ===== CANLI ÖZET TABLOSU (TAB 2) ===== */
+  function renderLiveSummary(app) {
+    const el = document.getElementById('liveSummaryTable');
+    if (!el) return;
+    el.innerHTML = `
+      <thead>
+        <tr>
+          <th class="left">Ortak Gider / Dağıtım Oranı</th>
+          <th>Anahtar</th>
+          <th>Girdiğin Oran (1. Adım)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${app.common.map(c => `
+          <tr>
+            <td class="left">${escapeHtml(c.name)}</td>
+            <td class="center">${escapeHtml(c.keyObj.label)}</td>
+            <td class="num-cell" id="sync_rate_${escapeHtml(c.id)}" style="color:var(--accent); font-weight:600;">—</td>
+          </tr>
+        `).join('')}
+      </tbody>
+      <thead>
+        <tr>
+          <th class="left">Gider Yeri</th>
+          <th>Grup</th>
+          <th>1. Dağıtım Toplamı (2. Adım)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${app.depts.map((d, di) => {
+          const grp = d.group === 'esas' ? 'Esas Ürt.' : (d.group === 'yrd' ? 'Yardımcı' : 'Dönem');
+          return `
+            <tr>
+              <td class="left">${escapeHtml(d.code)} ${escapeHtml(d.name)}</td>
+              <td class="center">${grp}</td>
+              <td class="num-cell" id="sync_tot_${di}" style="color:var(--accent); font-weight:600;">—</td>
+            </tr>
+          `;
+        }).join('')}
+        <tr class="total-row">
+          <td class="left" colspan="2">Genel Toplam (Canlı)</td>
+          <td class="num-cell" id="sync_tot_all">—</td>
+        </tr>
+      </tbody>
+    `;
+  }
+
+  /* ===== ÇALIŞMA KÂĞIDI RENDER ===== */
+  function renderWorksheet(app, state) {
+    const showContinuity = app.continuityTo && !state.customRaw;
+
+    const rateRowsHtml = app.common.map((c, ci) => `
+      <div class="formula-bar">
+        <div class="rate-row-head">
+          <strong>${ci + 1}. ${escapeHtml(c.name)}</strong>
+          <span class="key-chip">Anahtar: ${escapeHtml(c.keyObj.label)}</span>
+        </div>
+        <div class="rate-row-calc">
+          <input type="text" inputmode="decimal" class="ans-input" id="s1_num_${c.id}" data-expected="${c.amount}" data-label="1. Adım ${escapeHtml(c.name)} Tutarı" placeholder="Gider (TL)">
+          <span>÷</span>
+          <input type="text" inputmode="decimal" class="ans-input" id="s1_den_${c.id}" data-expected="${c.keyObj.total}" data-label="1. Adım ${escapeHtml(c.name)} Anahtar Toplamı" placeholder="${escapeHtml(c.keyObj.unit)}">
+          <button type="button" class="op-btn" data-action="divide" data-a="s1_num_${c.id}" data-b="s1_den_${c.id}" data-res="s1_rate_${c.id}" data-rate="1" title="Gider ÷ Anahtar Toplamı">= ÷</button>
+          <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_rate_${c.id}" data-expected="${c.rate}" data-rate="1" data-label="1. Adım ${escapeHtml(c.name)} Oranı (${escapeHtml(c.keyObj.rateUnit)})" placeholder="Oran">
+          <span style="font-size:0.8rem; color:var(--ink-muted); font-weight:600;">${escapeHtml(c.keyObj.rateUnit)}</span>
+        </div>
+      </div>
+    `).join('');
+
+    const directSectionHtml = app.directRows.length > 0 ? `
+      <tr class="section-divider-row">
+        <td colspan="${app.depts.length + 2}">A) DOĞRUDAN YÜKLENEN GİDERLER (Verilerden Hazır)</td>
+      </tr>
+      ${app.directRows.map(d => `
+        <tr class="direct-row">
+          <td class="sticky-col">${escapeHtml(d.name)}</td>
+          ${d.vals.map(v => `<td class="${v > 0 ? 'num-cell' : 'center'}">${v > 0 ? formatAcc(v) : '—'}</td>`).join('')}
+          <td class="num-cell" style="font-weight:600;">${formatAcc(d.total)}</td>
+        </tr>
+      `).join('')}
+      <tr class="subtotal-row">
+        <td class="sticky-col">Doğrudan Toplam</td>
+        ${app.directPerDept.map(v => `<td class="${v > 0 ? 'num-cell' : 'center'}">${v > 0 ? formatAcc(v) : '—'}</td>`).join('')}
+        <td class="num-cell">${formatAcc(app.directGrand)}</td>
+      </tr>
+      <tr class="section-divider-row">
+        <td colspan="${app.depts.length + 2}">B) DAĞITIM ANAHTARIYLA AKTARILAN ORTAK GİDERLER</td>
+      </tr>
+    ` : '';
+
+    const commonRowsHtml = app.common.map(c => {
+      const activeIds = [];
+      const cells = app.depts.map((d, di) => {
+        const kv = c.keyObj.vals[di];
+        if (kv <= 0) {
+          return `<td class="center" style="color:var(--ink-muted);">—</td>`;
+        }
+        const cid = `s2_${c.id}_${di}`;
+        activeIds.push(cid);
+        return `
+          <td>
+            <span class="cell-meta">${formatAcc(kv)} ${escapeHtml(c.keyObj.unit)}</span>
+            <div class="cell-box">
+              <button type="button" class="op-btn" data-action="mul-const" data-const="${kv}" data-b="s1_rate_${c.id}" data-res="${cid}" title="${formatAcc(kv)} × 1. Adım Oranı">×</button>
+              <input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="${cid}" data-expected="${c.shares[di]}" data-label="2. Adım ${escapeHtml(c.name)} → ${escapeHtml(d.code)} ${escapeHtml(d.name)}">
+            </div>
+          </td>
+        `;
+      }).join('');
+
+      return `
+        <tr>
+          <td class="sticky-col">
+            ${escapeHtml(c.name)}
+            <div style="font-size:0.72rem; font-weight:500; color:var(--ink-muted);">Hedef: ${formatAcc(c.amount)} TL</div>
+          </td>
+          ${cells}
+          <td>
+            <div class="cell-box">
+              <button type="button" class="op-btn" data-action="sum" data-ids="${activeIds.join(',')}" data-res="s2_${c.id}_tot" title="Satırı topla">+</button>
+              <input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_${c.id}_tot" data-expected="${c.amount}" data-label="2. Adım ${escapeHtml(c.name)} Satır Toplamı">
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const totalDeptCells = app.depts.map((d, di) => {
+      const colIds = app.common
+        .filter(c => c.keyObj.vals[di] > 0)
+        .map(c => `s2_${c.id}_${di}`);
+      const baseVal = app.directPerDept[di];
+      const baseAttr = baseVal > 0 ? ` data-base="${baseVal}"` : '';
+      const tip = baseVal > 0
+        ? `Doğrudan (${formatAcc(baseVal)}) + ortak gider paylarını topla`
+        : 'Sütunu dikey topla';
+      return `
+        <td>
+          ${baseVal > 0 ? `<span class="cell-meta">Doğr: ${formatAcc(baseVal)}</span>` : ''}
+          <div class="cell-box">
+            <button type="button" class="op-btn" data-action="sum" data-ids="${colIds.join(',')}"${baseAttr} data-res="s2_tot_${di}" title="${escapeHtml(tip)}">+</button>
+            <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" data-sync="1" data-bal="1" id="s2_tot_${di}" data-expected="${app.deptTotals[di]}" data-label="2. Adım ${escapeHtml(d.code)} ${escapeHtml(d.name)} Toplamı">
+          </div>
+        </td>
+      `;
+    }).join('');
+
+    const allTotIds = app.depts.map((_, di) => `s2_tot_${di}`).join(',');
+
+    const questionsHtml = app.questions.map(q => {
+      if (q.type === 'select') {
+        const opts = q.options.map(([v, label]) => `<option value="${escapeHtml(v)}">${escapeHtml(label)}</option>`).join('');
+        return `
+          <div class="q-item">
+            <label class="q-item-text" for="s3_${q.id}">${escapeHtml(q.text)}</label>
+            <select class="ans-input ans-select" data-type="select" id="s3_${q.id}" data-expected="${escapeHtml(q.ans)}" data-label="3. Adım ${escapeHtml(q.text)}">
+              <option value="">-- Seçiniz --</option>
+              ${opts}
+            </select>
+          </div>
+        `;
+      }
+      return `
+        <div class="q-item">
+          <label class="q-item-text" for="s3_${q.id}">${escapeHtml(q.text)}</label>
+          <input type="text" inputmode="decimal" class="ans-input" id="s3_${q.id}" data-expected="${q.ans}" data-label="3. Adım ${escapeHtml(q.text)}" placeholder="TL">
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('worksheetMain').innerHTML = `
+      <!-- 1. ADIM: DAĞITIM ORANLARI -->
+      <section class="card" data-sec="s1">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">1. Adım: Dağıtım Oranlarının (Katsayıların) Hesaplanması</h2>
+            <p class="q-desc">${escapeHtml(app.name)} (${escapeHtml(app.sector)}). Referans verilerden ilgili ortak gider tutarını ve dağıtım anahtarı toplamını girip <strong>= ÷</strong> ile oranı bulunuz.</p>
+          </div>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s1"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s1" data-action="hint" data-sec="s1">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s1" data-action="toggle-solution" data-sec="s1">Çözümü Göster</button>
+          </div>
+        </div>
+        <div class="hint-box" id="hintBox_s1" hidden></div>
+
+        <div class="rate-list">
+          ${rateRowsHtml}
+        </div>
+        <div class="diag-box" id="diagBox_s1" hidden></div>
+      </section>
+
+      <!-- 2. ADIM: 1. DAĞITIM TABLOSU -->
+      <section class="card" data-sec="s2">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">2. Adım: Giderlerin 1. Dağıtım Tablosu</h2>
+            <p class="q-desc">Her ortak gider payını hesaplayın (<strong>×</strong> butonu ilgili ölçüyü 1. Adım oranıyla çarpar) ve sütun toplamlarına${app.directRows.length > 0 ? ' <strong>doğrudan yüklenen giderleri ekleyerek</strong>' : ''} 1. Dağıtım Toplamlarını bulunuz.</p>
+          </div>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s2"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s2" data-action="hint" data-sec="s2">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s2" data-action="toggle-solution" data-sec="s2">Çözümü Göster</button>
+          </div>
+        </div>
+        <div class="hint-box" id="hintBox_s2" hidden></div>
+
+        <div class="mobile-scroll-hint">↔ Tabloyu yatay kaydırabilirsiniz. Gider adları solda sabit kalır.</div>
+
+        <div class="table-wrap">
+          <table class="acc-table dist1-table">
+            <thead>
+              <tr>
+                <th class="sticky-col">Gider Çeşidi</th>
+                ${app.depts.map(d => `<th>${escapeHtml(d.code)}<br>${escapeHtml(d.name)}</th>`).join('')}
+                <th>Toplam (TL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${directSectionHtml}
+              ${commonRowsHtml}
+              <tr class="total-row">
+                <td class="sticky-col">1. Dağıtım Toplamı</td>
+                ${totalDeptCells}
+                <td>
+                  <div class="cell-box">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="${allTotIds}" data-res="s2_tot_all" title="Tüm gider yeri toplamlarını topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" data-sync="1" data-bal="1" id="s2_tot_all" data-expected="${app.grandTotal}" data-label="2. Adım 1. Dağıtım Genel Toplamı">
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cell-hint-label">Sayı girişinde Türkçe biçim kullanın (ör. 15.000,50). Küçük etiketler ilgili hücrenin dağıtım ölçüsünü veya doğrudan giderini gösterir.</div>
+
+        <div class="balance-strip">
+          <span class="balance-title">Denge / Sapma Kontrolü:</span>
+          <span class="dev-badge" id="dev_rows">Ortak Gider Satırları: Bekleniyor</span>
+          <span class="dev-badge" id="dev_grand">Genel Toplam: Bekleniyor</span>
+        </div>
+
+        <div class="diag-box" id="diagBox_s2" hidden></div>
+
+        ${showContinuity ? `
+          <div class="continuity-bar">
+            <span><strong>Sonraki Aşama (Süreklilik):</strong> Bu işletmenin 1. dağıtım toplamları (Kesim 60.000, Dikim 50.000, Ütü-Paket 40.000, Bakım-Onarım 30.000, Yemekhane 20.000 TL) 2. Dağıtım uygulamasıyla birebir devam eder.</span>
+            <a href="${escapeHtml(app.continuityTo)}">2. Dağıtım'da Devam Et →</a>
+          </div>
+        ` : ''}
+      </section>
+
+      <!-- 3. ADIM: ANALİZ SORULARI -->
+      <section class="card" data-sec="s3">
+        <div class="card-head">
+          <div>
+            <h2 class="q-heading">3. Adım: İstenilenler (Analiz Soruları)</h2>
+            <p class="q-desc">2. Adım'daki 1. Dağıtım Toplamlarından yararlanarak soruları yanıtlayınız. Canlı özet için üst panelde 2. sekmeye bakabilirsiniz.</p>
+          </div>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s3"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s3" data-action="hint" data-sec="s3">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s3" data-action="toggle-solution" data-sec="s3">Çözümü Göster</button>
+          </div>
+        </div>
+        <div class="hint-box" id="hintBox_s3" hidden></div>
+
+        <div class="q-list">
+          ${questionsHtml}
+        </div>
+        <div class="diag-box" id="diagBox_s3" hidden></div>
+      </section>
+    `;
+  }
+
+  /* ===== CANLI ÖZET & DENGE & SPOTLIGHT ===== */
+  function syncLiveSummary(app) {
+    app.common.forEach(c => {
+      const inp = document.getElementById(`s1_rate_${c.id}`);
+      const dst = document.getElementById(`sync_rate_${c.id}`);
+      if (inp && dst) {
+        const p = parseAcc(inp.value);
+        dst.textContent = p.type === 'number'
+          ? `${formatAcc(p.val, { isRate: true })} ${c.keyObj.rateUnit}`
+          : '—';
+      }
+    });
+
+    app.depts.forEach((_, di) => {
+      const inp = document.getElementById(`s2_tot_${di}`);
+      const dst = document.getElementById(`sync_tot_${di}`);
+      if (inp && dst) {
+        const p = parseAcc(inp.value);
+        dst.textContent = p.type === 'number' ? formatAcc(p.val) : '—';
+      }
+    });
+
+    const totInp = document.getElementById('s2_tot_all');
+    const totDst = document.getElementById('sync_tot_all');
+    if (totInp && totDst) {
+      const p = parseAcc(totInp.value);
+      totDst.textContent = p.type === 'number' ? formatAcc(p.val) : '—';
+    }
+  }
+
+  function updateBalanceStrip(app) {
+    const bRows = document.getElementById('dev_rows');
+    if (bRows) {
+      bRows.classList.remove('ok', 'warn');
+      let entered = 0;
+      let balanced = 0;
+      let maxDiff = 0;
+      app.common.forEach(c => {
+        const p = parseAcc(document.getElementById(`s2_${c.id}_tot`)?.value);
+        if (p.type === 'number') {
+          entered++;
+          const diff = p.val - c.amount;
+          if (Math.abs(diff) <= 0.01) balanced++;
+          if (Math.abs(diff) > Math.abs(maxDiff)) maxDiff = diff;
+        }
+      });
+      if (entered === 0) {
+        bRows.textContent = 'Ortak Gider Satırları: Bekleniyor';
+      } else if (balanced === app.common.length) {
+        bRows.textContent = `Ortak Gider Satırları: Dengeli (${balanced}/${app.common.length} ✓)`;
+        bRows.classList.add('ok');
+      } else {
+        bRows.textContent = `Ortak Gider Satırları: ${balanced}/${app.common.length} dengeli (en büyük fark ${maxDiff > 0 ? '+' : ''}${formatAcc(maxDiff)} TL)`;
+        bRows.classList.add('warn');
+      }
+    }
+
+    const bGrand = document.getElementById('dev_grand');
+    if (bGrand) {
+      bGrand.classList.remove('ok', 'warn');
+      const pg = parseAcc(document.getElementById('s2_tot_all')?.value);
+      if (pg.type !== 'number') {
+        bGrand.textContent = 'Genel Toplam: Bekleniyor';
+      } else {
+        const diff = pg.val - app.grandTotal;
+        if (Math.abs(diff) <= 0.01) {
+          bGrand.textContent = `Genel Toplam: Dengeli (${formatAcc(app.grandTotal)} TL ✓)`;
+          bGrand.classList.add('ok');
+        } else {
+          bGrand.textContent = `Genel Toplam: Sapma ${diff > 0 ? '+' : ''}${formatAcc(diff)} TL`;
+          bGrand.classList.add('warn');
+        }
+      }
+    }
+  }
+
+  function updateSpotlight(app, sec) {
+    document.querySelectorAll('#refTable .spotlight-cell, #refCommonTable .spotlight-cell')
+      .forEach(el => el.classList.remove('spotlight-cell'));
+
+    if (sec === 's1') {
+      document.querySelectorAll('#refTable tr.total-row td[data-key-col], #refCommonTable td:nth-child(2)')
+        .forEach(el => el.classList.add('spotlight-cell'));
+    } else if (sec === 's2') {
+      document.querySelectorAll('#refTable tbody tr:not(.total-row) td[data-key-col]')
+        .forEach(el => el.classList.add('spotlight-cell'));
+    }
+  }
+
+  /* ===== 3 KADEMELİ İPUÇLARI (A4) ===== */
+  function getHints(app, sec) {
+    if (sec === 's1') {
+      return {
+        tab: 1,
+        l1: 'Dağıtım Oranı = <strong>Dağıtılacak Ortak Gider Tutarı ÷ İlgili Dağıtım Anahtarı Toplamı</strong>.',
+        l2: 'Üst panelde 1. sekmede mavi vurgulanan ortak gider tutarlarını ve anahtar tablosunun <strong>Toplam</strong> satırını kullanın.'
+      };
+    }
+    if (sec === 's2') {
+      return {
+        tab: 1,
+        l1: app.directRows.length > 0
+          ? 'Ortak Gider Payı = <strong>Ölçü Değeri × Dağıtım Oranı</strong>. Sütun toplamı = <strong>Doğrudan Yüklenen Giderler + Ortak Gider Payları</strong>.'
+          : 'Her ortak gider payı = <strong>Ölçü Değeri × Dağıtım Oranı</strong>. Satır toplamı ilgili ortak gider tutarına eşit olmalıdır.',
+        l2: 'Anahtar değeri olmayan (—) gider yerlerine pay yazılmaz. Hücre yanındaki <strong>×</strong> butonu 1. Adım oranını doğrudan çarpar.'
+      };
+    }
+    return {
+      tab: 2,
+      l1: 'Üretim Maliyeti = Esas Üretim (10) + Yardımcı Üretim/Hizmet (20/30). Dönem Giderleri (60, 70, 80) üretim maliyetine <strong>dahil edilmez</strong>.',
+      l2: 'Üst panelde 2. sekmede 2. Adım\'da girdiğiniz gider yeri toplamlarının canlı özeti yer alır. GÜG = Üretim Maliyeti − Direkt (DİMMG + DİG).'
+    };
+  }
+
+  /* ===== HATA TEŞHİSİ (A5) ===== */
+  function diagnose(app, state, evalMap) {
+    const out = [];
+
+    // 1. Adım teşhisleri
+    app.common.forEach(c => {
+      const denEv = evalMap[`s1_den_${c.id}`];
+      if (denEv && denEv.status === 'err' && denEv.parsed.type === 'number') {
+        const wrongKey = app.keys.find(k => k.id !== c.keyId && Math.abs(denEv.parsed.val - app.keyMap[k.id].total) < 0.01);
+        if (wrongKey) {
+          out.push({
+            sec: 's1', targetId: `s1_den_${c.id}`,
+            msg: `${c.name} için ${wrongKey.label} toplamını yazdınız; bu gider ${c.keyObj.label} (${formatAcc(c.keyObj.total)} ${c.keyObj.unit}) ölçüsüne göre dağıtılır.`
+          });
+        }
+      }
+      const rateEv = evalMap[`s1_rate_${c.id}`];
+      if (rateEv && rateEv.status === 'err' && rateEv.parsed.type === 'number') {
+        const inv = c.keyObj.total / c.amount;
+        if (Math.abs(rateEv.parsed.val - inv) < 0.005 && Math.abs(inv - c.rate) > 0.01) {
+          out.push({
+            sec: 's1', targetId: `s1_rate_${c.id}`,
+            msg: `${c.name} için pay ve paydayı ters böldünüz. Doğrusu: Gider (${formatAcc(c.amount)}) ÷ Anahtar Toplamı (${formatAcc(c.keyObj.total)}).`
+          });
+        }
+      }
+    });
+
+    // 2. Adım teşhisleri: Doğrudan gideri sütun toplamına eklemeyi unutma
+    if (app.directRows.length > 0) {
+      app.depts.forEach((d, di) => {
+        const ev = evalMap[`s2_tot_${di}`];
+        if (ev && ev.status === 'err' && ev.parsed.type === 'number' && app.directPerDept[di] > 0) {
+          if (Math.abs(ev.parsed.val - app.commonPerDept[di]) < 0.01 && app.commonPerDept[di] > 0) {
+            out.push({
+              sec: 's2', targetId: `s2_tot_${di}`,
+              msg: `${d.code} ${d.name} toplamında yalnızca ortak gider paylarını yazdınız; doğrudan yüklenen ${formatAcc(app.directPerDept[di])} TL de eklenmelidir.`
+            });
+          }
+        }
+      });
+    }
+
+    // 2. Adım: Genel toplamda doğrudan gideri unutma
+    const gtEv = evalMap.s2_tot_all;
+    if (app.directGrand > 0 && gtEv && gtEv.status === 'err' && gtEv.parsed.type === 'number' && Math.abs(gtEv.parsed.val - app.commonGrand) < 0.01) {
+      out.push({
+        sec: 's2', targetId: 's2_tot_all',
+        msg: `Genel toplamda yalnızca ortak giderleri (${formatAcc(app.commonGrand)} TL) topladınız; doğrudan yüklenen ${formatAcc(app.directGrand)} TL dahil edilmelidir.`
+      });
+    }
+
+    // 3. Adım teşhisleri: Üretim maliyetine dönem gideri ekleme / GÜG karışıklığı
+    app.questions.forEach(q => {
+      const ev = evalMap[`s3_${q.id}`];
+      if (!ev || ev.status !== 'err' || ev.parsed.type !== 'number') return;
+      if (q.metric === 'prodSum' && app.metrics.donemSum > 0 && Math.abs(ev.parsed.val - app.grandTotal) < 0.01) {
+        out.push({
+          sec: 's3', targetId: `s3_${q.id}`,
+          msg: `Üretim maliyetine dönem giderlerini (60/70/80) dahil ettiniz. Üretim maliyeti yalnızca 10, 20 ve 30 grubu toplamıdır (${formatAcc(app.metrics.prodSum)} TL).`
+        });
+      }
+      if (q.metric === 'gugSum' && Math.abs(ev.parsed.val - app.metrics.prodSum) < 0.01) {
+        out.push({
+          sec: 's3', targetId: `s3_${q.id}`,
+          msg: `GÜG yerine toplam üretim maliyetini yazdınız. Doğrusu: Üretim Maliyeti − Direkt (DİMMG + DİG).`
+        });
+      }
+      if (q.metric === 'gugSum' && Math.abs(ev.parsed.val - app.metrics.directProdSum) < 0.01) {
+        out.push({
+          sec: 's3', targetId: `s3_${q.id}`,
+          msg: `GÜG yerine direkt giderleri (DİMMG + DİG) yazdınız. GÜG = Üretim Maliyeti − Direkt.`
+        });
+      }
+    });
+
+    return out;
+  }
+
+  function getReportBalanceBadge(app) {
+    const pg = parseAcc(document.getElementById('s2_tot_all')?.value);
+    const isBalanced = pg.type === 'number' && Math.abs(pg.val - app.grandTotal) <= 0.01;
+    return `
+      <div class="stat-box">
+        <div class="stat-val" style="font-size:0.9rem; color:${isBalanced ? 'var(--ok-text)' : 'var(--warn-text)'};">
+          ${isBalanced ? 'Dengeli ✓' : 'Sapma Var'}
+        </div>
+        <div class="stat-lbl">1. Dağıtım Dengesi</div>
+      </div>
+    `;
+  }
+
+  function getSectionTitle(app, sec) {
+    if (sec === 's1') return '1. Adım (Dağıtım Oranları)';
+    if (sec === 's2') return '2. Adım (1. Dağıtım Tablosu)';
+    return '3. Adım (Analiz Soruları)';
+  }
+
+  /* ===== MOTORU BAŞLAT ===== */
+  createEngine({
+    storageKey: 'maliyet_1_dagitim_v2',
+    reportTitle: 'Giderlerin 1. Dağıtımı — Öğrenci Çözüm Raporu',
+    presets: PRESETS,
+    defaultAppId: 'kolay',
+    compute: computeApp1,
+    generateRandom: generateRandom1,
+    renderRefTable,
+    renderLiveSummary,
+    renderWorksheet,
+    syncLiveSummary,
+    updateBalanceStrip,
+    updateSpotlight,
+    diagnose,
+    getHints,
+    getReportBalanceBadge,
+    getSectionTitle,
+    getSectionOrder: () => ['s1', 's2', 's3']
+  });
+})(window);
+
+</script>
+</body>
+</html>

@@ -4,9 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Giderlerin 3. Dağıtımı — Örnek Uygulamalar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23FFFFFF'%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg-page: #F4F6F8;
@@ -38,7 +36,7 @@
     --warn-text: #B45309;
 
     --hl-yellow: #FEF08A;
-    --hl-pink: #FECDD3;
+    --hl-pink: #FBCFE8;
     --hl-green: #BBF7D0;
 
     --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
@@ -56,6 +54,9 @@
   html {
     font-size: var(--root-size);
     scroll-behavior: smooth;
+    /* Odaklanan / kaydırılan hücre yapışkan üst bar ve veri çekmecesinin altında kalmasın */
+    scroll-padding-top: calc(var(--topbar-h, 0px) + var(--drawer-h, 0px) + 14px);
+    scroll-padding-bottom: calc(var(--sheet-h, 0px) + 14px);
   }
 
   body {
@@ -270,6 +271,7 @@
     border-color: var(--accent);
   }
 
+  /* Student Info Strip */
   .student-strip {
     display: flex;
     align-items: center;
@@ -299,7 +301,7 @@
   /* ===== STICKY COLLAPSIBLE 2-TAB REFERENCE DRAWER ===== */
   .drawer-sticky {
     position: sticky;
-    top: 90px;
+    top: var(--topbar-h, 90px);
     z-index: 80;
     max-width: 1080px;
     margin: 0 auto;
@@ -360,6 +362,9 @@
 
   .drawer-body {
     padding: 10px 12px 12px 12px;
+    max-height: 34vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .drawer-card.collapsed .drawer-body {
@@ -376,23 +381,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
 
   .rule-note strong { color: var(--ink-primary); }
-
-  .info-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid var(--accent-border);
-    padding: 2px 9px;
-    border-radius: 6px;
-    font-size: 0.76rem;
-    font-weight: 600;
-  }
 
   .pedagogy-badge {
     display: inline-flex;
@@ -401,7 +393,7 @@
     background: var(--warn-bg);
     color: var(--warn-text);
     border: 1px solid #FDE68A;
-    padding: 2px 9px;
+    padding: 3px 9px;
     border-radius: 6px;
     font-size: 0.76rem;
     font-weight: 600;
@@ -497,7 +489,7 @@
   }
 
   .formula-bar .ans-input {
-    width: 106px;
+    width: 100px;
     text-align: center;
   }
 
@@ -562,10 +554,46 @@
     border-top: 1.5px solid var(--border-strong);
   }
 
+  table.acc-table tr.subtotal-row td {
+    background: #FAFCFF;
+    font-weight: 600;
+  }
+
   .spotlight-cell {
     background-color: var(--accent-soft) !important;
     color: var(--accent) !important;
     font-weight: 600;
+  }
+
+  table.dist2-table {
+    min-width: 860px;
+  }
+
+  table.dist2-table th.sticky-col,
+  table.dist2-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 195px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  table.dist2-table th.sticky-col {
+    background: var(--bg-subtle);
+    z-index: 5;
+  }
+
+  table.dist2-table tr.subtotal-row td.sticky-col {
+    background: #FAFCFF;
+  }
+
+  table.dist2-table tr.total-row td.sticky-col {
+    background: var(--bg-subtle);
+    font-weight: 700;
   }
 
   /* ===== INPUTS & INLINE CALC ICONS ===== */
@@ -579,7 +607,7 @@
 
   .ans-input {
     width: 100%;
-    min-width: 78px;
+    min-width: 72px;
     padding: 6px 8px;
     border: 1px solid var(--border-color);
     border-radius: 6px;
@@ -626,7 +654,7 @@
     min-width: 26px;
     padding: 0 6px;
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
@@ -687,6 +715,12 @@
     background: var(--warn-bg);
     border-color: #FCD34D;
     color: var(--warn-text);
+  }
+
+  .dev-badge.err {
+    background: var(--err-bg);
+    border-color: #FCA5A5;
+    color: var(--err-text);
   }
 
   /* ===== HIGHLIGHTER MODE ===== */
@@ -846,59 +880,570 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  @media (max-width: 768px) {
-    .top-bar-inner, .app-switcher-inner { padding: 8px 12px; }
-    .drawer-sticky { padding: 0 10px; top: 0; position: static; margin-top: 8px; }
-    .main-wrap { padding: 0 10px; }
-    .card { padding: 14px 12px; }
-    .ans-input { font-size: 16px; }
-    .formula-bar .ans-input { width: 92px; }
+  .mobile-scroll-hint {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
   }
 
-  /* ===== CLEAN A4 PRINT / PDF EXPORT ===== */
+  @media (max-width: 768px) {
+    /* Mobilde üst bar yapışkan değil: ekranın ~%30'unu kaplamasın */
+    .top-bar { position: static; }
+    .top-bar-inner, .app-switcher-inner { padding: 8px 12px; }
+    .brand-sub { display: none; }
+    /* Veri çekmecesi mobilde alttan açılan sayfa (bottom sheet) */
+    .drawer-sticky {
+      position: fixed;
+      top: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0;
+      max-width: none;
+      z-index: 150;
+    }
+    .drawer-card {
+      border-top: 1px solid var(--border-strong);
+      border-radius: 14px 14px 0 0;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .drawer-card.collapsed .drawer-bar { border-radius: 14px 14px 0 0; }
+    .drawer-body { max-height: 46vh; }
+    body { padding-bottom: calc(var(--sheet-h, 56px) + 24px); }
+    .main-wrap { padding: 0 10px; }
+    .card { padding: 14px 12px; }
+    .mobile-scroll-hint { display: block; }
+    .ans-input { font-size: 16px; }
+    .formula-bar .ans-input { width: 88px; }
+    .toast { bottom: calc(var(--sheet-h, 56px) + 14px); }
+  }
+
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  /* ===================================================================
+     EK BİLEŞENLER (v2): durum renkleri, ipucu, teşhis, rapor anlık görünümü
+     =================================================================== */
+
+  /* Doğru / yanlış yalnızca renkle değil ikonla da gösterilir */
+  .ans-input.is-correct,
+  .ans-input.is-wrong,
+  .ans-input.is-revealed {
+    background-repeat: no-repeat;
+    background-position: 6px center;
+    background-size: 12px 12px;
+    padding-left: 22px;
+  }
+  .ans-input.is-correct {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%2315803D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .ans-input.is-wrong {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4l8 8M12 4l-8 8' fill='none' stroke='%23B91C1C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  /* Boş alan: yanlıştan farklı, kesik sarı çerçeve */
+  .ans-input.is-empty {
+    background: #FFFBEB;
+    border: 1.5px dashed #F59E0B;
+  }
+  /* Çözümü / ipucu ile açılan hücre */
+  .ans-input.is-revealed {
+    background-color: #F5F3FF;
+    border: 1.5px dashed #8B5CF6;
+    color: #6D28D9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='2.6' fill='%236D28D9'/%3E%3Cpath d='M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5z' fill='none' stroke='%236D28D9' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+
+  /* Negatif beklenen (dağıtılan / çıkan) hücreler */
+  .ans-input.neg-cell {
+    border-left: 3px solid #FCA5A5;
+  }
+  .ans-input.neg-cell::placeholder { color: #F1A7A7; }
+
+  .sign-btn {
+    flex-shrink: 0;
+    appearance: none;
+    background: #FFF1F2;
+    color: var(--err-text);
+    border: 1px solid #FECDD3;
+    border-radius: 6px;
+    height: 28px;
+    min-width: 26px;
+    padding: 0 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sign-btn:hover { background: #FFE4E6; }
+  body.hl-mode .sign-btn { pointer-events: none; }
+
+  /* Kart üstündeki aksiyonlar ve ilerleme rozeti */
+  .card { scroll-margin-top: calc(var(--topbar-h, 0px) + var(--drawer-h, 0px) + 14px); }
+  .card-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .progress-badge {
+    display: none;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-badge.show { display: inline-flex; }
+  .progress-badge.perfect { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok-text); }
+  .progress-badge.partial { background: var(--warn-bg); border-color: #FCD34D; color: var(--warn-text); }
+
+  .hint-btn.lvl-1, .hint-btn.lvl-2, .hint-btn.lvl-3 {
+    background: #FEF9C3;
+    border-color: #FDE047;
+    color: #854D0E;
+  }
+
+  .hint-box {
+    margin: -2px 0 12px 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #FEFCE8;
+    border: 1px solid #FDE68A;
+    font-size: 0.83rem;
+    color: #713F12;
+    line-height: 1.55;
+  }
+  .hint-box p { margin: 0; }
+  .hint-box p + p { margin-top: 5px; }
+  .hint-box .hint-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-right: 6px;
+    color: #A16207;
+  }
+
+  .diag-box {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #FFF7ED;
+    border: 1px solid #FED7AA;
+    font-size: 0.82rem;
+    color: #7C2D12;
+  }
+  .diag-box strong { color: #9A3412; }
+  .diag-box ul { margin: 4px 0 0 0; padding-left: 18px; }
+  .diag-box li + li { margin-top: 3px; }
+  .diag-box .diag-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: #9A3412;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  /* Soru rozeti ve rastgele soru düğmeleri */
+  .question-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--ink-secondary);
+  }
+  .q-badge.random { background: #F5F3FF; border-color: #DDD6FE; color: #6D28D9; }
+
+  /* Drawer içi dar ekran ipucu */
+  .drawer-card.collapsed .drawer-tabs { opacity: 0.85; }
+
+  /* Rapor: anlık çalışma kâğıdı görünümü */
+  .report-section-title {
+    margin: 18px 0 8px 0;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .report-help {
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    margin: 0 0 12px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+  }
+  .report-help.warn { background: #F5F3FF; border-color: #DDD6FE; color: #5B21B6; }
+  .snapshot .card {
+    box-shadow: none;
+    padding: 10px 0 4px 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0;
+  }
+  .snapshot .q-desc { display: none; }
+  .snapshot .q-heading { font-size: 0.88rem; }
+  .snapshot .card-head { margin-bottom: 6px; }
+  .snapshot table.acc-table { font-size: 0.78rem; }
+  .snapshot table.acc-table th,
+  .snapshot table.acc-table td { padding: 4px 6px; }
+  .snapshot .dist2-table, .snapshot .wide-table { min-width: 0 !important; }
+  .snapshot .sticky-col { position: static !important; min-width: 0 !important; }
+  .snapshot .formula-bar { padding: 6px 8px; margin-bottom: 8px; font-size: 0.8rem; }
+  .snapshot .balance-strip { margin-top: 8px; padding: 6px 8px; }
+  .snap-val {
+    display: inline-block;
+    min-width: 54px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    text-align: right;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .snap-val.ok { background: var(--ok-bg); border-color: #86EFAC; color: var(--ok-text); }
+  .snap-val.err { background: var(--err-bg); border-color: #FCA5A5; color: var(--err-text); }
+  .snap-val.empty { background: #FFFBEB; border: 1px dashed #F59E0B; color: #B45309; }
+  .snap-val.revealed { background: #F5F3FF; border: 1px dashed #8B5CF6; color: #6D28D9; }
+  .diag-note { display: block; font-size: 0.72rem; font-weight: 500; color: #9A3412; margin-top: 2px; }
+  .status-tag.revealed { background: #F5F3FF; color: #6D28D9; }
+
+  /* Çok geniş tablolar (gider yeri bazlı paylar) için sabit ilk sütun */
+  table.wide-table { min-width: 920px; }
+  table.wide-table th.sticky-col,
+  table.wide-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 120px;
+    text-align: left;
+    font-weight: 600;
+  }
+  table.wide-table th.sticky-col { background: var(--bg-subtle); z-index: 5; }
+  table.wide-table tr.total-row td.sticky-col { background: var(--bg-subtle); }
+
+
+  /* ===== EK V2 STİLLERİ: Süreklilik, EÜGY alt başlık, Sınav modu, Rapor ===== */
+  .continuity-bar {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+  .continuity-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .continuity-bar a:hover { background: var(--accent-hover); }
+
+  .dept-subhead {
+    margin: 14px 0 8px 0;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-table-head);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dept-subhead:first-of-type { margin-top: 2px; }
+
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--err-bg);
+    color: var(--err-text);
+    border: 1px solid #FCA5A5;
+  }
+  body.exam-mode .btn-solve,
+  body.exam-mode .hint-btn,
+  body.exam-mode .hint-box { display: none !important; }
+
+  .modal-foot { flex-wrap: wrap; }
+  .cell-hint-label {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-top: 6px;
+  }
+
+  /* ===== 1. DAĞITIM EK STİLLERİ: select, ref-stack, rate-list, dist1-table, analiz ===== */
+  .ans-select {
+    text-align: left;
+    text-align-last: left;
+    cursor: pointer;
+    padding-right: 26px;
+  }
+  .ans-select.is-correct,
+  .ans-select.is-wrong,
+  .ans-select.is-revealed {
+    padding-left: 24px;
+  }
+
+  .ref-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ref-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-table-head);
+    margin: 0 0 4px 0;
+  }
+  .ref-subhead span:last-child {
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rate-row-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    padding-bottom: 5px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .rate-row-head .key-chip {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .rate-row-calc {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .key-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #F1F5F9;
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+  }
+
+  table.dist1-table {
+    min-width: 1280px;
+  }
+  table.dist1-table .ans-input {
+    min-width: 118px;
+  }
+  table.dist1-table th.sticky-col,
+  table.dist1-table td.sticky-col {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-strong);
+    min-width: 185px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+  table.dist1-table th.sticky-col {
+    background: var(--bg-subtle);
+    z-index: 5;
+  }
+  table.dist1-table tr.subtotal-row td.sticky-col {
+    background: #FAFCFF;
+  }
+  table.dist1-table tr.total-row td.sticky-col {
+    background: var(--bg-subtle);
+    font-weight: 700;
+  }
+  table.dist1-table tr.section-divider-row td {
+    background: #E2E8F0;
+    color: var(--ink-table-head);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-align: left;
+    padding: 5px 10px;
+  }
+  table.dist1-table tr.direct-row td {
+    background: #FAFCFF;
+    color: var(--ink-secondary);
+  }
+  table.dist1-table tr.direct-row td.sticky-col {
+    background: #FAFCFF;
+    font-weight: 500;
+  }
+  .cell-meta {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+    margin-bottom: 2px;
+    text-align: right;
+  }
+  .snapshot .dist1-table { min-width: 0 !important; }
+  .snapshot .cell-meta { display: none; }
+
+  .q-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .q-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .q-item-text {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.4;
+  }
+  .q-item .ans-input {
+    background-color: var(--bg-surface);
+  }
+  .q-item .ans-input.is-correct { background-color: var(--ok-bg); }
+  .q-item .ans-input.is-wrong { background-color: var(--err-bg); }
+  .q-item .ans-input.is-empty { background-color: #FFFBEB; }
+  .q-item .ans-input.is-revealed { background-color: #F5F3FF; }
+
+  /* ===== YAZDIRMA ===== */
   @media print {
     body {
       background: #FFFFFF !important;
       padding: 0 !important;
       margin: 0 !important;
     }
-    .top-bar,
-    .drawer-sticky,
-    .main-wrap,
     .toast,
-    .modal-head,
-    .modal-foot {
-      display: none !important;
-    }
-    .modal-backdrop {
+    .drawer-sticky,
+    .op-btn,
+    .sign-btn,
+    .card-actions,
+    .hint-box,
+    .diag-box,
+    .mobile-scroll-hint,
+    .toolbar,
+    .question-strip,
+    .app-tabs { display: none !important; }
+
+    /* Rapor kapalıyken: çalışma kâğıdının kendisi basılır */
+    body:not(.report-open) .modal-backdrop { display: none !important; }
+    body:not(.report-open) .top-bar { position: static !important; box-shadow: none !important; border: none !important; }
+    body:not(.report-open) .app-switcher-bar { background: none !important; border: none !important; }
+    body:not(.report-open) .main-wrap { max-width: none !important; margin: 8px 0 0 0 !important; padding: 0 !important; }
+    body:not(.report-open) .card { box-shadow: none !important; break-inside: avoid; }
+    body:not(.report-open) .table-wrap { overflow: visible !important; }
+    body:not(.report-open) .dist1-table,
+    body:not(.report-open) .dist2-table,
+    body:not(.report-open) .wide-table { min-width: 0 !important; }
+    body:not(.report-open) .sticky-col { position: static !important; }
+
+    /* Rapor açıkken: yalnızca rapor basılır */
+    body.report-open .top-bar,
+    body.report-open .main-wrap,
+    body.report-open .modal-head,
+    body.report-open .modal-foot { display: none !important; }
+    body.report-open .modal-backdrop {
       position: static !important;
       display: block !important;
       background: none !important;
       padding: 0 !important;
+      backdrop-filter: none !important;
     }
-    .modal-box {
+    body.report-open .modal-box {
       box-shadow: none !important;
       max-width: 100% !important;
       max-height: none !important;
       border-radius: 0 !important;
       overflow: visible !important;
     }
-    .modal-body {
+    body.report-open .modal-body {
       padding: 0 !important;
       overflow: visible !important;
     }
-    table.acc-table {
-      font-size: 11px !important;
-    }
+    .snapshot .card { break-inside: avoid; }
+    .table-wrap { overflow: visible !important; }
+    table.acc-table { font-size: 11px !important; }
     table.acc-table th,
-    table.acc-table td {
-      padding: 5px 7px !important;
-    }
+    table.acc-table td { padding: 4px 6px !important; }
+    tr { break-inside: avoid; }
+
     @page {
       size: A4 portrait;
-      margin: 14mm;
+      margin: 12mm;
     }
   }
+
 </style>
 </head>
 <body>
@@ -910,64 +1455,65 @@
   <div class="top-bar-inner">
     <div class="brand-wrap">
       <span class="brand-title">Giderlerin 3. Dağıtımı — Örnek Uygulamalar</span>
-      <span class="brand-sub">GÜG Dağıtımı, Toplam & Birim Üretim Maliyeti · İnteraktif Çalışma Kağıdı</span>
+      <span class="brand-sub">GÜG Dağıtımı, Toplam & Birim Üretim Maliyeti · İnteraktif Çalışma Kâğıdı</span>
     </div>
 
     <div class="toolbar">
-      <!-- Highlighter Tool -->
       <div class="tool-group" aria-label="Hücre işaretleme aracı">
-        <button type="button" id="btnHlToggle" class="t-btn ghost">İşaretle</button>
-        <button type="button" class="swatch active" data-hl="hl-yellow" style="background:#FEF08A;" title="Sarı"></button>
-        <button type="button" class="swatch" data-hl="hl-pink" style="background:#FECDD3;" title="Pembe"></button>
-        <button type="button" class="swatch" data-hl="hl-green" style="background:#BBF7D0;" title="Yeşil"></button>
-        <button type="button" id="btnHlClear" class="t-btn ghost" title="İşaretleri Temizle">✕</button>
+        <button type="button" id="btnHlToggle" class="t-btn ghost" data-action="hl-toggle">İşaretle</button>
+        <button type="button" class="swatch active" data-action="hl-color" data-hl="hl-yellow" style="background:#FEF08A;" title="Sarı" aria-label="Sarı işaretleme"></button>
+        <button type="button" class="swatch" data-action="hl-color" data-hl="hl-pink" style="background:#FECDD3;" title="Pembe" aria-label="Pembe işaretleme"></button>
+        <button type="button" class="swatch" data-action="hl-color" data-hl="hl-green" style="background:#BBF7D0;" title="Yeşil" aria-label="Yeşil işaretleme"></button>
+        <button type="button" id="btnHlClear" class="t-btn ghost" data-action="hl-clear" title="Tüm işaretleri temizle" aria-label="Tüm işaretleri temizle">✕</button>
       </div>
 
-      <!-- Inline Calc Toggle -->
-      <button type="button" id="btnCalcToggle" class="t-btn active" title="Satır-içi hesaplama ikonlarını aç/kapat">÷ × + %</button>
+      <button type="button" id="btnCalcToggle" class="t-btn active" data-action="calc-toggle" title="Satır-içi hesaplama butonlarını göster/gizle">÷ × + %</button>
 
-      <!-- Font Zoom -->
       <div class="tool-group">
-        <button type="button" id="btnFontDec" class="t-btn ghost" title="Yazıyı küçült">A-</button>
-        <button type="button" id="btnFontInc" class="t-btn ghost" title="Yazıyı büyüt">A+</button>
+        <button type="button" id="btnFontDec" class="t-btn ghost" data-action="font-dec" title="Yazıyı küçült" aria-label="Yazıyı küçült">A-</button>
+        <button type="button" id="btnFontInc" class="t-btn ghost" data-action="font-inc" title="Yazıyı büyüt" aria-label="Yazıyı büyüt">A+</button>
       </div>
 
-      <!-- Score Pill & Actions -->
-      <span id="scorePill" class="score-pill"></span>
-      <button type="button" id="btnCheckAll" class="t-btn primary">Kontrol Et</button>
-      <button type="button" id="btnReport" class="t-btn">PDF Rapor</button>
-      <button type="button" id="btnResetAll" class="t-btn">Sıfırla</button>
+      <span id="scorePill" class="score-pill" aria-live="polite"></span>
+      <button type="button" id="btnCheckAll" class="t-btn primary" data-action="check-all">Kontrol Et</button>
+      <button type="button" id="btnReport" class="t-btn" data-action="open-report">PDF Rapor</button>
+      <button type="button" id="btnResetAll" class="t-btn" data-action="reset-all">Sıfırla</button>
     </div>
   </div>
 
-  <!-- SECTOR APPLICATION SWITCHER & STUDENT INFO -->
+  <!-- UYGULAMA SEÇİCİ, RASTGELE SORU & ÖĞRENCİ BİLGİSİ -->
   <div class="app-switcher-bar">
     <div class="app-switcher-inner">
-      <div class="app-tabs" role="tablist">
-        <button type="button" class="app-tab active" id="appTab1" onclick="switchApp('mobilya')">1. Kuzey Mobilya (DİG Anahtarlı)</button>
-        <button type="button" class="app-tab" id="appTab2" onclick="switchApp('konfeksiyon')">2. Anadolu Konfeksiyon (DİMMG Anahtarlı)</button>
+      <div class="app-tabs" role="tablist" aria-label="Örnek uygulamalar">
+        <button type="button" class="app-tab active" id="appTab1" role="tab" aria-selected="true" data-action="switch-app" data-app="mobilya">1. Kuzey Mobilya (DİG)</button>
+        <button type="button" class="app-tab" id="appTab2" role="tab" aria-selected="false" data-action="switch-app" data-app="konfeksiyon">2. Anadolu Konfeksiyon (DİMMG)</button>
+        <button type="button" class="app-tab" id="appTab3" role="tab" aria-selected="false" data-action="switch-app" data-app="tekstil">3. Marmara Tekstil (EÜGY Bazlı)</button>
+      </div>
+      <div class="question-strip">
+        <span id="questionBadge" class="q-badge">Varsayılan Soru</span>
+        <button type="button" id="btnNewQuestion" class="t-btn" data-action="new-question" title="Tam sayı sonuçlu yeni rastgele soru üret">Yeni Soru</button>
+        <button type="button" id="btnRestorePreset" class="t-btn ghost" data-action="restore-preset" style="display:none;">Varsayılan</button>
       </div>
       <div class="student-strip">
-        <input type="text" id="studentName" class="student-input" placeholder="Adı Soyadı (Rapor için)">
-        <input type="text" id="studentClass" class="student-input small" placeholder="Sınıf / No">
+        <input type="text" id="studentName" class="student-input" placeholder="Adı Soyadı (Rapor için)" aria-label="Öğrenci adı soyadı">
+        <input type="text" id="studentClass" class="student-input small" placeholder="Sınıf / No" aria-label="Sınıf veya numara">
       </div>
     </div>
   </div>
 </header>
 
-<!-- STICKY COLLAPSIBLE 2-TAB REFERENCE DATA DRAWER -->
+<!-- YAPIŞKAN 2 SEKMELİ VERİ ÇEKMECESİ -->
 <div class="drawer-sticky" id="drawerSticky">
   <div class="drawer-card" id="drawerCard">
     <div class="drawer-bar">
-      <div class="drawer-tabs" role="tablist">
-        <button type="button" id="tabBtn1" class="tab-btn active" role="tab" onclick="switchTab(1)">1. Verilenler (EÜGY Tablosu)</button>
-        <button type="button" id="tabBtn2" class="tab-btn" role="tab" onclick="switchTab(2)">2. Tablo &amp; Çözüm Verileri (DİMMG, DİG, GÜG)</button>
+      <div class="drawer-tabs" role="tablist" aria-label="Referans veri sekmeleri">
+        <button type="button" id="tabBtn1" class="tab-btn active" role="tab" aria-selected="true" data-action="switch-tab" data-tab="1">1. Verilenler (EÜGY Tablosu)</button>
+        <button type="button" id="tabBtn2" class="tab-btn" role="tab" aria-selected="false" data-action="switch-tab" data-tab="2">2. Tablo & Çözüm Verileri (DİMMG, DİG, GÜG)</button>
       </div>
-      <button type="button" id="btnDrawerToggle" class="t-btn">Verileri Gizle</button>
+      <button type="button" id="btnDrawerToggle" class="t-btn" data-action="drawer-toggle" aria-expanded="true">Verileri Gizle</button>
     </div>
 
     <div class="drawer-body">
-      <!-- TAB 1: VERİLENLER -->
       <div id="tabPane1" class="tab-pane active">
         <div class="table-wrap">
           <table class="acc-table" id="refTable"></table>
@@ -975,7 +1521,6 @@
         <div class="rule-note" id="ruleNote"></div>
       </div>
 
-      <!-- TAB 2: LIVE-SYNCED SUMMARY -->
       <div id="tabPane2" class="tab-pane">
         <div class="table-wrap">
           <table class="acc-table" id="liveSummaryTable"></table>
@@ -988,147 +1533,50 @@
   </div>
 </div>
 
-<!-- MAIN WORKSHEET -->
+<!-- ANA ÇALIŞMA KÂĞIDI -->
 <main class="main-wrap" id="worksheetMain"></main>
 
-<!-- STUDENT SOLUTION REPORT MODAL (PRINT / PDF) -->
+<!-- ÖĞRENCİ ÇÖZÜM RAPORU MODAL -->
 <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
   <div class="modal-box">
     <div class="modal-head">
       <h3 class="modal-title" id="reportModalTitle">Öğrenci Çözüm Raporu</h3>
-      <button type="button" class="t-btn" onclick="closeReport()">Kapat ✕</button>
+      <button type="button" class="t-btn" data-action="close-report">Kapat ✕</button>
     </div>
     <div class="modal-body" id="reportContent"></div>
     <div class="modal-foot">
-      <button type="button" class="t-btn" onclick="closeReport()">Kapat</button>
-      <button type="button" class="t-btn primary" onclick="window.print()">Yazdır / PDF Olarak Kaydet</button>
+      <button type="button" class="t-btn" data-action="close-report">Kapat</button>
+      <button type="button" class="t-btn" data-action="print-landscape">Yazdır / PDF (Yatay A4)</button>
+      <button type="button" class="t-btn primary" data-action="print-portrait">Yazdır / PDF (Dikey A4)</button>
     </div>
   </div>
 </div>
 
 <script>
-(function() {
+/* ============================================================================
+   MaliyetCore — 2. ve 3. Dağıtım Simülatörleri için Ortak Çekirdek (v2)
+   ============================================================================ */
+(function(global) {
   'use strict';
 
-  const STORAGE_KEY = 'maliyet_3_dagitim_v1';
-
-  /* ===== TWO SECTOR APPLICATIONS CONFIGURATION ===== */
-  const APPS = {
-    mobilya: {
-      id: 'mobilya',
-      name: 'Kuzey Mobilya İşletmesi',
-      sector: 'Mobilya Sektörü — DİG Anahtarlı Uygulama',
-      eugy: ['10.01 Kesim', '10.02 Montaj', '10.03 Boyama'],
-      products: [
-        { name: 'Masa', qty: 500, dimmg: [50000, 27000, 15000], dimmgTot: 92000, dig: [25000, 20000, 15000], digTot: 60000 },
-        { name: 'Sandalye', qty: 1000, dimmg: [15000, 8000, 5000], dimmgTot: 28000, dig: [15000, 15000, 10000], digTot: 40000 }
-      ],
-      gug: [40000, 25000, 15000],
-      gugTot: 80000,
-      dimmgAll: 120000,
-      digAll: 100000,
-      keyType: 'dig',
-      keyShort: 'DİG',
-      keyFull: 'Direkt İşçilik Giderleri (DİG)',
-      rateUnit: 'TL / DİG',
-      expected: {
-        s1_num: 80000, s1_den: 100000, s1_rate: 0.80,
-        s1_k: [60000, 40000], s1_p: [48000, 32000],
-        s2_dimmg: [120000, 92000, 28000],
-        s2_dig:   [100000, 60000, 40000],
-        s2_gug:   [80000,  48000, 32000],
-        s2_tot:   [300000, 200000, 100000],
-        s3_unit:  [400, 100],
-        s4_pct:   [24, 32]
-      },
-      pedagogyNote: ''
-    },
-    konfeksiyon: {
-      id: 'konfeksiyon',
-      name: 'Anadolu Konfeksiyon İşletmesi',
-      sector: 'Konfeksiyon Sektörü — DİMMG Anahtarlı Uygulama',
-      eugy: ['10.01 Kesim', '10.02 Dikim', '10.03 Ütü-Paket'],
-      products: [
-        { name: 'Gömlek', qty: 2000, dimmg: [80000, 30000, 10000], dimmgTot: 120000, dig: [30000, 40000, 20000], digTot: 90000 },
-        { name: 'Pantolon', qty: 1000, dimmg: [50000, 20000, 10000], dimmgTot: 80000, dig: [20000, 25000, 15000], digTot: 60000 }
-      ],
-      gug: [60000, 55000, 35000],
-      gugTot: 150000,
-      dimmgAll: 200000,
-      digAll: 150000,
-      keyType: 'dimmg',
-      keyShort: 'DİMMG',
-      keyFull: 'Direkt İlk Madde ve Malzeme Giderleri (DİMMG)',
-      rateUnit: 'TL / DİMMG',
-      expected: {
-        s1_num: 150000, s1_den: 200000, s1_rate: 0.75,
-        s1_k: [120000, 80000], s1_p: [90000, 60000],
-        s2_dimmg: [200000, 120000, 80000],
-        s2_dig:   [150000, 90000,  60000],
-        s2_gug:   [150000, 90000,  60000],
-        s2_tot:   [500000, 300000, 200000],
-        s3_unit:  [150, 200],
-        s4_pct:   [30, 30]
-      },
-      pedagogyNote: 'Dikkat: Bu işletmede GÜG dağıtım anahtarı DİG değil, DİMMG (Direkt İlk Madde ve Malzeme Giderleri) olarak belirlenmiştir.'
-    }
-  };
-
-  /* ===== STATE & LOCALSTORAGE ===== */
-  let appState = {
-    mobilya:     { values: {}, shown: { s1: false, s2: false, s3: false, s4: false } },
-    konfeksiyon: { values: {}, shown: { s1: false, s2: false, s3: false, s4: false } },
-    studentName: '',
-    studentClass: ''
-  };
-
-  function loadStorage() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw);
-      if (parsed.mobilya && parsed.mobilya.values) appState.mobilya.values = parsed.mobilya.values;
-      if (parsed.konfeksiyon && parsed.konfeksiyon.values) appState.konfeksiyon.values = parsed.konfeksiyon.values;
-      if (typeof parsed.studentName === 'string') appState.studentName = parsed.studentName;
-      if (typeof parsed.studentClass === 'string') appState.studentClass = parsed.studentClass;
-    } catch (e) {
-      /* Storage unavailable */
-    }
+  /* ===== GÜVENLİK: HTML KAÇIŞ ===== */
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
-  function saveStorage() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        mobilya: { values: appState.mobilya.values },
-        konfeksiyon: { values: appState.konfeksiyon.values },
-        studentName: appState.studentName,
-        studentClass: appState.studentClass
-      }));
-    } catch (e) {
-      /* Storage unavailable */
-    }
-  }
-
-  let currentAppId = 'mobilya';
-
-  /* ===== TOAST ===== */
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
-  }
-
-  /* ===== SMART TR/EN NUMBER PARSING & FORMATTING ===== */
+  /* ===== AKILLI TR / EN SAYI AYRIŞTIRMA & BİÇİMLEME ===== */
   function parseAcc(raw) {
     if (raw === null || raw === undefined) return { type: 'empty', val: null };
     let s = String(raw).trim();
     if (s === '') return { type: 'empty', val: null };
-    if (s === '-' || s === '—') return { type: 'dash', val: null };
+    if (s === '-' || s === '—' || s === '−') return { type: 'dash', val: null };
 
-    // Strip % symbol if user typed %24 or 24%
+    // % ve boşlukları temizle
     s = s.replace(/%/g, '').replace(/\s+/g, '');
 
     let isNeg = false;
@@ -1140,97 +1588,1638 @@
       s = s.slice(1);
     }
 
-    if (s.includes(',') && s.includes('.')) {
-      // Standard TR: 120.000,50
-      s = s.replace(/\./g, '').replace(',', '.');
-    } else if (s.includes(',')) {
-      // TR decimal: 0,80 or 24,5
+    if (s === '') return { type: 'dash', val: null };
+
+    const hasComma = s.includes(',');
+    const hasDot = s.includes('.');
+
+    if (hasComma && hasDot) {
+      // Son görünen ayırıcı ondalık ayırıcıdır (TR: 15.000,50 | EN: 1,200.50)
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+        s = s.replace(/\./g, '').replace(',', '.');
+      } else {
+        s = s.replace(/,/g, '');
+      }
+    } else if (hasComma) {
+      // Yalnız virgül: TR ondalık (0,8 | 272,73 | 100,000)
+      const commaParts = s.split(',');
+      if (commaParts.length > 2) return { type: 'invalid', val: null };
       s = s.replace(',', '.');
-    } else if (s.includes('.')) {
-      // Distinguish thousands (100.000) vs decimal (0.80 or 24.5)
+    } else if (hasDot) {
+      // Yalnız nokta: ondalık mı binlik mi ayır
       const parts = s.split('.');
       if (parts.length === 2 && (parts[0] === '0' || parts[1].length !== 3)) {
-        // Decimal point like 0.80, 0.75, 12.5
+        // Ondalık nokta: 0.80, 2.5, 272.73
       } else {
-        // Thousands separator like 100.000 or 1.200.000
+        // Binlik ayırıcı: 15.000, 1.200.000
         s = s.replace(/\./g, '');
       }
     }
 
     const num = Number(s);
-    if (isNaN(num)) return { type: 'invalid', val: null };
-    return { type: 'number', val: isNeg ? -Math.abs(num) : num };
+    if (!Number.isFinite(num)) return { type: 'invalid', val: null };
+    const result = isNeg ? -Math.abs(num) : num;
+    return { type: 'number', val: Object.is(result, -0) ? 0 : result };
   }
 
-  function formatAcc(num, isRate) {
-    if (num === null || num === undefined || isNaN(num)) return '';
-    if (Object.is(num, -0) || Math.abs(num) < 1e-9) return '0';
+  function formatAcc(num, opts) {
+    if (num === null || num === undefined || !Number.isFinite(num)) return '';
+    if (Object.is(num, -0) || Math.abs(num) < 1e-9) {
+      return (opts && opts.isPct) ? '%0' : '0';
+    }
+    const isRate = opts === true || Boolean(opts && opts.isRate);
+    const isPct = Boolean(opts && opts.isPct);
     const isNeg = num < 0;
-    const opts = isRate
-      ? { minimumFractionDigits: 2, maximumFractionDigits: 4 }
-      : { maximumFractionDigits: 2 };
-    const formatted = Math.abs(num).toLocaleString('tr-TR', opts);
-    return isNeg ? `-${formatted}` : formatted;
+
+    let fmtOpts;
+    if (isRate) {
+      const needsMin = !Number.isInteger(Number(num.toFixed(4))) || Math.abs(num) < 10;
+      fmtOpts = needsMin
+        ? { minimumFractionDigits: 2, maximumFractionDigits: 4 }
+        : { maximumFractionDigits: 4 };
+    } else {
+      fmtOpts = { maximumFractionDigits: 2 };
+    }
+
+    const formatted = Math.abs(num).toLocaleString('tr-TR', fmtOpts);
+    const signed = isNeg ? '-' + formatted : formatted;
+    return isPct ? '%' + signed : signed;
   }
 
-  function saveCurrentInputs() {
-    const store = appState[currentAppId].values;
-    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
-      store[inp.id] = inp.value;
+  function formatInputValue(inp, num) {
+    return formatAcc(num, {
+      isRate: inp.dataset.rate === '1',
+      isPct: inp.dataset.percent === '1'
     });
-    saveStorage();
   }
 
-  function restoreCurrentInputs() {
-    const store = appState[currentAppId].values;
-    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
-      if (store[inp.id] !== undefined) {
-        inp.value = store[inp.id];
+  function getTolerance(inp) {
+    if (inp.dataset.rate === '1') return 0.001;
+    if (inp.dataset.percent === '1') return 0.05;
+    return 0.01;
+  }
+
+  function isValueCorrect(val, expected, inp) {
+    return Math.abs(val - expected) <= getTolerance(inp);
+  }
+
+  function isSelectInput(inp) {
+    return Boolean(inp && (inp.tagName === 'SELECT' || inp.dataset.type === 'select'));
+  }
+
+  function getSelectLabel(inp, value) {
+    if (!inp) return value || '—';
+    const v = String(value === null || value === undefined ? '' : value);
+    if (v === '') return '—';
+    const opt = Array.from(inp.options || []).find(o => o.value === v);
+    return opt ? opt.textContent : v;
+  }
+
+  function createEmptyAppState() {
+    return {
+      values: {},
+      backup: {},
+      shown: {},
+      revealedSections: {},
+      revealedCells: {},
+      hintLevels: {},
+      hintCount: 0,
+      customRaw: null,
+      questionNo: 1
+    };
+  }
+
+  function cloneData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  /* ===== ORTAK MOTOR ===== */
+  function createEngine(config) {
+    const STORAGE_KEY = config.storageKey;
+    const params = new URLSearchParams(global.location.search);
+    const isExamMode = params.get('sinav') === '1';
+
+    const appIds = Object.keys(config.presets);
+    let currentAppId = config.defaultAppId || appIds[0];
+
+    // URL hash üzerinden uygulama seçimi (#tekstil, #gida, #mobilya, #konfeksiyon)
+    const hashId = (global.location.hash || '').replace(/^#/, '').trim();
+    if (hashId && config.presets[hashId]) {
+      currentAppId = hashId;
+    }
+
+    const store = {
+      apps: {},
+      studentName: '',
+      studentClass: '',
+      currentAppId
+    };
+
+    function ensureAppState(appId) {
+      if (!store.apps[appId]) store.apps[appId] = createEmptyAppState();
+      const s = store.apps[appId];
+      if (!s.values || typeof s.values !== 'object') s.values = {};
+      if (!s.backup || typeof s.backup !== 'object') s.backup = {};
+      if (!s.shown || typeof s.shown !== 'object') s.shown = {};
+      if (!s.revealedSections || typeof s.revealedSections !== 'object') s.revealedSections = {};
+      if (!s.revealedCells || typeof s.revealedCells !== 'object') s.revealedCells = {};
+      if (!s.hintLevels || typeof s.hintLevels !== 'object') s.hintLevels = {};
+      if (typeof s.hintCount !== 'number') s.hintCount = 0;
+      if (typeof s.questionNo !== 'number') s.questionNo = 1;
+      return s;
+    }
+
+    appIds.forEach(ensureAppState);
+
+    function loadStorage() {
+      try {
+        const raw = global.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.apps && typeof parsed.apps === 'object') {
+            appIds.forEach(id => {
+              if (parsed.apps[id]) {
+                store.apps[id] = Object.assign(createEmptyAppState(), parsed.apps[id]);
+                ensureAppState(id);
+              }
+            });
+          }
+          if (typeof parsed.studentName === 'string') store.studentName = parsed.studentName;
+          if (typeof parsed.studentClass === 'string') store.studentClass = parsed.studentClass;
+          if (!hashId && parsed.currentAppId && config.presets[parsed.currentAppId]) {
+            currentAppId = parsed.currentAppId;
+          }
+        }
+      } catch (e) {
+        /* localStorage kullanılamıyor */
+      }
+    }
+
+    function saveStorage() {
+      try {
+        store.currentAppId = currentAppId;
+        global.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        /* localStorage kullanılamıyor */
+      }
+    }
+
+    function getActiveState() {
+      return ensureAppState(currentAppId);
+    }
+
+    function getActiveApp() {
+      const s = getActiveState();
+      const raw = s.customRaw ? s.customRaw : config.presets[currentAppId];
+      return config.compute(raw);
+    }
+
+    /* ===== TOAST ===== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* ===== LAYOUT / DİNAMİK YAPIŞKAN ÖLÇÜMÜ (H7) ===== */
+    let drawerPinned = false;
+    let drawerAutoCollapsed = false;
+    let lastAutoToggleAt = 0;
+    let isProgrammaticFocus = false;
+
+    function measureLayout() {
+      const root = document.documentElement;
+      const topBar = document.getElementById('topBar');
+      const drawerCard = document.getElementById('drawerCard');
+      const isMobile = global.innerWidth <= 768;
+
+      if (topBar) {
+        const h = Math.ceil(topBar.getBoundingClientRect().height);
+        root.style.setProperty('--topbar-h', (isMobile ? 0 : h) + 'px');
+      }
+      if (drawerCard) {
+        const dh = Math.ceil(drawerCard.getBoundingClientRect().height);
+        if (isMobile) {
+          root.style.setProperty('--sheet-h', dh + 'px');
+          root.style.setProperty('--drawer-h', '0px');
+        } else {
+          root.style.setProperty('--drawer-h', dh + 'px');
+          root.style.setProperty('--sheet-h', '0px');
+        }
+      }
+    }
+
+    function setDrawerCollapsed(collapsed, opts) {
+      const drawerCard = document.getElementById('drawerCard');
+      const btn = document.getElementById('btnDrawerToggle');
+      if (!drawerCard || !btn) return;
+      drawerCard.classList.toggle('collapsed', collapsed);
+      btn.textContent = collapsed ? 'Verileri Göster' : 'Verileri Gizle';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      if (opts && opts.manual) {
+        drawerPinned = !collapsed;
+        drawerAutoCollapsed = false;
+      }
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function initLayoutObservers() {
+      const topBar = document.getElementById('topBar');
+      const drawerCard = document.getElementById('drawerCard');
+      let wasMobile = global.innerWidth <= 768;
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => measureLayout());
+        if (topBar) ro.observe(topBar);
+        if (drawerCard) ro.observe(drawerCard);
+      }
+      global.addEventListener('resize', () => {
+        const nowMobile = global.innerWidth <= 768;
+        if (!wasMobile && nowMobile) {
+          setDrawerCollapsed(true);
+        }
+        wasMobile = nowMobile;
+        measureLayout();
+      });
+      global.addEventListener('scroll', () => {
+        if (global.innerWidth <= 768) return;
+        const card = document.getElementById('drawerCard');
+        if (!card) return;
+        const now = Date.now();
+        if (now - lastAutoToggleAt < 400) return;
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - global.innerHeight);
+        if (global.scrollY > 280 && maxScroll > 420) {
+          if (!card.classList.contains('collapsed') && !drawerPinned) {
+            lastAutoToggleAt = now;
+            setDrawerCollapsed(true);
+            drawerAutoCollapsed = true;
+          }
+        } else if (global.scrollY <= 10 && drawerAutoCollapsed) {
+          lastAutoToggleAt = now;
+          setDrawerCollapsed(false);
+          drawerAutoCollapsed = false;
+        }
+      }, { passive: true });
+
+      // Mobilde ilk açılışta alt çekmece kapalı başlasın
+      if (global.innerWidth <= 768) {
+        setDrawerCollapsed(true);
+      }
+      measureLayout();
+    }
+
+    /* ===== SEKMELER & VERİ ÇEKMECESİ ===== */
+    function switchTab(no) {
+      const b1 = document.getElementById('tabBtn1');
+      const b2 = document.getElementById('tabBtn2');
+      const p1 = document.getElementById('tabPane1');
+      const p2 = document.getElementById('tabPane2');
+      if (!b1 || !b2 || !p1 || !p2) return;
+      b1.classList.toggle('active', no === 1);
+      b2.classList.toggle('active', no === 2);
+      b1.setAttribute('aria-selected', no === 1 ? 'true' : 'false');
+      b2.setAttribute('aria-selected', no === 2 ? 'true' : 'false');
+      p1.classList.toggle('active', no === 1);
+      p2.classList.toggle('active', no === 2);
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function updateAppTabsUI() {
+      document.querySelectorAll('.app-tab').forEach(btn => {
+        const isActive = btn.dataset.app === currentAppId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      const s = getActiveState();
+      const qBadge = document.getElementById('questionBadge');
+      const btnRestore = document.getElementById('btnRestorePreset');
+      if (qBadge) {
+        if (s.customRaw) {
+          qBadge.textContent = `Rastgele Soru #${s.questionNo}`;
+          qBadge.classList.add('random');
+        } else {
+          qBadge.textContent = 'Varsayılan Soru';
+          qBadge.classList.remove('random');
+        }
+      }
+      if (btnRestore) {
+        btnRestore.style.display = s.customRaw ? 'inline-flex' : 'none';
+      }
+    }
+
+    /* ===== DEĞER KAYDET / YÜKLE ===== */
+    function saveCurrentInputs() {
+      const s = getActiveState();
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        s.values[inp.id] = inp.value;
+      });
+      saveStorage();
+    }
+
+    function restoreCurrentInputs() {
+      const s = getActiveState();
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        if (s.values[inp.id] !== undefined) {
+          inp.value = s.values[inp.id];
+        }
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        if (s.shown[sec] || s.revealedCells[inp.id]) {
+          inp.classList.add('is-revealed');
+        }
+      });
+    }
+
+    /* ===== ERİŞİLEBİLİRLİK (H9) ===== */
+    function enhanceAccessibility() {
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        if (!inp.getAttribute('aria-label') && inp.dataset.label) {
+          inp.setAttribute('aria-label', inp.dataset.label);
+        }
+        if (!isSelectInput(inp)) {
+          inp.setAttribute('inputmode', 'decimal');
+        }
+      });
+    }
+
+    /* ===== İPUCU & ÇÖZÜM BUTONLARINI SENKRONLA ===== */
+    function renderHintBox(sec) {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const level = s.hintLevels[sec] || 0;
+      const box = document.getElementById('hintBox_' + sec);
+      if (!box) return;
+      if (isExamMode || level <= 0) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      const hints = config.getHints(app, sec) || {};
+      const lines = [];
+      if (level >= 1 && hints.l1) {
+        lines.push(`<p><span class="hint-tag">İpucu 1 (Formül):</span>${hints.l1}</p>`);
+      }
+      if (level >= 2 && hints.l2) {
+        lines.push(`<p><span class="hint-tag">İpucu 2 (Veri):</span>${hints.l2}</p>`);
+      }
+      if (level >= 3) {
+        lines.push(`<p><span class="hint-tag">İpucu 3 (Adım):</span>Sıradaki boş veya yanlış hücre mor kesik çerçeveyle dolduruldu. Tekrar tıklayarak bir hücre daha açabilirsiniz.</p>`);
+      }
+      box.innerHTML = lines.join('');
+      box.hidden = lines.length === 0;
+    }
+
+    function syncSectionButtons() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      config.getSectionOrder(app).forEach(sec => {
+        const btnSolve = document.getElementById('btnSolve_' + sec);
+        if (btnSolve) {
+          const isShown = Boolean(s.shown[sec]);
+          btnSolve.textContent = isShown ? 'Çözümü Gizle' : 'Çözümü Göster';
+          btnSolve.classList.toggle('shown', isShown);
+        }
+        const btnHint = document.getElementById('btnHint_' + sec);
+        if (btnHint) {
+          const lvl = s.hintLevels[sec] || 0;
+          btnHint.classList.remove('lvl-1', 'lvl-2', 'lvl-3');
+          if (lvl > 0) btnHint.classList.add('lvl-' + Math.min(lvl, 3));
+          btnHint.textContent = lvl === 0 ? 'İpucu' : (lvl >= 3 ? 'İpucu (3/3) +' : `İpucu (${lvl}/3)`);
+        }
+        renderHintBox(sec);
+      });
+    }
+
+    /* ===== ÇÖZÜMÜ GÖSTER / GİZLE (H2, H3, H5) ===== */
+    function toggleSolution(sec) {
+      if (isExamMode) {
+        showToast('Sınav modunda çözüm gösterilemez.');
+        return;
+      }
+      const s = getActiveState();
+      const secEl = document.querySelector(`[data-sec="${sec}"]`);
+      if (!secEl) return;
+      const inputs = Array.from(secEl.querySelectorAll('.ans-input'));
+
+      if (!s.shown[sec]) {
+        // Önce mevcut öğrenci cevaplarını yedekle
+        const snap = {};
+        inputs.forEach(inp => { snap[inp.id] = inp.value; });
+        s.backup[sec] = snap;
+        s.shown[sec] = true;
+        s.revealedSections[sec] = true;
+
+        inputs.forEach(inp => {
+          if (isSelectInput(inp)) {
+            inp.value = inp.dataset.expected || '';
+          } else {
+            inp.value = formatInputValue(inp, Number(inp.dataset.expected));
+          }
+          inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          inp.classList.add('is-revealed');
+        });
+        showToast('Çözüm gösterildi. Bu adım raporda "Çözüm görüntülendi" olarak işaretlenir.');
+      } else {
+        // Öğrencinin önceki cevaplarını geri yükle
+        s.shown[sec] = false;
+        const snap = s.backup[sec] || {};
+        inputs.forEach(inp => {
+          inp.value = snap[inp.id] !== undefined ? snap[inp.id] : '';
+          inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          inp.classList.toggle('is-revealed', Boolean(s.revealedCells[inp.id]));
+        });
+        delete s.backup[sec];
+        showToast('Çözüm gizlendi; önceki cevaplarınız geri yüklendi.');
+      }
+
+      saveCurrentInputs();
+      syncSectionButtons();
+      const app = getActiveApp();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+      updateScorePillFromState();
+    }
+
+    /* ===== 3 KADEMELİ İPUCU (A4) ===== */
+    function triggerHint(sec) {
+      if (isExamMode) {
+        showToast('Sınav modunda ipucu kullanılamaz.');
+        return;
+      }
+      const app = getActiveApp();
+      const s = getActiveState();
+      const prev = s.hintLevels[sec] || 0;
+      const next = Math.min(prev + 1, 3);
+      s.hintLevels[sec] = next;
+      s.hintCount = (s.hintCount || 0) + 1;
+
+      if (next === 2) {
+        const hints = config.getHints(app, sec) || {};
+        if (hints.tab) switchTab(hints.tab);
+        const drawerCard = document.getElementById('drawerCard');
+        if (drawerCard && drawerCard.classList.contains('collapsed')) {
+          setDrawerCollapsed(false);
+        }
+        if (config.updateSpotlight) config.updateSpotlight(app, sec);
+        showToast('İlgili veriler üst panelde vurgulandı.');
+      } else if (next === 3) {
+        const secEl = document.querySelector(`[data-sec="${sec}"]`);
+        if (secEl) {
+          const inputs = Array.from(secEl.querySelectorAll('.ans-input'));
+          const target = inputs.find(inp => {
+            if (isSelectInput(inp)) return inp.value !== (inp.dataset.expected || '');
+            const p = parseAcc(inp.value);
+            if (p.type !== 'number') return true;
+            return !isValueCorrect(p.val, Number(inp.dataset.expected), inp);
+          });
+          if (target) {
+            if (isSelectInput(target)) {
+              target.value = target.dataset.expected || '';
+            } else {
+              target.value = formatInputValue(target, Number(target.dataset.expected));
+            }
+            s.revealedCells[target.id] = true;
+            target.classList.remove('is-correct', 'is-wrong', 'is-empty');
+            target.classList.add('is-revealed');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.focus({ preventScroll: true });
+            showToast(`"${target.dataset.label || target.id}" hücresi dolduruldu (yardımlı).`);
+          } else {
+            showToast('Bu adımdaki tüm hücreler zaten doğru.');
+          }
+        }
+      } else {
+        showToast('Formül ipucu açıldı.');
+      }
+
+      saveCurrentInputs();
+      syncSectionButtons();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+    }
+
+    /* ===== DEĞERLENDİRME & HATA TEŞHİSİ (H3, H4, H9, A5, C2) ===== */
+    function updateScorePillFromState() {
+      const pill = document.getElementById('scorePill');
+      if (!pill || !pill.classList.contains('show')) return;
+      // Mevcut sonuçları yenile
+      evaluateAll(false);
+    }
+
+    function evaluateAll(scrollToFirst) {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+
+      let correct = 0;
+      let wrong = 0;
+      let empty = 0;
+      let revealed = 0;
+      const rows = [];
+      const evalMap = {};
+      const secStats = {};
+
+      config.getSectionOrder(app).forEach(sec => {
+        secStats[sec] = { total: 0, ok: 0, err: 0, empty: 0, revealed: 0 };
+      });
+
+      inputs.forEach(inp => {
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        const isSel = isSelectInput(inp);
+        const expectedRaw = inp.dataset.expected;
+        const expected = isSel ? expectedRaw : Number(expectedRaw);
+        const p = isSel ? { type: inp.value ? 'select' : 'empty', val: inp.value } : parseAcc(inp.value);
+        const isRev = Boolean(s.revealedSections[sec] || s.revealedCells[inp.id]);
+
+        inp.classList.remove('is-correct', 'is-wrong', 'is-empty', 'is-revealed');
+
+        let status;
+        if (isRev) {
+          status = 'revealed';
+          revealed++;
+          inp.classList.add('is-revealed');
+        } else if (isSel) {
+          if (!inp.value) {
+            status = 'empty';
+            empty++;
+            inp.classList.add('is-empty');
+          } else if (inp.value === expectedRaw) {
+            status = 'ok';
+            correct++;
+            inp.classList.add('is-correct');
+          } else {
+            status = 'err';
+            wrong++;
+            inp.classList.add('is-wrong');
+          }
+        } else if (p.type === 'empty') {
+          status = 'empty';
+          empty++;
+          inp.classList.add('is-empty');
+        } else if (p.type === 'number' && isValueCorrect(p.val, expected, inp)) {
+          status = 'ok';
+          correct++;
+          inp.classList.add('is-correct');
+        } else {
+          status = 'err';
+          wrong++;
+          inp.classList.add('is-wrong');
+        }
+
+        if (secStats[sec]) {
+          secStats[sec].total++;
+          secStats[sec][status]++;
+        }
+
+        evalMap[inp.id] = { id: inp.id, sec, status, parsed: p, expected, raw: inp.value, inp, isSelect: isSel };
+
+        const expText = isSel ? getSelectLabel(inp, expectedRaw) : formatInputValue(inp, expected);
+        const userText = isSel
+          ? getSelectLabel(inp, inp.value)
+          : (p.type === 'number' ? formatInputValue(inp, p.val) : (inp.value.trim() || '—'));
+
+        rows.push({
+          id: inp.id,
+          sec,
+          label: inp.dataset.label || inp.id,
+          userText,
+          expectedText: expText,
+          status,
+          diagNote: ''
+        });
+      });
+
+      // Bölüm ilerleme rozetleri (C2)
+      Object.keys(secStats).forEach(sec => {
+        const st = secStats[sec];
+        const badge = document.getElementById('prog_' + sec);
+        if (!badge) return;
+        badge.classList.add('show');
+        badge.classList.remove('perfect', 'partial');
+        if (st.ok === st.total && st.total > 0) {
+          badge.textContent = `${st.ok}/${st.total} doğru ✓`;
+          badge.classList.add('perfect');
+        } else if (st.revealed > 0 && st.ok + st.revealed === st.total) {
+          badge.textContent = `${st.ok}/${st.total} bağımsız · ${st.revealed} yardımlı`;
+          badge.classList.add('partial');
+        } else {
+          badge.textContent = `${st.ok}/${st.total} doğru`;
+          if (st.ok > 0) badge.classList.add('partial');
+        }
+      });
+
+      // Hata teşhisleri (A5)
+      const diags = config.diagnose ? (config.diagnose(app, s, evalMap) || []) : [];
+      const diagBySec = {};
+      const diagById = {};
+      diags.forEach(d => {
+        if (!diagBySec[d.sec]) diagBySec[d.sec] = [];
+        diagBySec[d.sec].push(d);
+        if (d.targetId) diagById[d.targetId] = d.plain || d.msg;
+      });
+
+      rows.forEach(r => {
+        if (diagById[r.id]) r.diagNote = diagById[r.id];
+      });
+
+      config.getSectionOrder(app).forEach(sec => {
+        const box = document.getElementById('diagBox_' + sec);
+        if (!box) return;
+        const list = diagBySec[sec] || [];
+        if (list.length === 0) {
+          box.hidden = true;
+          box.innerHTML = '';
+        } else {
+          box.hidden = false;
+          box.innerHTML = `<strong>Hata Teşhisi:</strong><ul>${list.map(d => {
+            const link = d.targetId
+              ? ` <button type="button" class="diag-link" data-action="focus-cell" data-target="${escapeHtml(d.targetId)}">Hücreye git →</button>`
+              : '';
+            return `<li>${escapeHtml(d.msg)}${link}</li>`;
+          }).join('')}</ul>`;
+        }
+      });
+
+      // Üst puan rozeti
+      const total = inputs.length;
+      const pill = document.getElementById('scorePill');
+      if (pill) {
+        pill.classList.add('show');
+        pill.classList.toggle('perfect', correct === total && total > 0);
+        pill.textContent = revealed > 0
+          ? `${correct}/${total} Doğru · ${revealed} Yardımlı`
+          : `${correct}/${total} Doğru`;
+      }
+
+      config.updateBalanceStrip(app);
+
+      // İlk yanlış veya boş hücreye kaydır (C2) — renk/durum sınıfını silmeden odakla
+      if (scrollToFirst) {
+        const firstWrong = document.querySelector('#worksheetMain .ans-input.is-wrong');
+        const firstEmpty = document.querySelector('#worksheetMain .ans-input.is-empty');
+        const focusEl = firstWrong || firstEmpty;
+        if (focusEl) {
+          focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          isProgrammaticFocus = true;
+          focusEl.focus({ preventScroll: true });
+          isProgrammaticFocus = false;
+        } else if (correct === total && revealed === 0) {
+          showToast('Tebrikler! Tüm alanlar doğru.');
+        }
+      }
+
+      return { correct, wrong, empty, revealed, total, rows, diags, secStats };
+    }
+
+    /* ===== RAPOR MODAL & YAZDIRMA (H3, H8, H9, C4) ===== */
+    let lastFocusedBeforeModal = null;
+
+    function buildSnapshotHtml(evalMap) {
+      const main = document.getElementById('worksheetMain');
+      if (!main) return '';
+      const clone = main.cloneNode(true);
+
+      // Gereksiz etkileşim öğelerini temizle
+      clone.querySelectorAll('.op-btn, .sign-btn, .card-actions, .hint-box, .diag-box, .mobile-scroll-hint, .continuity-bar').forEach(el => el.remove());
+
+      // Input ve select öğelerini statik span'a çevir
+      clone.querySelectorAll('.ans-input').forEach(inp => {
+        const ev = evalMap[inp.id];
+        const span = document.createElement('span');
+        span.className = 'snap-val';
+        if (ev) {
+          span.classList.add(ev.status);
+          if (ev.isSelect) {
+            span.textContent = getSelectLabel(inp, ev.raw);
+          } else {
+            span.textContent = ev.parsed.type === 'number'
+              ? formatInputValue(inp, ev.parsed.val)
+              : (ev.raw.trim() || '—');
+          }
+        } else {
+          span.textContent = isSelectInput(inp) ? getSelectLabel(inp, inp.value) : (inp.value || '—');
+        }
+        inp.replaceWith(span);
+      });
+
+      return `<div class="snapshot">${clone.innerHTML}</div>`;
+    }
+
+    function openReport() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      const res = evaluateAll(false);
+      const evalMap = {};
+      document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
+        const secEl = inp.closest('[data-sec]');
+        const sec = secEl ? secEl.dataset.sec : '';
+        const isSel = isSelectInput(inp);
+        const isRev = Boolean(s.revealedSections[sec] || s.revealedCells[inp.id]);
+        if (isSel) {
+          const status = isRev ? 'revealed' : (!inp.value ? 'empty' : (inp.value === (inp.dataset.expected || '') ? 'ok' : 'err'));
+          evalMap[inp.id] = { status, parsed: { type: inp.value ? 'select' : 'empty', val: inp.value }, raw: inp.value, isSelect: true };
+        } else {
+          const expected = Number(inp.dataset.expected);
+          const p = parseAcc(inp.value);
+          const status = isRev ? 'revealed' : (p.type === 'empty' ? 'empty' : (p.type === 'number' && isValueCorrect(p.val, expected, inp) ? 'ok' : 'err'));
+          evalMap[inp.id] = { status, parsed: p, raw: inp.value, isSelect: false };
+        }
+      });
+
+      const sNameRaw = (document.getElementById('studentName')?.value || '').trim();
+      const sClassRaw = (document.getElementById('studentClass')?.value || '').trim();
+      const sName = escapeHtml(sNameRaw || 'Belirtilmedi');
+      const sClass = escapeHtml(sClassRaw || 'Belirtilmedi');
+      const pct = res.total > 0 ? Math.round((res.correct / res.total) * 100) : 0;
+      const nowStr = new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
+
+      const revealedSecs = config.getSectionOrder(app).filter(sec => s.revealedSections[sec]);
+      const revCellCount = Object.keys(s.revealedCells).filter(k => s.revealedCells[k]).length;
+      const hasAid = revealedSecs.length > 0 || revCellCount > 0 || s.hintCount > 0;
+
+      const aidNotes = [];
+      if (revealedSecs.length > 0) {
+        const names = revealedSecs.map(sec => config.getSectionTitle ? config.getSectionTitle(app, sec) : sec).join(', ');
+        aidNotes.push(`Çözüm görüntülendi (${escapeHtml(names)}) — bu alanlar bağımsız başarı puanına dahil edilmedi.`);
+      }
+      if (revCellCount > 0) {
+        aidNotes.push(`İpucu ile açılan hücre: ${revCellCount}.`);
+      }
+      if (s.hintCount > 0) {
+        aidNotes.push(`Kullanılan ipucu: ${s.hintCount}.`);
+      }
+
+      const balExtra = config.getReportBalanceBadge ? config.getReportBalanceBadge(app) : '';
+      const qText = s.customRaw ? `Rastgele Soru #${s.questionNo}` : 'Varsayılan Soru';
+
+      const reportEl = document.getElementById('reportContent');
+      reportEl.innerHTML = `
+        <div class="report-header">
+          <div>
+            <div style="font-size:1.05rem; font-weight:700; color:var(--ink-primary);">${escapeHtml(config.reportTitle)}</div>
+            <div style="font-size:0.84rem; color:var(--ink-secondary);">${escapeHtml(app.name)} (${escapeHtml(app.sector)}) · ${escapeHtml(qText)}${isExamMode ? ' · Sınav Modu' : ''}</div>
+          </div>
+          <div class="report-meta" style="text-align:right;">
+            <div><strong>Adı Soyadı:</strong> ${sName}</div>
+            <div><strong>Sınıf / No:</strong> ${sClass} · <strong>Tarih:</strong> ${escapeHtml(nowStr)}</div>
+          </div>
+        </div>
+
+        <div class="report-stats">
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--ok-text);">${res.correct}</div>
+            <div class="stat-lbl">Bağımsız Doğru</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--err-text);">${res.wrong}</div>
+            <div class="stat-lbl">Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--ink-muted);">${res.empty}</div>
+            <div class="stat-lbl">Boş</div>
+          </div>
+          ${res.revealed > 0 ? `
+          <div class="stat-box">
+            <div class="stat-val" style="color:#6D28D9;">${res.revealed}</div>
+            <div class="stat-lbl">Yardımlı / Çözüm</div>
+          </div>` : ''}
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--accent);">%${pct}</div>
+            <div class="stat-lbl">Bağımsız Başarı</div>
+          </div>
+          ${balExtra}
+        </div>
+
+        ${hasAid ? `<div class="report-help warn"><strong>Yardım / Çözüm Kaydı:</strong> ${aidNotes.join(' ')}</div>` : ''}
+
+        <h4 class="report-section-title">Çalışma Kâğıdı ve Tablolar</h4>
+        ${buildSnapshotHtml(evalMap)}
+
+        <h4 class="report-section-title">Alan Bazlı Değerlendirme Dökümü</h4>
+        <div class="table-wrap">
+          <table class="acc-table">
+            <thead>
+              <tr>
+                <th class="left">İşlem / Tablo Alanı</th>
+                <th>Öğrenci Cevabı</th>
+                <th>Doğru Cevap</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${res.rows.map(r => `
+                <tr>
+                  <td class="left">${escapeHtml(r.label)}${r.diagNote ? `<span class="diag-note">${escapeHtml(r.diagNote)}</span>` : ''}</td>
+                  <td class="num-cell">${escapeHtml(r.userText)}</td>
+                  <td class="num-cell">${escapeHtml(r.expectedText)}</td>
+                  <td class="center">
+                    ${r.status === 'ok'
+                      ? '<span class="status-tag ok">✓ Doğru</span>'
+                      : r.status === 'revealed'
+                        ? '<span class="status-tag revealed">◉ Çözüm görüntülendi</span>'
+                        : r.status === 'err'
+                          ? '<span class="status-tag err">✗ Yanlış</span>'
+                          : '<span class="status-tag empty">○ Boş</span>'}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      lastFocusedBeforeModal = document.activeElement;
+      document.body.classList.add('report-open');
+      const modal = document.getElementById('reportModal');
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('[data-action="close-report"]');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeReport() {
+      const modal = document.getElementById('reportModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      document.body.classList.remove('report-open');
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+      }
+      lastFocusedBeforeModal = null;
+    }
+
+    function printReport(orientation) {
+      let styleEl = document.getElementById('printPageStyle');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'printPageStyle';
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = orientation === 'landscape'
+        ? '@page { size: A4 landscape; margin: 10mm; }'
+        : '@page { size: A4 portrait; margin: 12mm; }';
+      global.print();
+    }
+
+    /* ===== SATIR-İÇİ HESAPLAMA ARAÇLARI ===== */
+    function setCalculatedValue(resId, value, isRate) {
+      const target = document.getElementById(resId);
+      if (!target) return;
+      const opts = { isRate: Boolean(isRate) || target.dataset.rate === '1', isPct: target.dataset.percent === '1' };
+      target.value = formatAcc(value, opts);
+      target.classList.remove('is-correct', 'is-wrong', 'is-empty');
+      saveCurrentInputs();
+      const app = getActiveApp();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+    }
+
+    function doDivide(aId, bId, resId, isRate) {
+      const a = parseAcc(document.getElementById(aId)?.value);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce bölünecek sayıları yazın.');
+        return;
+      }
+      if (b.val === 0) {
+        showToast('Sıfıra bölünemez.');
+        return;
+      }
+      setCalculatedValue(resId, Number((a.val / b.val).toFixed(4)), isRate);
+    }
+
+    function doMultiply(aId, bId, resId) {
+      const a = parseAcc(document.getElementById(aId)?.value);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce dağıtım anahtarı ve oranı yazın.');
+        return;
+      }
+      setCalculatedValue(resId, Number((a.val * b.val).toFixed(2)), false);
+    }
+
+    function doMulConst(constVal, bId, resId) {
+      const k = Number(constVal);
+      const b = parseAcc(document.getElementById(bId)?.value);
+      if (!Number.isFinite(k)) return;
+      if (b.type !== 'number') {
+        showToast('Önce 1. Adımda ilgili dağıtım oranını hesaplayın.');
+        return;
+      }
+      setCalculatedValue(resId, Number((k * b.val).toFixed(2)), false);
+    }
+
+    function doSum(ids, resId, baseRaw) {
+      const baseNum = (baseRaw !== undefined && baseRaw !== '') ? Number(baseRaw) : 0;
+      const hasBase = Number.isFinite(baseNum) && baseNum !== 0;
+      let sum = hasBase ? baseNum : 0;
+      let hasNum = false;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const p = parseAcc(el.value);
+        if (p.type === 'number') {
+          sum += p.val;
+          hasNum = true;
+        }
+      }
+      if (!hasNum && !(ids.length === 0 && hasBase)) {
+        showToast('Önce toplanacak hücrelere sayı yazın.');
+        return;
+      }
+      setCalculatedValue(resId, Number(sum.toFixed(2)), false);
+    }
+
+    function doPercent(partId, totalId, resId) {
+      const a = parseAcc(document.getElementById(partId)?.value);
+      const b = parseAcc(document.getElementById(totalId)?.value);
+      if (a.type !== 'number' || b.type !== 'number') {
+        showToast('Önce pay ve toplam tutarı yazın.');
+        return;
+      }
+      if (b.val === 0) {
+        showToast('Toplam tutar sıfır olamaz.');
+        return;
+      }
+      const pct = Number(((a.val / b.val) * 100).toFixed(2));
+      setCalculatedValue(resId, pct, false);
+    }
+
+    function doNegate(targetId) {
+      const inp = document.getElementById(targetId);
+      if (!inp) return;
+      const p = parseAcc(inp.value);
+      if (p.type === 'number') {
+        inp.value = formatInputValue(inp, -p.val);
+        inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+        saveCurrentInputs();
+        const app = getActiveApp();
+        config.syncLiveSummary(app);
+        config.updateBalanceStrip(app);
+      } else if (inp.value.trim() === '-') {
+        inp.value = '';
+        inp.focus();
+      } else {
+        inp.value = '-';
+        inp.focus();
+      }
+    }
+
+    /* ===== UYGULAMA RENDER & DEĞİŞİM ===== */
+    function renderCurrentApp() {
+      const app = getActiveApp();
+      const s = getActiveState();
+      config.renderRefTable(app);
+      config.renderLiveSummary(app);
+      config.renderWorksheet(app, s, { isExamMode, escapeHtml, formatAcc });
+      restoreCurrentInputs();
+      enhanceAccessibility();
+      bindInputEvents();
+      syncSectionButtons();
+      config.syncLiveSummary(app);
+      config.updateBalanceStrip(app);
+      updateAppTabsUI();
+      const pill = document.getElementById('scorePill');
+      if (pill) pill.classList.remove('show', 'perfect');
+      global.requestAnimationFrame(measureLayout);
+    }
+
+    function switchApp(appId) {
+      if (!config.presets[appId] || appId === currentAppId) return;
+      saveCurrentInputs();
+      currentAppId = appId;
+      saveStorage();
+      switchTab(1);
+      renderCurrentApp();
+      showToast(`${getActiveApp().name} yüklendi.`);
+    }
+
+    function resetCurrentApp(keepCustom) {
+      const s = getActiveState();
+      const prevCustom = keepCustom ? s.customRaw : null;
+      const prevNo = keepCustom ? s.questionNo : 1;
+      store.apps[currentAppId] = createEmptyAppState();
+      if (keepCustom && prevCustom) {
+        store.apps[currentAppId].customRaw = prevCustom;
+        store.apps[currentAppId].questionNo = prevNo;
+      }
+      saveStorage();
+      if (config.updateSpotlight) config.updateSpotlight(getActiveApp(), null);
+      renderCurrentApp();
+    }
+
+    function newRandomQuestion() {
+      if (!config.generateRandom) return;
+      const s = getActiveState();
+      const baseRaw = config.presets[currentAppId];
+      const nextNo = (s.customRaw ? s.questionNo : 1) + 1;
+      const raw = config.generateRandom(currentAppId, cloneData(baseRaw));
+      store.apps[currentAppId] = createEmptyAppState();
+      store.apps[currentAppId].customRaw = raw;
+      store.apps[currentAppId].questionNo = nextNo;
+      saveStorage();
+      switchTab(1);
+      renderCurrentApp();
+      showToast(`Yeni rastgele soru (#${nextNo}) oluşturuldu.`);
+    }
+
+    /* ===== GİRİŞ OLAYLARI ===== */
+    function bindInputEvents() {
+      const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
+      inputs.forEach((inp, idx) => {
+        const isSel = isSelectInput(inp);
+
+        inp.addEventListener('focus', () => {
+          if (!isProgrammaticFocus) {
+            inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+          }
+          if (!isSel) {
+            const p = parseAcc(inp.value);
+            if (p.type === 'number') {
+              // H1: Her zaman Türkçe virgüllü ondalık yaz
+              inp.value = String(p.val).replace('.', ',');
+            }
+          }
+          const secEl = inp.closest('[data-sec]');
+          if (secEl) {
+            const sec = secEl.dataset.sec;
+            const app = getActiveApp();
+            const hints = config.getHints ? (config.getHints(app, sec) || {}) : {};
+            if (hints.tab) switchTab(hints.tab);
+            if (config.updateSpotlight) config.updateSpotlight(app, sec);
+          }
+        });
+
+        if (isSel) {
+          inp.addEventListener('change', () => {
+            const s = getActiveState();
+            const secEl = inp.closest('[data-sec]');
+            const sec = secEl ? secEl.dataset.sec : '';
+            inp.classList.remove('is-correct', 'is-wrong', 'is-empty');
+            if (!s.shown[sec] && inp.classList.contains('is-revealed')) {
+              inp.classList.remove('is-revealed');
+            }
+            saveCurrentInputs();
+            const app = getActiveApp();
+            config.syncLiveSummary(app);
+            config.updateBalanceStrip(app);
+          });
+        } else {
+          inp.addEventListener('input', () => {
+            const s = getActiveState();
+            const secEl = inp.closest('[data-sec]');
+            const sec = secEl ? secEl.dataset.sec : '';
+            if (!s.shown[sec] && inp.classList.contains('is-revealed')) {
+              inp.classList.remove('is-revealed');
+            }
+            const app = getActiveApp();
+            if (inp.dataset.sync === '1' || inp.classList.contains('sync-watch')) {
+              config.syncLiveSummary(app);
+            }
+            if (inp.dataset.bal === '1' || inp.classList.contains('bal-watch')) {
+              config.updateBalanceStrip(app);
+            }
+          });
+
+          inp.addEventListener('blur', () => {
+            const p = parseAcc(inp.value);
+            if (p.type === 'number') {
+              inp.value = formatInputValue(inp, p.val);
+            }
+            saveCurrentInputs();
+            const app = getActiveApp();
+            config.syncLiveSummary(app);
+            config.updateBalanceStrip(app);
+          });
+        }
+
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !isSel) {
+            e.preventDefault();
+            const next = inputs[idx + 1];
+            if (next) next.focus();
+          }
+        });
+      });
+    }
+
+    /* ===== İŞARETLEME ARACI (HIGHLIGHTER) ===== */
+    let hlActive = false;
+    let activeHl = 'hl-yellow';
+
+    /* ===== TEK DELEGATED CLICK DİNLEYİCİSİ (B4) ===== */
+    document.addEventListener('click', (e) => {
+      // Modal arka plan tıklaması
+      if (e.target.id === 'reportModal') {
+        closeReport();
+        return;
+      }
+
+      const actionEl = e.target.closest('[data-action]');
+      if (actionEl) {
+        const act = actionEl.dataset.action;
+        if (act === 'divide') {
+          doDivide(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res, actionEl.dataset.rate === '1');
+        } else if (act === 'multiply') {
+          doMultiply(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'mul-const') {
+          doMulConst(actionEl.dataset.const, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'sum') {
+          doSum((actionEl.dataset.ids || '').split(',').filter(Boolean), actionEl.dataset.res, actionEl.dataset.base);
+        } else if (act === 'percent') {
+          doPercent(actionEl.dataset.a, actionEl.dataset.b, actionEl.dataset.res);
+        } else if (act === 'negate') {
+          doNegate(actionEl.dataset.target);
+        } else if (act === 'toggle-solution') {
+          toggleSolution(actionEl.dataset.sec);
+        } else if (act === 'hint') {
+          triggerHint(actionEl.dataset.sec);
+        } else if (act === 'switch-app') {
+          switchApp(actionEl.dataset.app);
+        } else if (act === 'switch-tab') {
+          switchTab(Number(actionEl.dataset.tab));
+        } else if (act === 'new-question') {
+          newRandomQuestion();
+        } else if (act === 'restore-preset') {
+          resetCurrentApp(false);
+          showToast('Varsayılan soruya dönüldü.');
+        } else if (act === 'drawer-toggle') {
+          const card = document.getElementById('drawerCard');
+          if (card) setDrawerCollapsed(!card.classList.contains('collapsed'), { manual: true });
+        } else if (act === 'check-all') {
+          evaluateAll(true);
+        } else if (act === 'open-report') {
+          openReport();
+        } else if (act === 'close-report') {
+          closeReport();
+        } else if (act === 'print-portrait') {
+          printReport('portrait');
+        } else if (act === 'print-landscape') {
+          printReport('landscape');
+        } else if (act === 'reset-all') {
+          resetCurrentApp(true);
+          showToast('Uygulama sıfırlandı.');
+        } else if (act === 'focus-cell') {
+          const target = document.getElementById(actionEl.dataset.target);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.focus({ preventScroll: true });
+          }
+        } else if (act === 'hl-toggle') {
+          hlActive = !hlActive;
+          document.body.classList.toggle('hl-mode', hlActive);
+          actionEl.classList.toggle('active', hlActive);
+        } else if (act === 'hl-color') {
+          document.querySelectorAll('.swatch').forEach(sw => sw.classList.remove('active'));
+          actionEl.classList.add('active');
+          activeHl = actionEl.dataset.hl;
+          if (!hlActive) {
+            hlActive = true;
+            document.body.classList.add('hl-mode');
+            document.getElementById('btnHlToggle')?.classList.add('active');
+          }
+        } else if (act === 'hl-clear') {
+          document.querySelectorAll('.hl-yellow, .hl-pink, .hl-green').forEach(el => {
+            el.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+          });
+        } else if (act === 'calc-toggle') {
+          const hidden = document.body.classList.toggle('hide-calc');
+          actionEl.classList.toggle('active', !hidden);
+        } else if (act === 'font-inc' || act === 'font-dec') {
+          const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--root-size')) || 15;
+          const next = act === 'font-inc' ? Math.min(20, cur + 1) : Math.max(13, cur - 1);
+          document.documentElement.style.setProperty('--root-size', next + 'px');
+          global.requestAnimationFrame(measureLayout);
+        }
+        return;
+      }
+
+      // Hücre işaretleme (Highlighter)
+      if (!hlActive) return;
+      const cell = e.target.closest('table.acc-table th, table.acc-table td');
+      if (!cell) return;
+      e.preventDefault();
+      const same = cell.classList.contains(activeHl);
+      cell.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+      if (!same) cell.classList.add(activeHl);
+    });
+
+    /* ===== KLAVYE: ESC İLE MODAL KAPAT & TAB TUZAĞI (H9) ===== */
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('reportModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeReport();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusable = Array.from(modal.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     });
+
+    /* ===== BAŞLATMA ===== */
+    function init() {
+      loadStorage();
+
+      if (isExamMode) {
+        document.body.classList.add('exam-mode');
+        const strip = document.querySelector('.question-strip');
+        if (strip) {
+          const badge = document.createElement('span');
+          badge.className = 'exam-badge';
+          badge.textContent = 'Sınav Modu';
+          strip.prepend(badge);
+        }
+      }
+
+      const sNameInp = document.getElementById('studentName');
+      const sClassInp = document.getElementById('studentClass');
+      if (sNameInp) {
+        sNameInp.value = store.studentName;
+        sNameInp.addEventListener('input', () => {
+          store.studentName = sNameInp.value;
+          saveStorage();
+        });
+      }
+      if (sClassInp) {
+        sClassInp.value = store.studentClass;
+        sClassInp.addEventListener('input', () => {
+          store.studentClass = sClassInp.value;
+          saveStorage();
+        });
+      }
+
+      renderCurrentApp();
+      initLayoutObservers();
+
+      global.addEventListener('hashchange', () => {
+        const h = (global.location.hash || '').replace(/^#/, '').trim();
+        if (h && config.presets[h] && h !== currentAppId) {
+          switchApp(h);
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    return {
+      getActiveApp,
+      switchApp,
+      switchTab,
+      evaluateAll,
+      openReport,
+      closeReport,
+      measureLayout
+    };
   }
 
-  /* ===== RENDER APPLICATION ===== */
-  function renderApp() {
-    const app = APPS[currentAppId];
-    const [p0, p1] = app.products;
-    const exp = app.expected;
+  global.MaliyetCore = {
+    escapeHtml,
+    parseAcc,
+    formatAcc,
+    isValueCorrect,
+    createEngine
+  };
+})(window);
 
-    /* 1) Reference Table (Tab 1) */
+</script>
+<script>
+/* ============================================================================
+   Giderlerin 3. Dağıtımı — GÜG Dağıtımı & Birim Maliyet Uygulama Modülü (v2)
+   ============================================================================ */
+(function(global) {
+  'use strict';
+
+  const { escapeHtml, formatAcc, parseAcc, createEngine } = global.MaliyetCore;
+
+  /* ===== VARSAYILAN HAM VERİLER (Cevap anahtarı buradan otomatik hesaplanır) ===== */
+  const PRESETS = {
+    mobilya: {
+      id: 'mobilya',
+      mode: 'single',
+      name: 'Kuzey Mobilya İşletmesi',
+      sector: 'Mobilya Sektörü — DİG Anahtarlı Uygulama',
+      eugy: ['10.01 Kesim', '10.02 Montaj', '10.03 Boyama'],
+      products: [
+        { name: 'Masa', qty: 500, dimmg: [50000, 27000, 15000], dig: [25000, 20000, 15000] },
+        { name: 'Sandalye', qty: 1000, dimmg: [15000, 8000, 5000], dig: [15000, 15000, 10000] }
+      ],
+      gug: [40000, 25000, 15000],
+      keyType: 'dig',
+      keyShort: 'DİG',
+      keyFull: 'Direkt İşçilik Giderleri (DİG)',
+      rateUnit: 'TL / DİG',
+      pedagogyNote: ''
+    },
+    konfeksiyon: {
+      id: 'konfeksiyon',
+      mode: 'single',
+      name: 'Anadolu Konfeksiyon İşletmesi',
+      sector: 'Konfeksiyon Sektörü — DİMMG Anahtarlı Uygulama',
+      eugy: ['10.01 Kesim', '10.02 Dikim', '10.03 Ütü-Paket'],
+      products: [
+        { name: 'Gömlek', qty: 2000, dimmg: [80000, 30000, 10000], dig: [30000, 40000, 20000] },
+        { name: 'Pantolon', qty: 1000, dimmg: [50000, 20000, 10000], dig: [20000, 25000, 15000] }
+      ],
+      gug: [60000, 55000, 35000],
+      keyType: 'dimmg',
+      keyShort: 'DİMMG',
+      keyFull: 'Direkt İlk Madde ve Malzeme Giderleri (DİMMG)',
+      rateUnit: 'TL / DİMMG',
+      pedagogyNote: 'Dikkat: Bu işletmede GÜG dağıtım anahtarı DİG değil, DİMMG (Direkt İlk Madde ve Malzeme Giderleri) olarak belirlenmiştir.'
+    },
+    tekstil: {
+      id: 'tekstil',
+      mode: 'dept',
+      name: 'Marmara Tekstil İşletmesi',
+      sector: '2. Dağıtım Devamı — EÜGY Bazlı Ayrı Oranlar',
+      continuityFrom: 'maliyet_2_dagitim.html#tekstil',
+      eugy: ['10.01 Kesim', '10.02 Dikim', '10.03 Ütü-Paket'],
+      products: [
+        { name: 'Ceket', qty: 1000, dimmg: [220000, 70000, 30000], dig: [40000, 60000, 20000] },
+        { name: 'Tişört', qty: 1500, dimmg: [90000, 25000, 15000], dig: [25000, 40000, 15000] }
+      ],
+      // 2. Dağıtım (Marmara Tekstil) EÜGY son toplamlarından birebir alındı:
+      gug: [83000, 67000, 50000],
+      deptKeys: [
+        { deptIndex: 0, name: '10.01 Kesim', keyLabel: 'Makine Saati', keyShort: 'Saat', unit: 'Saat', rateUnit: 'TL / Saat', values: [30, 20] },
+        { deptIndex: 1, name: '10.02 Dikim', keyLabel: 'Dikim DİG', keyShort: 'DİG', unit: 'TL', rateUnit: 'TL / DİG', values: [60000, 40000] },
+        { deptIndex: 2, name: '10.03 Ütü-Paket', keyLabel: 'Üretim Miktarı', keyShort: 'Adet', unit: 'Adet', rateUnit: 'TL / Adet', values: [1000, 1500] }
+      ],
+      pedagogyNote: 'Bu işletmenin GÜG tutarları (83.000 / 67.000 / 50.000 TL) 2. Dağıtım sonucudur. Her EÜGY için farklı dağıtım anahtarı ve ayrı oran kullanılır.'
+    }
+  };
+
+  /* ===== HAM VERİDEN CEVAP ANAHTARI HESAPLAMA (B1 + B3) ===== */
+  function computeApp3(raw) {
+    const products = raw.products.map(p => ({
+      name: p.name,
+      qty: p.qty,
+      dimmg: p.dimmg.slice(),
+      dig: p.dig.slice(),
+      dimmgTot: p.dimmg.reduce((a, b) => a + b, 0),
+      digTot: p.dig.reduce((a, b) => a + b, 0)
+    }));
+
+    const gug = raw.gug.slice();
+    const gugTot = gug.reduce((a, b) => a + b, 0);
+    const dimmgAll = products[0].dimmgTot + products[1].dimmgTot;
+    const digAll = products[0].digTot + products[1].digTot;
+
+    let expected;
+    let deptCalc = null;
+
+    if (raw.mode === 'dept') {
+      deptCalc = raw.deptKeys.map(dk => {
+        const num = gug[dk.deptIndex];
+        const den = dk.values[0] + dk.values[1];
+        const rate = num / den;
+        // B3: Paylar tam kesirle hesaplanır (ara yuvarlama sapması yok)
+        const pays = dk.values.map(v => (num * v) / den);
+        return {
+          deptIndex: dk.deptIndex,
+          name: dk.name,
+          keyLabel: dk.keyLabel,
+          keyShort: dk.keyShort,
+          unit: dk.unit,
+          rateUnit: dk.rateUnit,
+          values: dk.values.slice(),
+          num,
+          den,
+          rate,
+          pays
+        };
+      });
+
+      const p0Gug = deptCalc.reduce((a, d) => a + d.pays[0], 0);
+      const p1Gug = deptCalc.reduce((a, d) => a + d.pays[1], 0);
+      const tot0 = products[0].dimmgTot + products[0].digTot + p0Gug;
+      const tot1 = products[1].dimmgTot + products[1].digTot + p1Gug;
+      const totAll = tot0 + tot1;
+
+      expected = {
+        s1_p: [p0Gug, p1Gug],
+        s1_num: gugTot,
+        s2_dimmg: [dimmgAll, products[0].dimmgTot, products[1].dimmgTot],
+        s2_dig: [digAll, products[0].digTot, products[1].digTot],
+        s2_gug: [gugTot, p0Gug, p1Gug],
+        s2_tot: [totAll, tot0, tot1],
+        s3_unit: [tot0 / products[0].qty, tot1 / products[1].qty],
+        s4_pct: [(p0Gug / tot0) * 100, (p1Gug / tot1) * 100]
+      };
+    } else {
+      const s1k = raw.keyType === 'dimmg'
+        ? [products[0].dimmgTot, products[1].dimmgTot]
+        : [products[0].digTot, products[1].digTot];
+      const den = s1k[0] + s1k[1];
+      const rate = gugTot / den;
+      const s1p = s1k.map(k => (gugTot * k) / den);
+      const tot0 = products[0].dimmgTot + products[0].digTot + s1p[0];
+      const tot1 = products[1].dimmgTot + products[1].digTot + s1p[1];
+      const totAll = tot0 + tot1;
+
+      expected = {
+        s1_num: gugTot,
+        s1_den: den,
+        s1_rate: rate,
+        s1_k: s1k,
+        s1_p: s1p,
+        s2_dimmg: [dimmgAll, products[0].dimmgTot, products[1].dimmgTot],
+        s2_dig: [digAll, products[0].digTot, products[1].digTot],
+        s2_gug: [gugTot, s1p[0], s1p[1]],
+        s2_tot: [totAll, tot0, tot1],
+        s3_unit: [tot0 / products[0].qty, tot1 / products[1].qty],
+        s4_pct: [(s1p[0] / tot0) * 100, (s1p[1] / tot1) * 100]
+      };
+    }
+
+    // Öz-doğrulama
+    console.assert(Math.abs((expected.s1_p[0] + expected.s1_p[1]) - gugTot) < 1e-6, '3. Dağıtım GÜG payları toplamı hatalı');
+    console.assert(Math.abs((expected.s2_tot[1] + expected.s2_tot[2]) - expected.s2_tot[0]) < 1e-6, '3. Dağıtım toplam maliyet korunmadı');
+
+    return {
+      id: raw.id,
+      mode: raw.mode,
+      name: raw.name,
+      sector: raw.sector,
+      continuityFrom: raw.continuityFrom || null,
+      eugy: raw.eugy.slice(),
+      products,
+      gug,
+      gugTot,
+      dimmgAll,
+      digAll,
+      keyType: raw.keyType || null,
+      keyShort: raw.keyShort || null,
+      keyFull: raw.keyFull || null,
+      rateUnit: raw.rateUnit || null,
+      deptCalc,
+      expected,
+      pedagogyNote: raw.pedagogyNote || ''
+    };
+  }
+
+  // Açılışta tüm preset'leri doğrula
+  Object.keys(PRESETS).forEach(k => computeApp3(PRESETS[k]));
+
+  /* ===== RASTGELE SORU ÜRETİCİ (A6 — Tam ve Temiz Sonuçlu) ===== */
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function split3(total, unit) {
+    const units = Math.round(total / unit);
+    const a = randInt(Math.max(1, Math.floor(units * 0.35)), Math.max(1, Math.floor(units * 0.55)));
+    const rem = units - a;
+    const b = randInt(Math.max(1, Math.floor(rem * 0.45)), Math.max(1, Math.floor(rem * 0.7)));
+    const c = units - a - b;
+    return [a * unit, b * unit, c * unit];
+  }
+
+  function generateRandom3(baseId, baseRaw) {
+    baseRaw.continuityFrom = null;
+
+    if (baseRaw.mode === 'dept') {
+      const qPair = pick([[1000, 1500], [500, 1000], [1000, 2000]]);
+      const mPair = pick([[30, 20], [25, 25], [35, 15]]);
+      const dPair = pick([[60000, 40000], [50000, 50000], [70000, 30000]]);
+
+      const den0 = mPair[0] + mPair[1];
+      const den1 = dPair[0] + dPair[1];
+      const den2 = qPair[0] + qPair[1];
+
+      const r0 = pick([1200, 1400, 1600, 1800, 2000]);
+      const r1 = pick([0.5, 0.6, 0.7, 0.8]);
+      const r2 = pick([15, 20, 25, 30]);
+
+      const g0 = den0 * r0;
+      const g1 = Math.round(den1 * r1);
+      const g2 = den2 * r2;
+
+      const dimmg0Tot = randInt(20, 35) * 10000;
+      const dimmg1Tot = randInt(10, 20) * 10000;
+
+      const p0Dig = [randInt(2, 5) * 10000, dPair[0], randInt(1, 3) * 10000];
+      const p1Dig = [randInt(2, 4) * 10000, dPair[1], randInt(1, 2) * 10000];
+
+      baseRaw.products[0].qty = qPair[0];
+      baseRaw.products[1].qty = qPair[1];
+      baseRaw.products[0].dimmg = split3(dimmg0Tot, 5000);
+      baseRaw.products[1].dimmg = split3(dimmg1Tot, 5000);
+      baseRaw.products[0].dig = p0Dig;
+      baseRaw.products[1].dig = p1Dig;
+      baseRaw.gug = [g0, g1, g2];
+      baseRaw.deptKeys[0].values = mPair;
+      baseRaw.deptKeys[1].values = dPair;
+      baseRaw.deptKeys[2].values = qPair;
+      return baseRaw;
+    }
+
+    // Tek oranlı (single) mod
+    const qPair = pick([[500, 1000], [1000, 2000], [400, 800], [500, 2000]]);
+    const baseSets = [[60000, 40000], [80000, 40000], [120000, 80000], [90000, 60000], [100000, 60000]];
+    const keyPair = pick(baseSets);
+    const otherPair = pick([[40000, 20000], [80000, 40000], [100000, 60000], [90000, 30000]]);
+    const rate = pick([0.4, 0.5, 0.6, 0.75, 0.8, 0.9, 1.2]);
+    const gugTot = Math.round((keyPair[0] + keyPair[1]) * rate);
+
+    baseRaw.products[0].qty = qPair[0];
+    baseRaw.products[1].qty = qPair[1];
+
+    if (baseRaw.keyType === 'dimmg') {
+      baseRaw.products[0].dimmg = split3(keyPair[0], 5000);
+      baseRaw.products[1].dimmg = split3(keyPair[1], 5000);
+      baseRaw.products[0].dig = split3(otherPair[0], 5000);
+      baseRaw.products[1].dig = split3(otherPair[1], 5000);
+    } else {
+      baseRaw.products[0].dig = split3(keyPair[0], 5000);
+      baseRaw.products[1].dig = split3(keyPair[1], 5000);
+      baseRaw.products[0].dimmg = split3(otherPair[0], 5000);
+      baseRaw.products[1].dimmg = split3(otherPair[1], 5000);
+    }
+    baseRaw.gug = split3(gugTot, 5000);
+    return baseRaw;
+  }
+
+  /* ===== REFERANS TABLOSU (TAB 1) ===== */
+  function renderRefTable(app) {
+    const [p0, p1] = app.products;
+    const extraRows = app.mode === 'dept'
+      ? `
+        <tr data-row="dept_m">
+          <td class="left">Makine Saati – ${escapeHtml(p0.name)} (Kesim)</td>
+          <td class="num-cell" style="font-weight:600;">${formatAcc(app.deptCalc[0].values[0])} saat</td>
+          <td class="center">—</td>
+          <td class="center">—</td>
+          <td class="num-cell" style="font-weight:600;">${formatAcc(app.deptCalc[0].values[0])} saat</td>
+        </tr>
+        <tr data-row="dept_m">
+          <td class="left">Makine Saati – ${escapeHtml(p1.name)} (Kesim)</td>
+          <td class="num-cell" style="font-weight:600;">${formatAcc(app.deptCalc[0].values[1])} saat</td>
+          <td class="center">—</td>
+          <td class="center">—</td>
+          <td class="num-cell" style="font-weight:600;">${formatAcc(app.deptCalc[0].values[1])} saat</td>
+        </tr>
+      `
+      : '';
+
     document.getElementById('refTable').innerHTML = `
       <thead>
         <tr>
           <th class="left">Gider çeşitleri</th>
-          <th>${app.eugy[0]} (TL)</th>
-          <th>${app.eugy[1]} (TL)</th>
-          <th>${app.eugy[2]} (TL)</th>
+          <th>${escapeHtml(app.eugy[0])} (TL)</th>
+          <th>${escapeHtml(app.eugy[1])} (TL)</th>
+          <th>${escapeHtml(app.eugy[2])} (TL)</th>
           <th>Toplam (TL)</th>
         </tr>
       </thead>
       <tbody>
         <tr data-row="dimmg">
-          <td class="left">DİMMG – ${p0.name}</td>
+          <td class="left">DİMMG – ${escapeHtml(p0.name)}</td>
           <td class="num-cell">${formatAcc(p0.dimmg[0])}</td>
           <td class="num-cell">${formatAcc(p0.dimmg[1])}</td>
           <td class="num-cell">${formatAcc(p0.dimmg[2])}</td>
           <td class="num-cell" style="font-weight:600;">${formatAcc(p0.dimmgTot)}</td>
         </tr>
         <tr data-row="dimmg">
-          <td class="left">DİMMG – ${p1.name}</td>
+          <td class="left">DİMMG – ${escapeHtml(p1.name)}</td>
           <td class="num-cell">${formatAcc(p1.dimmg[0])}</td>
           <td class="num-cell">${formatAcc(p1.dimmg[1])}</td>
           <td class="num-cell">${formatAcc(p1.dimmg[2])}</td>
           <td class="num-cell" style="font-weight:600;">${formatAcc(p1.dimmgTot)}</td>
         </tr>
         <tr data-row="dig">
-          <td class="left">DİG – ${p0.name}</td>
+          <td class="left">DİG – ${escapeHtml(p0.name)}</td>
           <td class="num-cell">${formatAcc(p0.dig[0])}</td>
           <td class="num-cell">${formatAcc(p0.dig[1])}</td>
           <td class="num-cell">${formatAcc(p0.dig[2])}</td>
           <td class="num-cell" style="font-weight:600;">${formatAcc(p0.digTot)}</td>
         </tr>
         <tr data-row="dig">
-          <td class="left">DİG – ${p1.name}</td>
+          <td class="left">DİG – ${escapeHtml(p1.name)}</td>
           <td class="num-cell">${formatAcc(p1.dig[0])}</td>
           <td class="num-cell">${formatAcc(p1.dig[1])}</td>
           <td class="num-cell">${formatAcc(p1.dig[2])}</td>
@@ -1243,24 +3232,37 @@
           <td class="num-cell">${formatAcc(app.gug[2])}</td>
           <td class="num-cell" style="font-weight:700;">${formatAcc(app.gugTot)}</td>
         </tr>
+        ${extraRows}
       </tbody>
     `;
 
+    const keyDesc = app.mode === 'dept'
+      ? 'Kesim → <em>Makine Saati</em>, Dikim → <em>Dikim DİG</em>, Ütü-Paket → <em>Üretim Miktarı</em>'
+      : escapeHtml(app.keyFull);
+
+    const backLink = app.continuityFrom
+      ? `<a href="${escapeHtml(app.continuityFrom)}" class="info-chip" style="text-decoration:none;">← 2. Dağıtım Kaynağını Gör</a>`
+      : '';
+
     document.getElementById('ruleNote').innerHTML = `
       <strong>Üretim Miktarları:</strong>
-      <span class="info-chip">${p0.name}: ${formatAcc(p0.qty)} adet</span>
-      <span class="info-chip">${p1.name}: ${formatAcc(p1.qty)} adet</span>
-      <span><strong>Dağıtım Anahtarı:</strong> ${app.keyFull}</span>
-      ${app.pedagogyNote ? `<span class="pedagogy-badge">${app.pedagogyNote}</span>` : ''}
+      <span class="info-chip">${escapeHtml(p0.name)}: ${formatAcc(p0.qty)} adet</span>
+      <span class="info-chip">${escapeHtml(p1.name)}: ${formatAcc(p1.qty)} adet</span>
+      <span><strong>Dağıtım Anahtarı:</strong> ${keyDesc}</span>
+      ${backLink}
+      ${app.pedagogyNote ? `<span class="pedagogy-badge">${escapeHtml(app.pedagogyNote)}</span>` : ''}
     `;
+  }
 
-    /* 2) Live Summary Table (Tab 2) — DİMMG, DİG, GÜG, Toplam Maliyet, Üretim Miktarı */
+  /* ===== CANLI ÖZET TABLOSU (TAB 2) ===== */
+  function renderLiveSummary(app) {
+    const [p0, p1] = app.products;
     document.getElementById('liveSummaryTable').innerHTML = `
       <thead>
         <tr>
           <th class="left">Maliyet / Veri Unsuru</th>
-          <th>${p0.name}</th>
-          <th>${p1.name}</th>
+          <th>${escapeHtml(p0.name)}</th>
+          <th>${escapeHtml(p1.name)}</th>
           <th>Toplam</th>
         </tr>
       </thead>
@@ -1297,27 +3299,147 @@
         </tr>
       </tbody>
     `;
+  }
 
-    /* 3) Worksheet Cards (4 Steps) */
-    document.getElementById('worksheetMain').innerHTML = `
-      <!-- 1. ADIM: GÜG DAĞITIMI -->
+  /* ===== 1. ADIM RENDER: TEK ORAN vs EÜGY BAZLI ===== */
+  function renderStep1(app) {
+    const exp = app.expected;
+
+    if (app.mode === 'dept') {
+      const [p0, p1] = app.products;
+      const dcs = app.deptCalc;
+      return `
+        <section class="card" data-sec="s1">
+          <div class="card-head">
+            <div>
+              <h2 class="q-heading">1. Adım: EÜGY Bazında GÜG Oranları ve Mamul Payları</h2>
+              <p class="q-desc">${escapeHtml(app.name)} · Her esas üretim gider yerinin (EÜGY) kendi dağıtım anahtarıyla ayrı oran ve pay hesaplayınız, ardından mamul toplamlarını bulunuz.</p>
+            </div>
+            <div class="card-actions">
+              <span class="progress-badge" id="prog_s1"></span>
+              <button type="button" class="quiet-btn hint-btn" id="btnHint_s1" data-action="hint" data-sec="s1">İpucu</button>
+              <button type="button" class="quiet-btn btn-solve" id="btnSolve_s1" data-action="toggle-solution" data-sec="s1">Çözümü Göster</button>
+            </div>
+          </div>
+          <div class="hint-box" id="hintBox_s1" hidden></div>
+
+          <h3 class="dept-subhead">1A. EÜGY Bazında GÜG Dağıtım Oranları</h3>
+          <div class="table-wrap">
+            <table class="acc-table">
+              <thead>
+                <tr>
+                  <th class="left">Gider Yeri (EÜGY)</th>
+                  <th>Dağıtım Anahtarı</th>
+                  <th>GÜG Tutarı (TL)</th>
+                  <th>Toplam Ölçü</th>
+                  <th>Dağıtım Oranı</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dcs.map((d, di) => `
+                  <tr>
+                    <td class="left">${escapeHtml(d.name)}</td>
+                    <td class="left" style="color:var(--ink-secondary);">${escapeHtml(d.keyLabel)}</td>
+                    <td><input type="text" inputmode="decimal" class="ans-input" id="s1_d${di}_num" data-expected="${d.num}" data-label="1A ${escapeHtml(d.name)} GÜG"></td>
+                    <td><input type="text" inputmode="decimal" class="ans-input" id="s1_d${di}_den" data-expected="${d.den}" data-label="1A ${escapeHtml(d.name)} Toplam ${escapeHtml(d.keyLabel)}"></td>
+                    <td>
+                      <div class="cell-box">
+                        <button type="button" class="op-btn" data-action="divide" data-a="s1_d${di}_num" data-b="s1_d${di}_den" data-res="s1_d${di}_rate" data-rate="1" title="GÜG ÷ Toplam Ölçü">= ÷</button>
+                        <input type="text" inputmode="decimal" class="ans-input" id="s1_d${di}_rate" data-expected="${d.rate}" data-rate="1" data-label="1A ${escapeHtml(d.name)} Oranı (${escapeHtml(d.rateUnit)})" placeholder="${escapeHtml(d.rateUnit)}">
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="dept-subhead">1B. EÜGY Bazında Mamullere Düşen GÜG Payları</h3>
+          <div class="table-wrap">
+            <table class="acc-table">
+              <thead>
+                <tr>
+                  <th class="left">Gider Yeri</th>
+                  <th class="left">Mamul</th>
+                  <th>Ölçü Miktarı</th>
+                  <th>Bölüm Oranı</th>
+                  <th>Düşen GÜG Payı (TL)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dcs.map((d, di) => [p0, p1].map((p, mi) => `
+                  <tr>
+                    ${mi === 0 ? `<td class="left" rowspan="2" style="font-weight:600; vertical-align:middle;">${escapeHtml(d.name)}<div style="font-size:0.75rem; color:var(--ink-muted); font-weight:400;">${escapeHtml(d.keyLabel)}</div></td>` : ''}
+                    <td class="left">${escapeHtml(p.name)}</td>
+                    <td><input type="text" inputmode="decimal" class="ans-input" id="s1_d${di}_k_${mi}" data-expected="${d.values[mi]}" data-label="1B ${escapeHtml(d.name)} ${escapeHtml(p.name)} Ölçüsü"></td>
+                    <td><input type="text" inputmode="decimal" class="ans-input" id="s1_d${di}_r_${mi}" data-expected="${d.rate}" data-rate="1" data-label="1B ${escapeHtml(d.name)} ${escapeHtml(p.name)} Oranı"></td>
+                    <td>
+                      <div class="cell-box">
+                        <button type="button" class="op-btn" data-action="multiply" data-a="s1_d${di}_k_${mi}" data-b="s1_d${di}_r_${mi}" data-res="s1_d${di}_p_${mi}" title="Ölçü × Bölüm Oranı">×</button>
+                        <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_d${di}_p_${mi}" data-expected="${d.pays[mi]}" data-label="1B ${escapeHtml(d.name)} ${escapeHtml(p.name)} GÜG Payı">
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')).join('')}
+                <tr class="subtotal-row">
+                  <td class="left" colspan="4">${escapeHtml(p0.name)} — Toplam GÜG Payı (3 bölüm toplamı)</td>
+                  <td>
+                    <div class="cell-box">
+                      <button type="button" class="op-btn" data-action="sum" data-ids="s1_d0_p_0,s1_d1_p_0,s1_d2_p_0" data-res="s1_p_0" title="${escapeHtml(p0.name)} GÜG paylarını topla">+</button>
+                      <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_p_0" data-expected="${exp.s1_p[0]}" data-label="1. Adım ${escapeHtml(p0.name)} Toplam GÜG Payı">
+                    </div>
+                  </td>
+                </tr>
+                <tr class="subtotal-row">
+                  <td class="left" colspan="4">${escapeHtml(p1.name)} — Toplam GÜG Payı (3 bölüm toplamı)</td>
+                  <td>
+                    <div class="cell-box">
+                      <button type="button" class="op-btn" data-action="sum" data-ids="s1_d0_p_1,s1_d1_p_1,s1_d2_p_1" data-res="s1_p_1" title="${escapeHtml(p1.name)} GÜG paylarını topla">+</button>
+                      <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_p_1" data-expected="${exp.s1_p[1]}" data-label="1. Adım ${escapeHtml(p1.name)} Toplam GÜG Payı">
+                    </div>
+                  </td>
+                </tr>
+                <tr class="total-row">
+                  <td class="left" colspan="4">Genel Dağıtılan GÜG Toplamı</td>
+                  <td>
+                    <div class="cell-box">
+                      <button type="button" class="op-btn" data-action="sum" data-ids="s1_p_0,s1_p_1" data-res="s1_tot_p" title="GÜG paylarını topla">+</button>
+                      <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_tot_p" data-expected="${exp.s1_num}" data-label="1. Adım Genel GÜG Payı Toplamı">
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="diag-box" id="diagBox_s1" hidden></div>
+        </section>
+      `;
+    }
+
+    // Tek oranlı mod (mobilya / konfeksiyon)
+    return `
       <section class="card" data-sec="s1">
         <div class="card-head">
           <div>
             <h2 class="q-heading">1. Adım: Genel Üretim Giderlerinin (GÜG) Mamullere Dağıtılması</h2>
-            <p class="q-desc">${app.name} · Dağıtım Anahtarı: <strong>${app.keyFull}</strong>. Önce dağıtım oranını, ardından mamullere düşen GÜG paylarını hesaplayınız.</p>
+            <p class="q-desc">${escapeHtml(app.name)} · Dağıtım Anahtarı: <strong>${escapeHtml(app.keyFull)}</strong>. Önce dağıtım oranını, ardından mamullere düşen GÜG paylarını hesaplayınız.</p>
           </div>
-          <button type="button" class="quiet-btn" id="btnSolve_s1" onclick="toggleSolution('s1')">Çözümü Göster</button>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s1"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s1" data-action="hint" data-sec="s1">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s1" data-action="toggle-solution" data-sec="s1">Çözümü Göster</button>
+          </div>
         </div>
+        <div class="hint-box" id="hintBox_s1" hidden></div>
 
         <div class="formula-bar">
           <strong>GÜG Dağıtım Oranı =</strong>
           <input type="text" inputmode="decimal" class="ans-input" id="s1_num" data-expected="${exp.s1_num}" data-label="1. Adım Toplam GÜG" placeholder="Toplam GÜG">
           <span>÷</span>
-          <input type="text" inputmode="decimal" class="ans-input" id="s1_den" data-expected="${exp.s1_den}" data-label="1. Adım Toplam ${app.keyShort}" placeholder="Toplam ${app.keyShort}">
-          <button type="button" class="op-btn" onclick="doDivide('s1_num','s1_den','s1_rate',true)" title="Böl ve oranı hesapla">= ÷</button>
-          <input type="text" inputmode="decimal" class="ans-input sync-watch" id="s1_rate" data-expected="${exp.s1_rate}" data-rate="1" data-label="1. Adım GÜG Dağıtım Oranı" placeholder="Oran">
-          <span>${app.rateUnit}</span>
+          <input type="text" inputmode="decimal" class="ans-input" id="s1_den" data-expected="${exp.s1_den}" data-label="1. Adım Toplam ${escapeHtml(app.keyShort)}" placeholder="Toplam ${escapeHtml(app.keyShort)}">
+          <button type="button" class="op-btn" data-action="divide" data-a="s1_num" data-b="s1_den" data-res="s1_rate" data-rate="1" title="Böl ve oranı hesapla">= ÷</button>
+          <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_rate" data-expected="${exp.s1_rate}" data-rate="1" data-label="1. Adım GÜG Dağıtım Oranı" placeholder="Oran">
+          <span>${escapeHtml(app.rateUnit)}</span>
         </div>
 
         <div class="table-wrap">
@@ -1325,7 +3447,7 @@
             <thead>
               <tr>
                 <th class="left">Mamul</th>
-                <th>Dağıtım anahtarı (${app.keyShort} – TL)</th>
+                <th>Dağıtım anahtarı (${escapeHtml(app.keyShort)} – TL)</th>
                 <th>Dağıtım oranı</th>
                 <th>Mamule düşen GÜG payı (TL)</th>
               </tr>
@@ -1333,13 +3455,13 @@
             <tbody>
               ${app.products.map((p, i) => `
                 <tr>
-                  <td class="left">${p.name}</td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s1_k_${i}" data-expected="${exp.s1_k[i]}" data-label="1. Adım ${p.name} Anahtarı (${app.keyShort})"></td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s1_r_${i}" data-expected="${exp.s1_rate}" data-rate="1" data-label="1. Adım ${p.name} Oranı"></td>
+                  <td class="left">${escapeHtml(p.name)}</td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s1_k_${i}" data-expected="${exp.s1_k[i]}" data-label="1. Adım ${escapeHtml(p.name)} Anahtarı (${escapeHtml(app.keyShort)})"></td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s1_r_${i}" data-expected="${exp.s1_rate}" data-rate="1" data-label="1. Adım ${escapeHtml(p.name)} Oranı"></td>
                   <td>
                     <div class="cell-box">
-                      <button type="button" class="op-btn" onclick="doMultiply('s1_k_${i}','s1_r_${i}','s1_p_${i}')" title="Anahtar × Oran">×</button>
-                      <input type="text" inputmode="decimal" class="ans-input sync-watch" id="s1_p_${i}" data-expected="${exp.s1_p[i]}" data-label="1. Adım ${p.name} GÜG Payı">
+                      <button type="button" class="op-btn" data-action="multiply" data-a="s1_k_${i}" data-b="s1_r_${i}" data-res="s1_p_${i}" title="Anahtar × Oran">×</button>
+                      <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_p_${i}" data-expected="${exp.s1_p[i]}" data-label="1. Adım ${escapeHtml(p.name)} GÜG Payı">
                     </div>
                   </td>
                 </tr>
@@ -1348,22 +3470,33 @@
                 <td class="left">Toplam</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s1_k_0','s1_k_1'],'s1_tot_k')" title="Anahtarları topla">+</button>
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s1_k_0,s1_k_1" data-res="s1_tot_k" title="Anahtarları topla">+</button>
                     <input type="text" inputmode="decimal" class="ans-input" id="s1_tot_k" data-expected="${exp.s1_den}" data-label="1. Adım Anahtar Toplamı">
                   </div>
                 </td>
                 <td class="center">—</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s1_p_0','s1_p_1'],'s1_tot_p')" title="GÜG paylarını topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input sync-watch" id="s1_tot_p" data-expected="${exp.s1_num}" data-label="1. Adım GÜG Payı Toplamı">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s1_p_0,s1_p_1" data-res="s1_tot_p" title="GÜG paylarını topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input sync-watch" data-sync="1" id="s1_tot_p" data-expected="${exp.s1_num}" data-label="1. Adım GÜG Payı Toplamı">
                   </div>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
+        <div class="diag-box" id="diagBox_s1" hidden></div>
       </section>
+    `;
+  }
+
+  /* ===== ÇALIŞMA KÂĞIDI RENDER ===== */
+  function renderWorksheet(app) {
+    const [p0, p1] = app.products;
+    const exp = app.expected;
+
+    document.getElementById('worksheetMain').innerHTML = `
+      ${renderStep1(app)}
 
       <!-- 2. ADIM: 3. DAĞITIM TABLOSU -->
       <section class="card" data-sec="s2">
@@ -1372,8 +3505,13 @@
             <h2 class="q-heading">2. Adım: 3. Dağıtım Tablosu (Toplam Üretim Maliyeti)</h2>
             <p class="q-desc">Her iki mamulün DİMMG, DİG ve 1. Adım'da hesapladığınız GÜG paylarını tabloya yerleştirip Toplam Üretim Maliyetini bulunuz.</p>
           </div>
-          <button type="button" class="quiet-btn" id="btnSolve_s2" onclick="toggleSolution('s2')">Çözümü Göster</button>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s2"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s2" data-action="hint" data-sec="s2">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s2" data-action="toggle-solution" data-sec="s2">Çözümü Göster</button>
+          </div>
         </div>
+        <div class="hint-box" id="hintBox_s2" hidden></div>
 
         <div class="table-wrap">
           <table class="acc-table">
@@ -1381,8 +3519,8 @@
               <tr>
                 <th class="left">Üretim maliyeti unsurları</th>
                 <th>Toplam (TL)</th>
-                <th>${p0.name} (TL)</th>
-                <th>${p1.name} (TL)</th>
+                <th>${escapeHtml(p0.name)} (TL)</th>
+                <th>${escapeHtml(p1.name)} (TL)</th>
               </tr>
             </thead>
             <tbody>
@@ -1390,53 +3528,53 @@
                 <td class="left">Direkt İlk Madde ve Malzeme Giderleri (DİMMG)</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_dimmg_0','s2_dimmg_1'],'s2_dimmg_tot')" title="Satırı yatay topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dimmg_tot" data-expected="${exp.s2_dimmg[0]}" data-label="2. Adım Toplam DİMMG">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_dimmg_0,s2_dimmg_1" data-res="s2_dimmg_tot" title="Satırı yatay topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dimmg_tot" data-expected="${exp.s2_dimmg[0]}" data-label="2. Adım Toplam DİMMG">
                   </div>
                 </td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dimmg_0" data-expected="${exp.s2_dimmg[1]}" data-label="2. Adım ${p0.name} DİMMG"></td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dimmg_1" data-expected="${exp.s2_dimmg[2]}" data-label="2. Adım ${p1.name} DİMMG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dimmg_0" data-expected="${exp.s2_dimmg[1]}" data-label="2. Adım ${escapeHtml(p0.name)} DİMMG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dimmg_1" data-expected="${exp.s2_dimmg[2]}" data-label="2. Adım ${escapeHtml(p1.name)} DİMMG"></td>
               </tr>
               <tr>
                 <td class="left">Direkt İşçilik Giderleri (DİG)</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_dig_0','s2_dig_1'],'s2_dig_tot')" title="Satırı yatay topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dig_tot" data-expected="${exp.s2_dig[0]}" data-label="2. Adım Toplam DİG">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_dig_0,s2_dig_1" data-res="s2_dig_tot" title="Satırı yatay topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dig_tot" data-expected="${exp.s2_dig[0]}" data-label="2. Adım Toplam DİG">
                   </div>
                 </td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dig_0" data-expected="${exp.s2_dig[1]}" data-label="2. Adım ${p0.name} DİG"></td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_dig_1" data-expected="${exp.s2_dig[2]}" data-label="2. Adım ${p1.name} DİG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dig_0" data-expected="${exp.s2_dig[1]}" data-label="2. Adım ${escapeHtml(p0.name)} DİG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_dig_1" data-expected="${exp.s2_dig[2]}" data-label="2. Adım ${escapeHtml(p1.name)} DİG"></td>
               </tr>
               <tr>
                 <td class="left">Genel Üretim Giderleri (GÜG)</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_gug_0','s2_gug_1'],'s2_gug_tot')" title="Satırı yatay topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_gug_tot" data-expected="${exp.s2_gug[0]}" data-label="2. Adım Toplam GÜG">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_gug_0,s2_gug_1" data-res="s2_gug_tot" title="Satırı yatay topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_gug_tot" data-expected="${exp.s2_gug[0]}" data-label="2. Adım Toplam GÜG">
                   </div>
                 </td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_gug_0" data-expected="${exp.s2_gug[1]}" data-label="2. Adım ${p0.name} GÜG"></td>
-                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" id="s2_gug_1" data-expected="${exp.s2_gug[2]}" data-label="2. Adım ${p1.name} GÜG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_gug_0" data-expected="${exp.s2_gug[1]}" data-label="2. Adım ${escapeHtml(p0.name)} GÜG"></td>
+                <td><input type="text" inputmode="decimal" class="ans-input bal-watch" data-bal="1" id="s2_gug_1" data-expected="${exp.s2_gug[2]}" data-label="2. Adım ${escapeHtml(p1.name)} GÜG"></td>
               </tr>
               <tr class="total-row">
                 <td class="left">TOPLAM ÜRETİM MALİYETİ</td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_dimmg_tot','s2_dig_tot','s2_gug_tot'],'s2_tot_all')" title="Sütunu dikey topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" id="s2_tot_all" data-expected="${exp.s2_tot[0]}" data-label="2. Adım Genel Toplam Üretim Maliyeti">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_dimmg_tot,s2_dig_tot,s2_gug_tot" data-res="s2_tot_all" title="Sütunu dikey topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" data-sync="1" data-bal="1" id="s2_tot_all" data-expected="${exp.s2_tot[0]}" data-label="2. Adım Genel Toplam Üretim Maliyeti">
                   </div>
                 </td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_dimmg_0','s2_dig_0','s2_gug_0'],'s2_tot_0')" title="Sütunu dikey topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" id="s2_tot_0" data-expected="${exp.s2_tot[1]}" data-label="2. Adım ${p0.name} Toplam Maliyeti">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_dimmg_0,s2_dig_0,s2_gug_0" data-res="s2_tot_0" title="Sütunu dikey topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" data-sync="1" data-bal="1" id="s2_tot_0" data-expected="${exp.s2_tot[1]}" data-label="2. Adım ${escapeHtml(p0.name)} Toplam Maliyeti">
                   </div>
                 </td>
                 <td>
                   <div class="cell-box">
-                    <button type="button" class="op-btn" onclick="doSum(['s2_dimmg_1','s2_dig_1','s2_gug_1'],'s2_tot_1')" title="Sütunu dikey topla">+</button>
-                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" id="s2_tot_1" data-expected="${exp.s2_tot[2]}" data-label="2. Adım ${p1.name} Toplam Maliyeti">
+                    <button type="button" class="op-btn" data-action="sum" data-ids="s2_dimmg_1,s2_dig_1,s2_gug_1" data-res="s2_tot_1" title="Sütunu dikey topla">+</button>
+                    <input type="text" inputmode="decimal" class="ans-input sync-watch bal-watch" data-sync="1" data-bal="1" id="s2_tot_1" data-expected="${exp.s2_tot[2]}" data-label="2. Adım ${escapeHtml(p1.name)} Toplam Maliyeti">
                   </div>
                 </td>
               </tr>
@@ -1444,12 +3582,12 @@
           </table>
         </div>
 
-        <!-- LIVE DEVIATION / BALANCE INDICATOR -->
         <div class="balance-strip">
           <span class="balance-title">Denge / Sapma Kontrolü:</span>
           <span class="dev-badge" id="dev_tot">Mamul Toplamları ↔ Genel Toplam: Bekleniyor</span>
           <span class="dev-badge" id="dev_gug">Dağıtılan GÜG Sapması: Bekleniyor</span>
         </div>
+        <div class="diag-box" id="diagBox_s2" hidden></div>
       </section>
 
       <!-- 3. ADIM: BİRİM ÜRETİM MALİYETİ -->
@@ -1459,8 +3597,13 @@
             <h2 class="q-heading">3. Adım: Birim Üretim Maliyetinin Hesaplanması</h2>
             <p class="q-desc">Birim Üretim Maliyeti = Toplam Üretim Maliyeti ÷ Üretim Miktarı formülüyle her iki mamulün 1 adet maliyetini hesaplayınız.</p>
           </div>
-          <button type="button" class="quiet-btn" id="btnSolve_s3" onclick="toggleSolution('s3')">Çözümü Göster</button>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s3"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s3" data-action="hint" data-sec="s3">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s3" data-action="toggle-solution" data-sec="s3">Çözümü Göster</button>
+          </div>
         </div>
+        <div class="hint-box" id="hintBox_s3" hidden></div>
 
         <div class="table-wrap">
           <table class="acc-table">
@@ -1475,13 +3618,13 @@
             <tbody>
               ${app.products.map((p, i) => `
                 <tr>
-                  <td class="left">${p.name}</td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s3_tot_${i}" data-expected="${exp.s2_tot[i + 1]}" data-label="3. Adım ${p.name} Toplam Maliyeti"></td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s3_qty_${i}" data-expected="${p.qty}" data-label="3. Adım ${p.name} Üretim Miktarı"></td>
+                  <td class="left">${escapeHtml(p.name)}</td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s3_tot_${i}" data-expected="${exp.s2_tot[i + 1]}" data-label="3. Adım ${escapeHtml(p.name)} Toplam Maliyeti"></td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s3_qty_${i}" data-expected="${p.qty}" data-label="3. Adım ${escapeHtml(p.name)} Üretim Miktarı"></td>
                   <td>
                     <div class="cell-box">
-                      <button type="button" class="op-btn" onclick="doDivide('s3_tot_${i}','s3_qty_${i}','s3_unit_${i}',false)" title="Toplam Maliyet ÷ Miktar">÷</button>
-                      <input type="text" inputmode="decimal" class="ans-input" id="s3_unit_${i}" data-expected="${exp.s3_unit[i]}" data-label="3. Adım ${p.name} Birim Maliyeti">
+                      <button type="button" class="op-btn" data-action="divide" data-a="s3_tot_${i}" data-b="s3_qty_${i}" data-res="s3_unit_${i}" data-rate="0" title="Toplam Maliyet ÷ Miktar">÷</button>
+                      <input type="text" inputmode="decimal" class="ans-input" id="s3_unit_${i}" data-expected="${exp.s3_unit[i]}" data-label="3. Adım ${escapeHtml(p.name)} Birim Maliyeti">
                     </div>
                   </td>
                 </tr>
@@ -1489,6 +3632,7 @@
             </tbody>
           </table>
         </div>
+        <div class="diag-box" id="diagBox_s3" hidden></div>
       </section>
 
       <!-- 4. ADIM: GÜG PAYI (%) -->
@@ -1498,8 +3642,13 @@
             <h2 class="q-heading">4. Adım: Genel Üretim Giderlerinin Toplam Maliyet İçindeki Payı (%)</h2>
             <p class="q-desc">Her mamul için <strong>(Mamulün GÜG Payı ÷ Toplam Üretim Maliyeti) × 100</strong> oranını hesaplayınız.</p>
           </div>
-          <button type="button" class="quiet-btn" id="btnSolve_s4" onclick="toggleSolution('s4')">Çözümü Göster</button>
+          <div class="card-actions">
+            <span class="progress-badge" id="prog_s4"></span>
+            <button type="button" class="quiet-btn hint-btn" id="btnHint_s4" data-action="hint" data-sec="s4">İpucu</button>
+            <button type="button" class="quiet-btn btn-solve" id="btnSolve_s4" data-action="toggle-solution" data-sec="s4">Çözümü Göster</button>
+          </div>
         </div>
+        <div class="hint-box" id="hintBox_s4" hidden></div>
 
         <div class="table-wrap">
           <table class="acc-table">
@@ -1514,13 +3663,13 @@
             <tbody>
               ${app.products.map((p, i) => `
                 <tr>
-                  <td class="left">${p.name}</td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s4_gug_${i}" data-expected="${exp.s1_p[i]}" data-label="4. Adım ${p.name} GÜG Payı"></td>
-                  <td><input type="text" inputmode="decimal" class="ans-input" id="s4_tot_${i}" data-expected="${exp.s2_tot[i + 1]}" data-label="4. Adım ${p.name} Toplam Maliyeti"></td>
+                  <td class="left">${escapeHtml(p.name)}</td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s4_gug_${i}" data-expected="${exp.s1_p[i]}" data-label="4. Adım ${escapeHtml(p.name)} GÜG Payı"></td>
+                  <td><input type="text" inputmode="decimal" class="ans-input" id="s4_tot_${i}" data-expected="${exp.s2_tot[i + 1]}" data-label="4. Adım ${escapeHtml(p.name)} Toplam Maliyeti"></td>
                   <td>
                     <div class="cell-box">
-                      <button type="button" class="op-btn" onclick="doPercent('s4_gug_${i}','s4_tot_${i}','s4_pct_${i}')" title="(GÜG ÷ Toplam Maliyet) × 100">%</button>
-                      <input type="text" inputmode="decimal" class="ans-input" id="s4_pct_${i}" data-expected="${exp.s4_pct[i]}" data-percent="1" data-label="4. Adım ${p.name} GÜG Oranı (%)" placeholder="%">
+                      <button type="button" class="op-btn" data-action="percent" data-a="s4_gug_${i}" data-b="s4_tot_${i}" data-res="s4_pct_${i}" title="(GÜG ÷ Toplam Maliyet) × 100">%</button>
+                      <input type="text" inputmode="decimal" class="ans-input" id="s4_pct_${i}" data-expected="${exp.s4_pct[i]}" data-percent="1" data-label="4. Adım ${escapeHtml(p.name)} GÜG Oranı (%)" placeholder="%">
                     </div>
                   </td>
                 </tr>
@@ -1528,73 +3677,32 @@
             </tbody>
           </table>
         </div>
+        <div class="diag-box" id="diagBox_s4" hidden></div>
       </section>
     `;
-
-    restoreCurrentInputs();
-    bindInputEvents();
-    syncSolutionButtons();
-    syncLiveSummary();
-    updateBalanceStrip();
-    document.getElementById('scorePill').classList.remove('show', 'perfect');
   }
 
-  /* ===== BIND INPUT EVENTS ===== */
-  function bindInputEvents() {
-    const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
-    inputs.forEach((inp, idx) => {
-      inp.addEventListener('focus', () => {
-        inp.classList.remove('is-correct', 'is-wrong');
-        const p = parseAcc(inp.value);
-        if (p.type === 'number') {
-          inp.value = String(p.val).replace('.', ',');
-        }
+  /* ===== CANLI ÖZET & DENGE & SPOTLIGHT ===== */
+  function syncLiveSummary() {
+    const g0 = parseAcc(document.getElementById('s1_p_0')?.value);
+    const g1 = parseAcc(document.getElementById('s1_p_1')?.value);
+    const gt = parseAcc(document.getElementById('s1_tot_p')?.value);
+    const t0 = parseAcc(document.getElementById('s2_tot_0')?.value);
+    const t1 = parseAcc(document.getElementById('s2_tot_1')?.value);
+    const ta = parseAcc(document.getElementById('s2_tot_all')?.value);
 
-        const secEl = inp.closest('[data-sec]');
-        if (secEl) {
-          const sec = secEl.dataset.sec;
-          if (sec === 's1') {
-            switchTab(1);
-            updateSpotlight('s1');
-          } else {
-            switchTab(2);
-            updateSpotlight(sec);
-          }
-        }
-      });
-
-      inp.addEventListener('input', () => {
-        if (inp.classList.contains('sync-watch')) syncLiveSummary();
-        if (inp.classList.contains('bal-watch')) updateBalanceStrip();
-      });
-
-      inp.addEventListener('blur', () => {
-        const p = parseAcc(inp.value);
-        if (p.type === 'number') {
-          const isRate = inp.dataset.rate === '1';
-          const isPct = inp.dataset.percent === '1';
-          inp.value = isPct ? `%${formatAcc(p.val, false)}` : formatAcc(p.val, isRate);
-        }
-        saveCurrentInputs();
-        if (inp.classList.contains('sync-watch')) syncLiveSummary();
-        if (inp.classList.contains('bal-watch')) updateBalanceStrip();
-      });
-
-      inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const next = inputs[idx + 1];
-          if (next) next.focus();
-        }
-      });
-    });
+    const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setTxt('sync_gug_0', g0.type === 'number' ? formatAcc(g0.val) : '—');
+    setTxt('sync_gug_1', g1.type === 'number' ? formatAcc(g1.val) : '—');
+    setTxt('sync_gug_tot', gt.type === 'number'
+      ? formatAcc(gt.val)
+      : (g0.type === 'number' && g1.type === 'number' ? formatAcc(g0.val + g1.val) : '—'));
+    setTxt('sync_tot_0', t0.type === 'number' ? formatAcc(t0.val) : '—');
+    setTxt('sync_tot_1', t1.type === 'number' ? formatAcc(t1.val) : '—');
+    setTxt('sync_tot_all', ta.type === 'number' ? formatAcc(ta.val) : '—');
   }
 
-  /* ===== LIVE BALANCE / DEVIATION STRIP ===== */
-  function updateBalanceStrip() {
-    const app = APPS[currentAppId];
-
-    // 1) Mamul Toplamları ↔ Genel Toplam
+  function updateBalanceStrip(app) {
     const pTotAll = parseAcc(document.getElementById('s2_tot_all')?.value);
     const pTot0   = parseAcc(document.getElementById('s2_tot_0')?.value);
     const pTot1   = parseAcc(document.getElementById('s2_tot_1')?.value);
@@ -1615,7 +3723,6 @@
       }
     }
 
-    // 2) Dağıtılan GÜG Sapması
     const pGug0 = parseAcc(document.getElementById('s2_gug_0')?.value);
     const pGug1 = parseAcc(document.getElementById('s2_gug_1')?.value);
     const bGug = document.getElementById('dev_gug');
@@ -1636,117 +3743,18 @@
     }
   }
 
-  /* ===== INLINE CALCULATORS (÷, ×, +, %) ===== */
-  window.doDivide = function(numId, denId, resId, isRate) {
-    const a = parseAcc(document.getElementById(numId).value);
-    const b = parseAcc(document.getElementById(denId).value);
-    if (a.type !== 'number' || b.type !== 'number') {
-      showToast('Önce bölünecek sayıları yazın.');
-      return;
-    }
-    if (b.val === 0) {
-      showToast('Sıfıra bölünemez.');
-      return;
-    }
-    const target = document.getElementById(resId);
-    target.value = formatAcc(Number((a.val / b.val).toFixed(4)), !!isRate);
-    target.classList.remove('is-correct', 'is-wrong');
-    saveCurrentInputs();
-    syncLiveSummary();
-  };
-
-  window.doMultiply = function(aId, bId, resId) {
-    const a = parseAcc(document.getElementById(aId).value);
-    const b = parseAcc(document.getElementById(bId).value);
-    if (a.type !== 'number' || b.type !== 'number') {
-      showToast('Önce dağıtım anahtarı ve oranı yazın.');
-      return;
-    }
-    const target = document.getElementById(resId);
-    target.value = formatAcc(Number((a.val * b.val).toFixed(2)), false);
-    target.classList.remove('is-correct', 'is-wrong');
-    saveCurrentInputs();
-    syncLiveSummary();
-  };
-
-  window.doSum = function(ids, resId) {
-    let sum = 0;
-    let hasNum = false;
-    for (const id of ids) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      const p = parseAcc(el.value);
-      if (p.type === 'number') {
-        sum += p.val;
-        hasNum = true;
-      }
-    }
-    if (!hasNum) {
-      showToast('Önce toplanacak hücrelere sayı yazın.');
-      return;
-    }
-    const target = document.getElementById(resId);
-    target.value = formatAcc(Number(sum.toFixed(2)), false);
-    target.classList.remove('is-correct', 'is-wrong');
-    saveCurrentInputs();
-    syncLiveSummary();
-    updateBalanceStrip();
-  };
-
-  window.doPercent = function(partId, totalId, resId) {
-    const a = parseAcc(document.getElementById(partId).value);
-    const b = parseAcc(document.getElementById(totalId).value);
-    if (a.type !== 'number' || b.type !== 'number') {
-      showToast('Önce GÜG payını ve Toplam Maliyeti yazın.');
-      return;
-    }
-    if (b.val === 0) {
-      showToast('Toplam maliyet sıfır olamaz.');
-      return;
-    }
-    const pct = Number(((a.val / b.val) * 100).toFixed(2));
-    const target = document.getElementById(resId);
-    target.value = `%${formatAcc(pct, false)}`;
-    target.classList.remove('is-correct', 'is-wrong');
-    saveCurrentInputs();
-  };
-
-  /* ===== APP SWITCHER ===== */
-  window.switchApp = function(appId) {
-    if (appId === currentAppId) return;
-    saveCurrentInputs();
-    currentAppId = appId;
-    document.getElementById('appTab1').classList.toggle('active', appId === 'mobilya');
-    document.getElementById('appTab2').classList.toggle('active', appId === 'konfeksiyon');
-    switchTab(1);
-    renderApp();
-    showToast(`${APPS[appId].name} yüklendi.`);
-  };
-
-  /* ===== STICKY DRAWER & SMART SPOTLIGHT ===== */
-  const drawerCard = document.getElementById('drawerCard');
-  const btnDrawerToggle = document.getElementById('btnDrawerToggle');
-
-  btnDrawerToggle.addEventListener('click', () => {
-    const collapsed = drawerCard.classList.toggle('collapsed');
-    btnDrawerToggle.textContent = collapsed ? 'Verileri Göster' : 'Verileri Gizle';
-  });
-
-  window.switchTab = function(no) {
-    document.getElementById('tabBtn1').classList.toggle('active', no === 1);
-    document.getElementById('tabBtn2').classList.toggle('active', no === 2);
-    document.getElementById('tabPane1').classList.toggle('active', no === 1);
-    document.getElementById('tabPane2').classList.toggle('active', no === 2);
-  };
-
-  function updateSpotlight(sec) {
+  function updateSpotlight(app, sec) {
     document.querySelectorAll('#refTable .spotlight-cell, #liveSummaryTable .spotlight-cell')
       .forEach(el => el.classList.remove('spotlight-cell'));
 
     if (sec === 's1') {
-      const app = APPS[currentAppId];
-      document.querySelectorAll(`#refTable tr[data-row="${app.keyType}"] td:last-child, #refTable tr[data-row="gug"] td:last-child`)
-        .forEach(el => el.classList.add('spotlight-cell'));
+      if (app.mode === 'dept') {
+        document.querySelectorAll('#refTable tr[data-row="gug"] td, #refTable tr[data-row="dept_m"] td')
+          .forEach(el => el.classList.add('spotlight-cell'));
+      } else {
+        document.querySelectorAll(`#refTable tr[data-row="${app.keyType}"] td:last-child, #refTable tr[data-row="gug"] td:last-child`)
+          .forEach(el => el.classList.add('spotlight-cell'));
+      }
     } else if (sec === 's2') {
       document.querySelectorAll('#liveSummaryTable tr[data-sum-row="dimmg"] td, #liveSummaryTable tr[data-sum-row="dig"] td, #liveSummaryTable tr[data-sum-row="gug"] td')
         .forEach(el => el.classList.add('spotlight-cell'));
@@ -1759,295 +3767,158 @@
     }
   }
 
-  function syncLiveSummary() {
-    const g0 = parseAcc(document.getElementById('s1_p_0')?.value);
-    const g1 = parseAcc(document.getElementById('s1_p_1')?.value);
-    const gt = parseAcc(document.getElementById('s1_tot_p')?.value);
-    const t0 = parseAcc(document.getElementById('s2_tot_0')?.value);
-    const t1 = parseAcc(document.getElementById('s2_tot_1')?.value);
-    const ta = parseAcc(document.getElementById('s2_tot_all')?.value);
-
-    const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-    setTxt('sync_gug_0', g0.type === 'number' ? formatAcc(g0.val, false) : '—');
-    setTxt('sync_gug_1', g1.type === 'number' ? formatAcc(g1.val, false) : '—');
-    setTxt('sync_gug_tot', gt.type === 'number'
-      ? formatAcc(gt.val, false)
-      : (g0.type === 'number' && g1.type === 'number' ? formatAcc(g0.val + g1.val, false) : '—'));
-    setTxt('sync_tot_0', t0.type === 'number' ? formatAcc(t0.val, false) : '—');
-    setTxt('sync_tot_1', t1.type === 'number' ? formatAcc(t1.val, false) : '—');
-    setTxt('sync_tot_all', ta.type === 'number' ? formatAcc(ta.val, false) : '—');
+  /* ===== 3 KADEMELİ İPUÇLARI (A4) ===== */
+  function getHints(app, sec) {
+    if (sec === 's1') {
+      if (app.mode === 'dept') {
+        return {
+          tab: 1,
+          l1: 'Her EÜGY için ayrı oran hesaplayın: <strong>Bölüm Oranı = Bölüm GÜG ÷ Bölümün Dağıtım Ölçüsü Toplamı</strong>. Sonra her mamulün 3 bölümden aldığı payları toplayın.',
+          l2: 'Üst panelde 1. sekmede vurgulanan GÜG satırını (bölüm bazında) ve Makine Saati satırlarını kullanın. Dikim DİG değerleri DİG satırının 10.02 sütunundadır.'
+        };
+      }
+      return {
+        tab: 1,
+        l1: `GÜG Dağıtım Oranı = Toplam GÜG ÷ Toplam ${escapeHtml(app.keyShort)}. Her mamule düşen pay = Mamulün ${escapeHtml(app.keyShort)} Tutarı × Oran.`,
+        l2: `Üst panelde 1. sekmede mavi vurgulanan ${escapeHtml(app.keyShort)} toplamlarını ve GÜG genel toplamını (${formatAcc(app.gugTot)} TL) kullanın.`
+      };
+    }
+    if (sec === 's2') {
+      return {
+        tab: 2,
+        l1: 'Toplam Üretim Maliyeti = DİMMG + DİG + GÜG Payı.',
+        l2: 'Üst panelde 2. sekmede DİMMG, DİG ve 1. adımdan gelen GÜG payları listelenmiştir.'
+      };
+    }
+    if (sec === 's3') {
+      return {
+        tab: 2,
+        l1: 'Birim Üretim Maliyeti = Toplam Üretim Maliyeti ÷ Üretim Miktarı (Adet).',
+        l2: 'Üst panelde 2. sekmedeki Toplam Üretim Maliyeti ve Üretim Miktarı satırlarını kullanın.'
+      };
+    }
+    return {
+      tab: 2,
+      l1: 'GÜG Payı (%) = (Mamulün GÜG Payı ÷ Toplam Üretim Maliyeti) × 100.',
+      l2: 'Sonucu ondalık (ör. 0,24) değil yüzde (ör. %24 veya 24) olarak yazın.'
+    };
   }
 
-  /* ===== PER-STEP SOLUTION TOGGLE ===== */
-  function syncSolutionButtons() {
-    const shown = appState[currentAppId].shown;
-    ['s1', 's2', 's3', 's4'].forEach(k => {
-      const btn = document.getElementById('btnSolve_' + k);
-      if (!btn) return;
-      btn.textContent = shown[k] ? 'Çözümü Gizle' : 'Çözümü Göster';
-      btn.classList.toggle('shown', shown[k]);
-    });
-  }
+  /* ===== HATA TEŞHİSİ (A5) ===== */
+  function diagnose(app, state, evalMap) {
+    const out = [];
+    const exp = app.expected;
 
-  window.toggleSolution = function(secKey) {
-    const shown = appState[currentAppId].shown;
-    shown[secKey] = !shown[secKey];
-    const secEl = document.querySelector(`[data-sec="${secKey}"]`);
-    const inputs = secEl.querySelectorAll('.ans-input');
-
-    inputs.forEach(inp => {
-      if (shown[secKey]) {
-        const expVal = Number(inp.dataset.expected);
-        const isRate = inp.dataset.rate === '1';
-        const isPct = inp.dataset.percent === '1';
-        inp.value = isPct ? `%${formatAcc(expVal, false)}` : formatAcc(expVal, isRate);
-      } else {
-        inp.value = '';
+    if (app.mode === 'single') {
+      // Yanlış dağıtım anahtarı (DİG ↔ DİMMG)
+      const s1Den = evalMap.s1_den;
+      const otherAll = app.keyType === 'dimmg' ? app.digAll : app.dimmgAll;
+      const otherShort = app.keyType === 'dimmg' ? 'DİG' : 'DİMMG';
+      if (s1Den && s1Den.status === 'err' && s1Den.parsed.type === 'number' && Math.abs(s1Den.parsed.val - otherAll) < 0.01) {
+        out.push({
+          sec: 's1', targetId: 's1_den',
+          msg: `Bu işletmede dağıtım anahtarı ${otherShort} değil ${app.keyShort} olarak verilmiştir (${formatAcc(exp.s1_den)} TL kullanılmalıdır).`
+        });
       }
-      inp.classList.remove('is-correct', 'is-wrong');
-    });
-
-    saveCurrentInputs();
-    syncSolutionButtons();
-    syncLiveSummary();
-    updateBalanceStrip();
-  };
-
-  /* ===== VALIDATE ALL ===== */
-  function evaluateAll() {
-    const inputs = Array.from(document.querySelectorAll('#worksheetMain .ans-input'));
-    let correct = 0, wrong = 0, empty = 0;
-    const rows = [];
-
-    inputs.forEach(inp => {
-      const expected = Number(inp.dataset.expected);
-      const isRate = inp.dataset.rate === '1';
-      const isPct = inp.dataset.percent === '1';
-      const p = parseAcc(inp.value);
-      let status = 'empty';
-
-      if (p.type === 'empty') {
-        empty++;
-        status = 'empty';
-        inp.classList.remove('is-correct');
-        inp.classList.add('is-wrong');
-      } else if (p.type === 'number' && Math.abs(p.val - expected) < 0.015) {
-        correct++;
-        status = 'ok';
-        inp.classList.remove('is-wrong');
-        inp.classList.add('is-correct');
-      } else {
-        wrong++;
-        status = 'err';
-        inp.classList.remove('is-correct');
-        inp.classList.add('is-wrong');
+      const s1Rate = evalMap.s1_rate;
+      if (s1Rate && s1Rate.status === 'err' && s1Rate.parsed.type === 'number') {
+        const inv = exp.s1_den / exp.s1_num;
+        if (Math.abs(s1Rate.parsed.val - inv) < 0.01 && Math.abs(inv - exp.s1_rate) > 0.01) {
+          out.push({
+            sec: 's1', targetId: 's1_rate',
+            msg: `Pay ve paydayı ters böldünüz. Doğrusu: Toplam GÜG ÷ Toplam ${app.keyShort}.`
+          });
+        }
       }
-
-      const expFmt = isPct ? `%${formatAcc(expected, false)}` : formatAcc(expected, isRate);
-      const usrFmt = p.type === 'number'
-        ? (isPct ? `%${formatAcc(p.val, false)}` : formatAcc(p.val, isRate))
-        : (inp.value.trim() || '—');
-
-      rows.push({
-        label: inp.dataset.label || inp.id,
-        userText: usrFmt,
-        expectedText: expFmt,
-        status
+    } else {
+      // dept modda tek toplam GÜG (200.000) yazma hatası
+      app.deptCalc.forEach((d, di) => {
+        const ev = evalMap[`s1_d${di}_num`];
+        if (ev && ev.status === 'err' && ev.parsed.type === 'number' && Math.abs(ev.parsed.val - app.gugTot) < 0.01) {
+          out.push({
+            sec: 's1', targetId: `s1_d${di}_num`,
+            msg: `${d.name} için genel GÜG toplamını (${formatAcc(app.gugTot)} TL) değil, yalnızca bu bölümün GÜG tutarını (${formatAcc(d.num)} TL) kullanmalısınız.`
+          });
+        }
       });
-    });
+    }
 
-    const total = inputs.length;
-    const scorePill = document.getElementById('scorePill');
-    scorePill.textContent = `${correct}/${total} Doğru`;
-    scorePill.classList.add('show');
-    scorePill.classList.toggle('perfect', correct === total);
-    updateBalanceStrip();
-
-    return { correct, wrong, empty, total, rows };
-  }
-
-  document.getElementById('btnCheckAll').addEventListener('click', () => {
-    evaluateAll();
-  });
-
-  /* ===== RESET CURRENT APP ===== */
-  document.getElementById('btnResetAll').addEventListener('click', () => {
-    document.querySelectorAll('#worksheetMain .ans-input').forEach(inp => {
-      inp.value = '';
-      inp.classList.remove('is-correct', 'is-wrong');
-    });
-    appState[currentAppId] = { values: {}, shown: { s1: false, s2: false, s3: false, s4: false } };
-    saveStorage();
-    syncSolutionButtons();
-    syncLiveSummary();
-    updateBalanceStrip();
-    updateSpotlight(null);
-    document.getElementById('scorePill').classList.remove('show', 'perfect');
-    showToast('Uygulama sıfırlandı.');
-  });
-
-  /* ===== STUDENT SOLUTION REPORT & PDF EXPORT ===== */
-  document.getElementById('btnReport').addEventListener('click', () => {
-    const res = evaluateAll();
-    const app = APPS[currentAppId];
-    const sName = document.getElementById('studentName').value.trim() || 'Belirtilmedi';
-    const sClass = document.getElementById('studentClass').value.trim() || 'Belirtilmedi';
-    const pct = Math.round((res.correct / res.total) * 100);
-    const nowStr = new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' });
-
-    document.getElementById('reportContent').innerHTML = `
-      <div class="report-header">
-        <div>
-          <div style="font-size:1.05rem; font-weight:700; color:var(--ink-primary);">Giderlerin 3. Dağıtımı — Öğrenci Çözüm Raporu</div>
-          <div style="font-size:0.84rem; color:var(--ink-secondary);">${app.name} (${app.sector})</div>
-        </div>
-        <div class="report-meta" style="text-align:right;">
-          <div><strong>Adı Soyadı:</strong> ${sName}</div>
-          <div><strong>Sınıf / No:</strong> ${sClass} · <strong>Tarih:</strong> ${nowStr}</div>
-        </div>
-      </div>
-
-      <div class="report-stats">
-        <div class="stat-box">
-          <div class="stat-val" style="color:var(--ok-text);">${res.correct}</div>
-          <div class="stat-lbl">Doğru</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" style="color:var(--err-text);">${res.wrong}</div>
-          <div class="stat-lbl">Yanlış</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" style="color:var(--ink-muted);">${res.empty}</div>
-          <div class="stat-lbl">Boş</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-val" style="color:var(--accent);">%${pct}</div>
-          <div class="stat-lbl">Başarı Oranı</div>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="acc-table">
-          <thead>
-            <tr>
-              <th class="left">İşlem / Tablo Alanı</th>
-              <th>Öğrenci Cevabı</th>
-              <th>Doğru Cevap</th>
-              <th>Durum</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${res.rows.map(r => `
-              <tr>
-                <td class="left">${r.label}</td>
-                <td class="num-cell">${r.userText}</td>
-                <td class="num-cell">${r.expectedText}</td>
-                <td class="center">
-                  ${r.status === 'ok'
-                    ? '<span class="status-tag ok">✓ Doğru</span>'
-                    : r.status === 'err'
-                      ? '<span class="status-tag err">✗ Yanlış</span>'
-                      : '<span class="status-tag empty">○ Boş</span>'}
-                </td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    document.getElementById('reportModal').classList.add('open');
-  });
-
-  window.closeReport = function() {
-    document.getElementById('reportModal').classList.remove('open');
-  };
-
-  document.getElementById('reportModal').addEventListener('click', (e) => {
-    if (e.target.id === 'reportModal') closeReport();
-  });
-
-  /* ===== HIGHLIGHTER TOOL ===== */
-  let hlActive = false;
-  let activeHl = 'hl-yellow';
-  const btnHlToggle = document.getElementById('btnHlToggle');
-
-  btnHlToggle.addEventListener('click', () => {
-    hlActive = !hlActive;
-    document.body.classList.toggle('hl-mode', hlActive);
-    btnHlToggle.classList.toggle('active', hlActive);
-  });
-
-  document.querySelectorAll('.swatch').forEach(sw => {
-    sw.addEventListener('click', () => {
-      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-      sw.classList.add('active');
-      activeHl = sw.dataset.hl;
-      if (!hlActive) {
-        hlActive = true;
-        document.body.classList.add('hl-mode');
-        btnHlToggle.classList.add('active');
+    // 2. Adım: DİMMG veya DİG unutulması
+    app.products.forEach((p, i) => {
+      const ev = evalMap[`s2_tot_${i}`];
+      if (ev && ev.status === 'err' && ev.parsed.type === 'number') {
+        const missDimmg = p.digTot + exp.s1_p[i];
+        const missDig = p.dimmgTot + exp.s1_p[i];
+        const missGug = p.dimmgTot + p.digTot;
+        if (Math.abs(ev.parsed.val - missDimmg) < 0.01) {
+          out.push({ sec: 's2', targetId: `s2_tot_${i}`, msg: `${p.name} toplam maliyetinde DİMMG eklenmemiş görünüyor.` });
+        } else if (Math.abs(ev.parsed.val - missDig) < 0.01) {
+          out.push({ sec: 's2', targetId: `s2_tot_${i}`, msg: `${p.name} toplam maliyetinde DİG eklenmemiş görünüyor.` });
+        } else if (Math.abs(ev.parsed.val - missGug) < 0.01) {
+          out.push({ sec: 's2', targetId: `s2_tot_${i}`, msg: `${p.name} toplam maliyetinde GÜG payı eklenmemiş görünüyor.` });
+        }
       }
     });
-  });
 
-  document.getElementById('btnHlClear').addEventListener('click', () => {
-    document.querySelectorAll('.hl-yellow, .hl-pink, .hl-green').forEach(el => {
-      el.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
+    // 3. Adım: Miktar ÷ Toplam Maliyet ters bölünmesi
+    app.products.forEach((p, i) => {
+      const ev = evalMap[`s3_unit_${i}`];
+      if (ev && ev.status === 'err' && ev.parsed.type === 'number') {
+        const inv = p.qty / exp.s2_tot[i + 1];
+        if (Math.abs(ev.parsed.val - inv) < 0.02 && Math.abs(inv - exp.s3_unit[i]) > 0.1) {
+          out.push({
+            sec: 's3', targetId: `s3_unit_${i}`,
+            msg: `${p.name} için miktarı maliyete böldünüz. Doğrusu: Toplam Üretim Maliyeti ÷ Üretim Miktarı.`
+          });
+        }
+      }
     });
-  });
 
-  document.addEventListener('click', (e) => {
-    if (!hlActive) return;
-    const cell = e.target.closest('table.acc-table th, table.acc-table td');
-    if (!cell) return;
-    e.preventDefault();
-    const same = cell.classList.contains(activeHl);
-    cell.classList.remove('hl-yellow', 'hl-pink', 'hl-green');
-    if (!same) cell.classList.add(activeHl);
-  });
+    // 4. Adım: ×100 unutulup ondalık yazılması (ör. 0,24)
+    app.products.forEach((p, i) => {
+      const ev = evalMap[`s4_pct_${i}`];
+      if (ev && ev.status === 'err' && ev.parsed.type === 'number') {
+        const dec = exp.s4_pct[i] / 100;
+        if (Math.abs(ev.parsed.val - dec) < 0.005) {
+          out.push({
+            sec: 's4', targetId: `s4_pct_${i}`,
+            msg: `${p.name} için sonucu 100 ile çarpmayı unuttunuz (${formatAcc(dec)} değil %${formatAcc(exp.s4_pct[i])} olmalı).`
+          });
+        }
+      }
+    });
 
-  /* ===== INLINE CALC TOGGLE & FONT ZOOM ===== */
-  const btnCalcToggle = document.getElementById('btnCalcToggle');
-  btnCalcToggle.addEventListener('click', () => {
-    const hidden = document.body.classList.toggle('hide-calc');
-    btnCalcToggle.classList.toggle('active', !hidden);
-  });
-
-  let rootSize = 15;
-  document.getElementById('btnFontInc').addEventListener('click', () => {
-    if (rootSize < 20) {
-      rootSize += 1;
-      document.documentElement.style.setProperty('--root-size', rootSize + 'px');
-    }
-  });
-  document.getElementById('btnFontDec').addEventListener('click', () => {
-    if (rootSize > 13) {
-      rootSize -= 1;
-      document.documentElement.style.setProperty('--root-size', rootSize + 'px');
-    }
-  });
-
-  /* ===== STUDENT INFO SYNC ===== */
-  const sNameInp = document.getElementById('studentName');
-  const sClassInp = document.getElementById('studentClass');
-  sNameInp.addEventListener('input', () => { appState.studentName = sNameInp.value; saveStorage(); });
-  sClassInp.addEventListener('input', () => { appState.studentClass = sClassInp.value; saveStorage(); });
-
-  /* ===== INIT ===== */
-  function initApp() {
-    loadStorage();
-    sNameInp.value = appState.studentName;
-    sClassInp.value = appState.studentClass;
-    renderApp();
+    return out;
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initApp);
-  } else {
-    initApp();
+  function getSectionTitle(app, sec) {
+    if (sec === 's1') return '1. Adım (GÜG Dağıtımı)';
+    if (sec === 's2') return '2. Adım (3. Dağıtım Tablosu)';
+    if (sec === 's3') return '3. Adım (Birim Maliyet)';
+    return '4. Adım (GÜG Payı %)';
   }
-})();
+
+  /* ===== MOTORU BAŞLAT ===== */
+  createEngine({
+    storageKey: 'maliyet_3_dagitim_v2',
+    reportTitle: 'Giderlerin 3. Dağıtımı — Öğrenci Çözüm Raporu',
+    presets: PRESETS,
+    defaultAppId: 'mobilya',
+    compute: computeApp3,
+    generateRandom: generateRandom3,
+    renderRefTable,
+    renderLiveSummary,
+    renderWorksheet,
+    syncLiveSummary,
+    updateBalanceStrip,
+    updateSpotlight,
+    diagnose,
+    getHints,
+    getSectionTitle,
+    getSectionOrder: () => ['s1', 's2', 's3', 's4']
+  });
+})(window);
+
 </script>
 </body>
 </html>

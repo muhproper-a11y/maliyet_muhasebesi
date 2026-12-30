@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Maliyet Muhasebesi — Gider Dağıtım Simülatörleri</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D4ED8'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23FFFFFF'%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg-page: #F4F6F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F8FAFC;
+    --border-color: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --accent: #1D4ED8;
+    --accent-hover: #1E40AF;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --ok-bg: #DCFCE7;
+    --ok-border: #86EFAC;
+    --ok-text: #15803D;
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .top-header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  .top-header-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 22px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-title {
+    margin: 0;
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+  .brand-sub {
+    margin: 4px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    white-space: nowrap;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 22px auto 48px auto;
+    padding: 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .chain-card {
+    background: linear-gradient(135deg, #EFF6FF, #FFFFFF);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-card);
+  }
+  .chain-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chain-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #1E3A8A;
+  }
+  .chain-desc {
+    margin: 0 0 12px 0;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+  }
+  .chain-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .chain-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chain-link:hover {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+  .chain-arrow {
+    color: var(--ink-muted);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .sim-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sim-step {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    width: fit-content;
+  }
+  .sim-title {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+  }
+  .sim-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .chip-link:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+  .sim-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+  }
+  .btn-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+  }
+
+  .info-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-card);
+  }
+  .info-card h2 {
+    margin: 0 0 6px 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+  .info-card p {
+    margin: 0 0 10px 0;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+  }
+  .info-card code {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+  .exam-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .feature-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .feat {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ok-text);
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="top-header-inner">
+    <div>
+      <h1 class="brand-title">Maliyet Muhasebesi — Gider Dağıtım Simülatörleri</h1>
+      <p class="brand-sub">Giderlerin 1., 2. (Basit) ve 3. Dağıtımı için interaktif çalışma kâğıtları</p>
+    </div>
+    <span class="pill">3 Simülatör · 8 Uygulama · Çevrimdışı &amp; Mobil Uyumlu</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SÜREKLİLİK ZİNCİRİ -->
+  <section class="chain-card" aria-label="Marmara Tekstil süreklilik zinciri">
+    <div class="chain-head">
+      <h2 class="chain-title">Süreklilik Zinciri — Marmara Tekstil İşletmesi</h2>
+      <span class="pill">Uçtan Uca Takip</span>
+    </div>
+    <p class="chain-desc">Aynı işletmenin 1. dağıtım toplamları (200.000 TL), 2. dağıtımda basit dağıtım yöntemiyle esas üretim gider yerlerine aktarılır ve 3. dağıtımda bölüm bazlı GÜG olarak mamullere yüklenir.</p>
+    <div class="chain-steps">
+      <a class="chain-link" href="maliyet_1_dagitim.html#kolay">1. Dağıtım (200.000 TL)</a>
+      <span class="chain-arrow" aria-hidden="true">→</span>
+      <a class="chain-link" href="maliyet_2_dagitim.html#tekstil">2. Dağıtım (83 / 67 / 50 bin TL)</a>
+      <span class="chain-arrow" aria-hidden="true">→</span>
+      <a class="chain-link" href="maliyet_3_dagitim.html#tekstil">3. Dağıtım (EÜGY Bazlı GÜG)</a>
+    </div>
+  </section>
+
+  <!-- 3 SİMÜLATÖR KARTI -->
+  <section class="grid" aria-label="Simülatör listesi">
+
+    <!-- 1. DAĞITIM -->
+    <article class="sim-card">
+      <span class="sim-step">Aşama 1 · Kolay, Orta, Zor</span>
+      <h2 class="sim-title">Giderlerin 1. Dağıtımı</h2>
+      <p class="sim-desc">Ortak ve doğrudan giderlerin esas üretim, yardımcı ve dönem gider yerlerine dağıtılması; canlı oran hesaplama, denge kontrolü ve analiz soruları.</p>
+      <div class="chip-list">
+        <a class="chip-link" href="maliyet_1_dagitim.html#kolay">1. Marmara Tekstil (Kolay)</a>
+        <a class="chip-link" href="maliyet_1_dagitim.html#orta">2. Metal İşleme (Orta)</a>
+        <a class="chip-link" href="maliyet_1_dagitim.html#zor">3. Yıldız Tekstil (Zor)</a>
+      </div>
+      <div class="sim-actions">
+        <a class="btn-primary" href="maliyet_1_dagitim.html">1. Dağıtımı Aç →</a>
+        <a class="btn-ghost" href="maliyet_1_dagitim.html?sinav=1">Sınav Modu</a>
+      </div>
+    </article>
+
+    <!-- 2. DAĞITIM -->
+    <article class="sim-card">
+      <span class="sim-step">Aşama 2 · Basit Dağıtım Yöntemi</span>
+      <h2 class="sim-title">Giderlerin 2. Dağıtımı</h2>
+      <p class="sim-desc">Yardımcı gider yerlerinin esas üretim gider yerlerine basit dağıtım yöntemiyle aktarılması; negatif çıkış desteği (±), sapma kontrolü ve YGY kapanış doğrulaması.</p>
+      <div class="chip-list">
+        <a class="chip-link" href="maliyet_2_dagitim.html#tekstil">1. Marmara Tekstil (Temel)</a>
+        <a class="chip-link" href="maliyet_2_dagitim.html#gida">2. Ege Gıda (YGY Anahtarlı)</a>
+      </div>
+      <div class="sim-actions">
+        <a class="btn-primary" href="maliyet_2_dagitim.html">2. Dağıtımı Aç →</a>
+        <a class="btn-ghost" href="maliyet_2_dagitim.html?sinav=1">Sınav Modu</a>
+      </div>
+    </article>
+
+    <!-- 3. DAĞITIM -->
+    <article class="sim-card">
+      <span class="sim-step">Aşama 3 · GÜG &amp; Birim Maliyet</span>
+      <h2 class="sim-title">Giderlerin 3. Dağıtımı</h2>
+      <p class="sim-desc">Genel üretim giderlerinin mamullere yüklenmesi (DİG, DİMMG ve EÜGY bazlı ayrı oranlar), toplam ve birim üretim maliyeti ile GÜG payı (%) analizi.</p>
+      <div class="chip-list">
+        <a class="chip-link" href="maliyet_3_dagitim.html#mobilya">1. Kuzey Mobilya (DİG)</a>
+        <a class="chip-link" href="maliyet_3_dagitim.html#konfeksiyon">2. Anadolu Konfeksiyon (DİMMG)</a>
+        <a class="chip-link" href="maliyet_3_dagitim.html#tekstil">3. Marmara Tekstil (EÜGY Bazlı)</a>
+      </div>
+      <div class="sim-actions">
+        <a class="btn-primary" href="maliyet_3_dagitim.html">3. Dağıtımı Aç →</a>
+        <a class="btn-ghost" href="maliyet_3_dagitim.html?sinav=1">Sınav Modu</a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ÖĞRETMENLER İÇİN NOT / SINAV MODU -->
+  <section class="info-card">
+    <h2>Öğretmenler İçin Sınav Modu ve Özellikler</h2>
+    <p>Her simülatör adresinin sonuna <code>?sinav=1</code> ekleyerek çözüm gösterme ve kademeli ipucu butonlarını gizleyebilirsiniz. Öğrenci PDF raporlarında yardım/çözüm kullanımı ayrıca işaretlenir.</p>
+    <div class="exam-links">
+      <a class="btn-ghost" href="maliyet_1_dagitim.html?sinav=1">1. Dağıtım Sınav Modu</a>
+      <a class="btn-ghost" href="maliyet_2_dagitim.html?sinav=1">2. Dağıtım Sınav Modu</a>
+      <a class="btn-ghost" href="maliyet_3_dagitim.html?sinav=1">3. Dağıtım Sınav Modu</a>
+    </div>
+    <div class="feature-row">
+      <span class="feat">3 Kademeli İpucu</span>
+      <span class="feat">Akıllı Hata Teşhisi</span>
+      <span class="feat">Rastgele Yeni Soru</span>
+      <span class="feat">Otomatik Kayıt (localStorage)</span>
+      <span class="feat">Dikey / Yatay A4 PDF Rapor</span>
+    </div>
+  </section>
+
+  <footer>
+    İnteraktif Maliyet Muhasebesi Çalışma Kâğıtları · Tüm kaynak ve derleme dosyaları <code>kaynak/</code> klasöründe yer alır.
+  </footer>
+
+</main>
+</body>
+</html>
